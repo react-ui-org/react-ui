@@ -1,0 +1,8 @@
+{
+  "ignorePatterns": [
+    {
+      "comment": "External links are checked with `.markdown-link-check-external.json`.",
+      "pattern": "^(https?|mailto):"
+    }
+  ]
+}

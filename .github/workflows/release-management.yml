@@ -28,8 +28,25 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Stylelint
+        run: npm run lint:stylelint
+
+      - name: ESLint
+        run: npm run lint:eslint
+
+      - name: Type check
+        run: npm run lint:types
+
+      - name: Markdownlint
+        run: npm run lint:markdownlint
+
+      - name: Markdown link check (internal)
+        run: npm run lint:markdown-link-check:internal
+
+      - name: Markdown link check (external)
+        run: npm run lint:markdown-link-check:external
+        # Report broken links without blocking the release, external websites can fail at any time
+        continue-on-error: true
 
       - name: Test
         run: npm run test:jest

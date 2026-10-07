@@ -1,0 +1,25 @@
+{
+  "ignorePatterns": [
+    {
+      "comment": "Internal links are checked with `.markdown-link-check-internal.json`.",
+      "pattern": "^(?!https?://)"
+    },
+    {
+      "comment": "Responds with HTTP 403 to automated requests.",
+      "pattern": "^https://stackoverflow\\.com/"
+    },
+    {
+      "comment": "Responds with HTTP 403 to automated requests.",
+      "pattern": "^https://coveralls\\.io/"
+    },
+    {
+      "comment": "Linked from every component, so GitHub Actions get blocked for too many requests.",
+      "pattern": "^https://react\\.dev/reference/react-dom/components/common#common-props$"
+    },
+    {
+      "comment": "Blocks requests from GitHub Actions from time to time.",
+      "pattern": "^https://uxdesign\\.cc/"
+    }
+  ],
+  "aliveStatusCodes": [200, 429, 999]
+}

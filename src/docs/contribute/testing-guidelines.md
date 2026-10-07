@@ -5,6 +5,7 @@ Tools used to test the application:
 * **ESLint** (static code analysis of TypeScript files)
 * **Stylelint** (static code analysis of CSS files)
 * **Markdownlint** (static code analysis of Markdown files)
+* **Markdown link check** (checking links in Markdown files)
 * **Jest** (unit tests)
 * **Playwright** (visual and functional component testing)
 
@@ -19,7 +20,7 @@ You can run all tests with a single command:
 npm run lint && npm run test:jest && npm run test:playwright
 ```
 
-### Linters (ESLint, Markdownlint, Stylelint, TypeScript)
+### Linters (ESLint, Markdownlint, Markdown link check, Stylelint, TypeScript)
 
 Run linters either all together:
 
@@ -30,8 +31,14 @@ npm run lint
 or run linters individually:
 
 ```bash
-npm run lint:<eslint|markdownlint|stylelint|types>
+npm run lint:<eslint|markdownlint|markdown-link-check|stylelint|types>
 ```
+
+Markdown link check checks internal links (relative links and anchors) and
+external links separately, see `lint:markdown-link-check:internal` and
+`lint:markdown-link-check:external`. Broken internal links block the pull
+request. Broken external links are only reported, because external websites can
+fail at any time.
 
 ### Jest
 
