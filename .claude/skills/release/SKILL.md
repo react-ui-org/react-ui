@@ -84,3 +84,20 @@ The release is out when all of these are true:
 * The npm registry lists the version as `latest` for `@react-ui-org/react-ui`.
 
 Report any failed job as soon as you see it, and don't retry the publish.
+
+## 7. Archive the Done column
+
+Once the release is out, archive the released items in the Done column of
+[The Board](https://github.com/orgs/react-ui-org/projects/2) without asking, and
+list what you archived.
+
+```sh
+gh project item-list 2 --owner react-ui-org --limit 2000 --format json
+gh project item-archive 2 --owner react-ui-org --id <ITEM_ID>
+```
+
+Archive an item only if its issue or PR is closed and its changes, if any, are
+in a published release. Leave the others and report them.
+
+If `gh` is missing or lacks the `project` scope, ask the user to archive the
+items.
