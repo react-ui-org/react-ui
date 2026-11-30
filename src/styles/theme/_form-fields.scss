@@ -33,24 +33,24 @@ $horizontal-full-width-label-width: var(--rui-FormField--horizontal--full-width_
 // Form fields: links in states
 $link-state-colors: (
     changed: (
-        default: var(--rui-color-state-changed),
-        hover: var(--rui-color-state-changed-hover),
-        active: var(--rui-color-state-changed-active),
+        default: var(--rui-color-state-changed-text),
+        hover: var(--rui-color-state-changed-text-hover),
+        active: var(--rui-color-state-changed-text-active),
     ),
     invalid: (
-        default: var(--rui-color-state-invalid),
-        hover: var(--rui-color-state-invalid-hover),
-        active: var(--rui-color-state-invalid-active),
+        default: var(--rui-color-state-invalid-text),
+        hover: var(--rui-color-state-invalid-text-hover),
+        active: var(--rui-color-state-invalid-text-active),
     ),
     valid: (
-        default: var(--rui-color-state-valid),
-        hover: var(--rui-color-state-valid-hover),
-        active: var(--rui-color-state-valid-active),
+        default: var(--rui-color-state-valid-text),
+        hover: var(--rui-color-state-valid-text-hover),
+        active: var(--rui-color-state-valid-text-active),
     ),
     warning: (
-        default: var(--rui-color-state-warning),
-        hover: var(--rui-color-state-warning-hover),
-        active: var(--rui-color-state-warning-active),
+        default: var(--rui-color-state-warning-text),
+        hover: var(--rui-color-state-warning-text-hover),
+        active: var(--rui-color-state-warning-text-active),
     ),
 );
 
