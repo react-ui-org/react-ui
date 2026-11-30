@@ -104,11 +104,11 @@ $map: (
             secondary: var(--rui-color-text-secondary),
             secondary-disabled: var(--rui-color-text-secondary-disabled),
             // Feedback colors
-            success: var(--rui-color-feedback-success),
-            warning: var(--rui-color-feedback-warning),
-            danger: var(--rui-color-feedback-danger),
-            help: var(--rui-color-feedback-help),
-            info: var(--rui-color-feedback-info),
+            success: var(--rui-color-feedback-success-text),
+            warning: var(--rui-color-feedback-warning-text),
+            danger: var(--rui-color-feedback-danger-text),
+            help: var(--rui-color-feedback-help-text),
+            info: var(--rui-color-feedback-info-text),
             // Neutral colors
             light: var(--rui-color-neutral-light),
             dark: var(--rui-color-neutral-dark),
