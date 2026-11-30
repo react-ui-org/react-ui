@@ -87,27 +87,15 @@ This kind of alert can be used to display helpful information.
 </Alert>
 ```
 
-### Info
-
-Another common, informative alert.
-
-```docoff-react-preview
-<Alert color="info">
-  <strong>Info:</strong> This feature depends on user&apos;s OS preferences.
-  {' '}
-  <TextLink href="/" label="Open preferences" />
-</Alert>
-```
-
-### Note (Default)
+### Info (Default)
 
 Neutral informative alert.
 
 ```docoff-react-preview
 <Alert>
-  <strong>Note:</strong> This feature may not be available in all regions.
+  <strong>Info:</strong> This feature depends on user&apos;s OS preferences.
   {' '}
-  <TextLink href="/" label="Show list of regions" />
+  <TextLink href="/" label="Open preferences" />
 </Alert>
 ```
 

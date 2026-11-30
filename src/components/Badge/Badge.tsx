@@ -8,7 +8,7 @@ import styles from './Badge.module.scss';
 import type { BadgeProps } from './Badge.types';
 
 export const Badge: React.FunctionComponent<BadgeProps> = ({
-  color = 'note',
+  color = 'info',
   label,
   priority = 'filled',
   ...restProps

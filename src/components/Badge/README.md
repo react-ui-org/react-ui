@@ -42,7 +42,6 @@ High-emphasis priority to draw user's attention.
 <Badge label="4" color="warning" />
 <Badge label="5" color="danger" />
 <Badge label="10" color="help" />
-<Badge label="34" color="info" />
 <Badge label="99+" />
 <Badge label="365" color="light" />
 <Badge label="999+" color="dark" />
@@ -53,8 +52,7 @@ High-emphasis priority to draw user's attention.
 <Badge label="Warning" color="warning" />
 <Badge label="Danger" color="danger" />
 <Badge label="Help" color="help" />
-<Badge label="Info" color="info" />
-<Badge label="Note" />
+<Badge label="Info" />
 <Badge label="Light" color="light" />
 <Badge label="Dark" color="dark" />
 ```
@@ -68,7 +66,6 @@ Medium-emphasis priority to provide additional context in an unobtrusive way.
 <Badge priority="outline" label="4" color="warning" />
 <Badge priority="outline" label="5" color="danger" />
 <Badge priority="outline" label="10" color="help" />
-<Badge priority="outline" label="34" color="info" />
 <Badge priority="outline" label="99+" />
 <Badge priority="outline" label="365" color="light" />
 <Badge priority="outline" label="999+" color="dark" />
@@ -79,8 +76,7 @@ Medium-emphasis priority to provide additional context in an unobtrusive way.
 <Badge priority="outline" label="Warning" color="warning" />
 <Badge priority="outline" label="Danger" color="danger" />
 <Badge priority="outline" label="Help" color="help" />
-<Badge priority="outline" label="Info" color="info" />
-<Badge priority="outline" label="Note" />
+<Badge priority="outline" label="Info" />
 <Badge priority="outline" label="Light" color="light" />
 <Badge priority="outline" label="Dark" color="dark" />
 ```

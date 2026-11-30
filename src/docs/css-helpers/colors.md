@@ -37,9 +37,6 @@ The text color helpers allow coloring any text with predefined
   <docoff-placeholder bordered>
     <code className="text-info">.text-info</code>
   </docoff-placeholder>
-  <docoff-placeholder bordered>
-    <code className="text-note">.text-note</code>
-  </docoff-placeholder>
   <docoff-placeholder bordered dark>
     <code className="text-light">.text-light</code>
   </docoff-placeholder>
@@ -94,9 +91,6 @@ used only in CSS).
   </docoff-placeholder>
   <docoff-placeholder bordered>
     <code className="bg-info">.bg-info</code>
-  </docoff-placeholder>
-  <docoff-placeholder bordered>
-    <code className="bg-note">.bg-note</code>
   </docoff-placeholder>
   <docoff-placeholder bordered>
     <code className="bg-light">.bg-light</code>

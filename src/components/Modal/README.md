@@ -749,10 +749,6 @@ React.createElement(() => {
                       label: 'help',
                       value: 'help',
                     },
-                    {
-                      label: 'note',
-                      value: 'note',
-                    },
                   ]}
                   value={modalColor}
                 />

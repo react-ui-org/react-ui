@@ -200,16 +200,6 @@ To cover all possible needs of your project, Card is available in colors from
     <Button label="Read more" priority="outline" color="info" />
   </CardFooter>
 </Card>
-<Card color="note">
-  <CardBody>
-    Hello! I&apos;m note variant of card.
-    {' '}
-    <TextLink href="/" label="This is a link" />
-  </CardBody>
-  <CardFooter>
-    <Button label="Read more" priority="outline" color="note" />
-  </CardFooter>
-</Card>
 ```
 
 ## States
