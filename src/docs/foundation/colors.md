@@ -77,8 +77,11 @@ currently selected.
 ## Feedback Colors
 
 Feedback colors help communicate a meaning: green means success, orange means
-warning, and red means danger or error. On top of that, there are a few more
-feedback colors to fit various design situations.
+warning, and red means danger or error. Two more colors are informative:
+
+- `info`: neutral information about the current situation or system state,
+  e.g. an operation in progress or a missing resource.
+- `help`: guidance on using the UI, e.g. tips, hints and explanations.
 
 <div>
   <rui-swatch color="feedback-success"></rui-swatch>
@@ -109,12 +112,6 @@ feedback colors to fit various design situations.
   <rui-swatch color="feedback-info-hover"></rui-swatch>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
-</div>
-<div>
-  <rui-swatch color="feedback-note"></rui-swatch>
-  <rui-swatch color="feedback-note-hover"></rui-swatch>
-  <rui-swatch color="feedback-note-active"></rui-swatch>
-  <rui-swatch color="feedback-on-note"></rui-swatch>
 </div>
 
 ## State Colors
@@ -228,7 +225,6 @@ Backgrounds for feedback areas.
   <rui-swatch color="background-danger"></rui-swatch>
   <rui-swatch color="background-help"></rui-swatch>
   <rui-swatch color="background-info"></rui-swatch>
-  <rui-swatch color="background-note"></rui-swatch>
 </div>
 
 ### State Backgrounds

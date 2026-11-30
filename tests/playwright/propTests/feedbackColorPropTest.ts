@@ -14,10 +14,6 @@ export const feedbackColorPropTest: PropTests = [
     props: { color: 'info' },
   },
   {
-    name: 'color:string=note',
-    props: { color: 'note' },
-  },
-  {
     name: 'color:string=success',
     props: { color: 'success' },
   },

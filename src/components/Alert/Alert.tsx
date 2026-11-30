@@ -9,7 +9,7 @@ import type { AlertProps } from './Alert.types';
 
 export const Alert: React.FunctionComponent<AlertProps> = ({
   children,
-  color = 'note',
+  color = 'info',
   icon,
   id,
   onClose,

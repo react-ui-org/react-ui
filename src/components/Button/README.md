@@ -58,7 +58,6 @@ app. Use it sparingly but remember there should always be one on a screen.
 <Button label="Danger" color="danger" />
 <Button label="Help" color="help" />
 <Button label="Info" color="info" />
-<Button label="Note" color="note" />
 <docoff-placeholder dark inline>
   <Button label="Light" color="light" />
 </docoff-placeholder>
@@ -82,7 +81,6 @@ important but not primary in your app.
 <Button priority="outline" label="Danger" color="danger" />
 <Button priority="outline" label="Help" color="help" />
 <Button priority="outline" label="Info" color="info" />
-<Button priority="outline" label="Note" color="note" />
 <docoff-placeholder dark inline>
   <Button priority="outline" label="Light" color="light" />
 </docoff-placeholder>
@@ -103,7 +101,6 @@ the content.
 <Button priority="flat" label="Danger" color="danger" />
 <Button priority="flat" label="Help" color="help" />
 <Button priority="flat" label="Info" color="info" />
-<Button priority="flat" label="Note" color="note" />
 <docoff-placeholder dark inline>
   <Button priority="flat" label="Light" color="light" />
 </docoff-placeholder>
