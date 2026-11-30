@@ -283,15 +283,21 @@ Actions), please follow these guidelines:
        will know the issue is linked correctly when it appears in the _Linked
        issues_ section of the PR. (Having the issue mentioned in commit message
        and/or PR name does _not_ have this effect.)
-    4. **If there is no issue for your changes, please add your PR to `The
-       Board`** GitHub project in the _Projects_ section of the PR. The correct
-       board column will be selected automatically. This helps us keep track of
-       what is in development.
 
-Pull requests are labelled automatically. You can add more labels to better
-qualify the nature of the change — in such case, it will be included in all
-corresponding changelog groups. Or use the `skip changelog` label to exclude a
-pull request from the changelog.
+6. **Track your work on `The Board`** GitHub project. This helps us keep track
+   of what is in development.
+
+    1. **If an issue exists for your changes,** track the issue and do not add
+       the pull request: when you start working on the issue, assign it to
+       yourself and move it to _In progress_. Move it to _In review_ when you
+       open the pull request.
+    2. **If there is no issue for your changes,** add your pull request in its
+       _Projects_ section and move it to _In review_.
+
+Pull requests are assigned to their author and labelled automatically. You can
+add more labels to better qualify the nature of the change — in such case, it
+will be included in all corresponding changelog groups. Or use the
+`skip changelog` label to exclude a pull request from the changelog.
 
 ## Package Linking
 
