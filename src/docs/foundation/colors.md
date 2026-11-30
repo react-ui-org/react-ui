@@ -121,10 +121,21 @@ form fields. Valid, warning, and invalid states look like the success, warning,
 and danger feedback colors by default, but they are separate and can be
 customized independently. The changed state has a color of its own.
 
+Each state has two sets of colors:
+
+- `state-<state>` for decorations, such as borders,
+- `state-<state>-text` for text and links. It needs more contrast than
+  decorations, so it can be darker.
+
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
   <rui-swatch color="state-valid-active"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-valid-text"></rui-swatch>
+  <rui-swatch color="state-valid-text-hover"></rui-swatch>
+  <rui-swatch color="state-valid-text-active"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-invalid"></rui-swatch>
@@ -132,14 +143,29 @@ customized independently. The changed state has a color of its own.
   <rui-swatch color="state-invalid-active"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="state-invalid-text"></rui-swatch>
+  <rui-swatch color="state-invalid-text-hover"></rui-swatch>
+  <rui-swatch color="state-invalid-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="state-warning"></rui-swatch>
   <rui-swatch color="state-warning-hover"></rui-swatch>
   <rui-swatch color="state-warning-active"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="state-warning-text"></rui-swatch>
+  <rui-swatch color="state-warning-text-hover"></rui-swatch>
+  <rui-swatch color="state-warning-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="state-changed"></rui-swatch>
   <rui-swatch color="state-changed-hover"></rui-swatch>
   <rui-swatch color="state-changed-active"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-changed-text"></rui-swatch>
+  <rui-swatch color="state-changed-text-hover"></rui-swatch>
+  <rui-swatch color="state-changed-text-active"></rui-swatch>
 </div>
 
 ## Neutral Colors
