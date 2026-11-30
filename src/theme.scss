@@ -209,18 +209,30 @@
         --rui-color-state-valid-hover: #{colors.$state-valid-dark};
         --rui-color-state-valid-active: #{colors.$state-valid-darker};
         --rui-color-state-on-valid: #{colors.$on-state-valid};
+        --rui-color-state-valid-text: var(--rui-color-state-valid);
+        --rui-color-state-valid-text-hover: var(--rui-color-state-valid-hover);
+        --rui-color-state-valid-text-active: var(--rui-color-state-valid-active);
         --rui-color-state-invalid: #{colors.$state-invalid};
         --rui-color-state-invalid-hover: #{colors.$state-invalid-dark};
         --rui-color-state-invalid-active: #{colors.$state-invalid-darker};
         --rui-color-state-on-invalid: #{colors.$on-state-invalid};
+        --rui-color-state-invalid-text: var(--rui-color-state-invalid);
+        --rui-color-state-invalid-text-hover: var(--rui-color-state-invalid-hover);
+        --rui-color-state-invalid-text-active: var(--rui-color-state-invalid-active);
         --rui-color-state-warning: #{colors.$state-warning};
         --rui-color-state-warning-hover: #{colors.$state-warning-dark};
         --rui-color-state-warning-active: #{colors.$state-warning-darker};
         --rui-color-state-on-warning: #{colors.$on-state-warning};
+        --rui-color-state-warning-text: var(--rui-color-state-warning);
+        --rui-color-state-warning-text-hover: var(--rui-color-state-warning-hover);
+        --rui-color-state-warning-text-active: var(--rui-color-state-warning-active);
         --rui-color-state-changed: #{colors.$state-changed};
         --rui-color-state-changed-hover: #{colors.$state-changed-dark};
         --rui-color-state-changed-active: #{colors.$state-changed-darker};
         --rui-color-state-on-changed: #{colors.$on-state-changed};
+        --rui-color-state-changed-text: var(--rui-color-state-changed);
+        --rui-color-state-changed-text-hover: var(--rui-color-state-changed-hover);
+        --rui-color-state-changed-text-active: var(--rui-color-state-changed-active);
 
         // Neutral colors
         --rui-color-neutral-light: #{colors.$white};
@@ -416,16 +428,16 @@
         --rui-Badge--outline--dark__color: var(--rui-color-neutral-dark);
 
         // Badge: outline priority: valid state
-        --rui-Badge--outline--state-valid__color: var(--rui-color-state-valid);
+        --rui-Badge--outline--state-valid__color: var(--rui-color-state-valid-text);
 
         // Badge: outline priority: invalid state
-        --rui-Badge--outline--state-invalid__color: var(--rui-color-state-invalid);
+        --rui-Badge--outline--state-invalid__color: var(--rui-color-state-invalid-text);
 
         // Badge: outline priority: warning state
-        --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning);
+        --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning-text);
 
         // Badge: outline priority: changed state
-        --rui-Badge--outline--state-changed__color: var(--rui-color-state-changed);
+        --rui-Badge--outline--state-changed__color: var(--rui-color-state-changed-text);
 
         //
         // Button
@@ -929,28 +941,28 @@
         --rui-FormField--invalid--default__border-color: var(--rui-color-state-invalid);
         --rui-FormField--invalid--default__background: var(--rui-color-background-state-invalid);
         --rui-FormField--invalid--default__check-background-color: var(--rui-FormField--invalid--default__background);
-        --rui-FormField--invalid--default__surrounding-text-color: var(--rui-color-state-invalid);
+        --rui-FormField--invalid--default__surrounding-text-color: var(--rui-color-state-invalid-text);
         --rui-FormField--invalid--checked__check-background-color: var(--rui-FormField--invalid--default__border-color);
 
         // Form fields: states: valid
         --rui-FormField--valid--default__border-color: var(--rui-color-state-valid);
         --rui-FormField--valid--default__background: var(--rui-color-background-state-valid);
         --rui-FormField--valid--default__check-background-color: var(--rui-FormField--valid--default__background);
-        --rui-FormField--valid--default__surrounding-text-color: var(--rui-color-state-valid);
+        --rui-FormField--valid--default__surrounding-text-color: var(--rui-color-state-valid-text);
         --rui-FormField--valid--checked__check-background-color: var(--rui-FormField--valid--default__border-color);
 
         // Form fields: states: warning
         --rui-FormField--warning--default__border-color: var(--rui-color-state-warning-hover);
         --rui-FormField--warning--default__background: var(--rui-color-background-state-warning);
         --rui-FormField--warning--default__check-background-color: var(--rui-FormField--warning--default__background);
-        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-active);
+        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-text-active);
         --rui-FormField--warning--checked__check-background-color: var(--rui-FormField--warning--default__border-color);
 
         // Form fields: states: changed
         --rui-FormField--changed--default__border-color: var(--rui-color-state-changed);
         --rui-FormField--changed--default__background: var(--rui-color-background-state-changed);
         --rui-FormField--changed--default__check-background-color: var(--rui-FormField--changed--default__background);
-        --rui-FormField--changed--default__surrounding-text-color: var(--rui-color-state-changed);
+        --rui-FormField--changed--default__surrounding-text-color: var(--rui-color-state-changed-text);
         --rui-FormField--changed--checked__check-background-color: var(--rui-FormField--changed--default__border-color);
 
         // Form fields: box fields

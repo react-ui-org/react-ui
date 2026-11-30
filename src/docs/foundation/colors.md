@@ -129,10 +129,13 @@ look like the success, warning, and danger feedback colors by default, but they
 are separate and can be customized independently. The changed state has a color
 of its own.
 
-State colors are meant for borders, text on the surrounding
-[content layer](#content-layers), checked checkboxes, radios, and toggles, and
-the background of filled badges. Form fields use them for their border, label,
-and help text.
+Each state has two sets of colors:
+
+- `state-<state>` for decorations, such as form field borders, checked
+  checkboxes, radios, and toggles, and the background of filled badges,
+- `state-<state>-text` for text and links on the surrounding
+  [content layer](#content-layers), such as form field labels and help texts.
+  It needs more contrast than decorations, so it can be darker.
 
 Use the `on-*` color for text and icons placed on a state color, e.g.
 `state-on-valid` on `state-valid`.
@@ -144,10 +147,20 @@ Use the `on-*` color for text and icons placed on a state color, e.g.
   <rui-swatch color="state-on-valid"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="state-valid-text"></rui-swatch>
+  <rui-swatch color="state-valid-text-hover"></rui-swatch>
+  <rui-swatch color="state-valid-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="state-invalid"></rui-swatch>
   <rui-swatch color="state-invalid-hover"></rui-swatch>
   <rui-swatch color="state-invalid-active"></rui-swatch>
   <rui-swatch color="state-on-invalid"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-invalid-text"></rui-swatch>
+  <rui-swatch color="state-invalid-text-hover"></rui-swatch>
+  <rui-swatch color="state-invalid-text-active"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-warning"></rui-swatch>
@@ -156,10 +169,20 @@ Use the `on-*` color for text and icons placed on a state color, e.g.
   <rui-swatch color="state-on-warning"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="state-warning-text"></rui-swatch>
+  <rui-swatch color="state-warning-text-hover"></rui-swatch>
+  <rui-swatch color="state-warning-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="state-changed"></rui-swatch>
   <rui-swatch color="state-changed-hover"></rui-swatch>
   <rui-swatch color="state-changed-active"></rui-swatch>
   <rui-swatch color="state-on-changed"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-changed-text"></rui-swatch>
+  <rui-swatch color="state-changed-text-hover"></rui-swatch>
+  <rui-swatch color="state-changed-text-active"></rui-swatch>
 </div>
 
 ## Neutral Colors
