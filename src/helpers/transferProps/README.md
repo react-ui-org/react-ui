@@ -11,7 +11,7 @@ props are:
 - `children`
 - `className`
 - `contentEditable`
-- `dangerouslySetInnerHtml`
+- `dangerouslySetInnerHTML`
 - `ref`
 - `staticContext`
 - `style`
