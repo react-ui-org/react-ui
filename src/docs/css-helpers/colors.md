@@ -6,7 +6,8 @@ Helpers for text and background.
 
 The text color helpers allow coloring any text with predefined
 [text colors](/docs/foundation/colors#text-colors),
-[feedback colors](/docs/foundation/colors#feedback-colors), and
+[feedback colors](/docs/foundation/colors#feedback-colors),
+[state colors](/docs/foundation/colors#state-colors), and
 [neutral colors](/docs/foundation/colors#neutral-colors).
 
 ```docoff-react-preview
@@ -36,6 +37,18 @@ The text color helpers allow coloring any text with predefined
   </docoff-placeholder>
   <docoff-placeholder bordered>
     <code className="text-info">.text-info</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="text-state-valid">.text-state-valid</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="text-state-invalid">.text-state-invalid</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="text-state-warning">.text-state-warning</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="text-state-changed">.text-state-changed</code>
   </docoff-placeholder>
   <docoff-placeholder bordered dark>
     <code className="text-light">.text-light</code>
@@ -91,6 +104,18 @@ used only in CSS).
   </docoff-placeholder>
   <docoff-placeholder bordered>
     <code className="bg-info">.bg-info</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="bg-state-valid">.bg-state-valid</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="bg-state-invalid">.bg-state-invalid</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="bg-state-warning">.bg-state-warning</code>
+  </docoff-placeholder>
+  <docoff-placeholder bordered>
+    <code className="bg-state-changed">.bg-state-changed</code>
   </docoff-placeholder>
   <docoff-placeholder bordered>
     <code className="bg-light">.bg-light</code>

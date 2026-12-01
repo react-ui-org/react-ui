@@ -3,6 +3,7 @@ import type {
   FeedbackColor,
   NeutralColor,
   Priority,
+  State,
 } from '../../types';
 
 export type BadgePriority = Exclude<Priority, 'flat'>;
@@ -21,4 +22,9 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
    * Visual priority to highlight or suppress the badge.
    */
   priority?: BadgePriority;
+  /**
+   * Alter the badge to reflect the state of its data, e.g. a validation result or a change
+   * against the saved value. Takes precedence over `color`.
+   */
+  state?: State;
 };

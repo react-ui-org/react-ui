@@ -770,6 +770,92 @@ React.createElement(() => {
 });
 ```
 
+## States
+
+Use a state when the modal shows or edits an entity with data, e.g. a form for
+one record, and should show the condition of that data. Set it with the `state`
+prop, which implements the [state
+collection](/docs/foundation/collections#states): `valid`, `invalid` and
+`warning` for the result of validation, and `changed` for data that differs from
+the saved one. Like `color`, the state is applied to the border of the modal and
+the modal footer.
+
+Pick a color when the modal has a meaning that doesn't depend on data, e.g. a
+warning before a destructive action. Use a state when the data decides how the
+modal looks. When both `state` and `color` are set, `state` takes precedence.
+
+A modal shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.
+
+```docoff-react-preview
+React.createElement(() => {
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [modalState, setModalState] = React.useState('changed');
+  const modalCloseButtonRef = React.useRef();
+  {/*
+    The `preventScrollUnderneath` feature is necessary for Modals to work in
+    React UI docs. You may not need it in your application.
+  */}
+  return (
+    <GlobalPropsProvider globalProps={{
+      Modal: { preventScrollUnderneath: window.document.documentElement }
+    }}>
+      <Button
+        label="Launch modal with state options"
+        onClick={() => setModalOpen(true)}
+      />
+      <div>
+        {modalOpen && (
+          <Modal
+            closeButtonRef={modalCloseButtonRef}
+            state={modalState}
+          >
+            <ModalHeader>
+              <ModalTitle>Modal state</ModalTitle>
+              <ModalCloseButton onClick={() => setModalOpen(false)} />
+            </ModalHeader>
+            <ModalBody>
+              <ModalContent>
+                <Radio
+                  label="Modal state"
+                  onChange={(e) => setModalState(e.target.value)}
+                  options={[
+                    {
+                      label: 'valid',
+                      value: 'valid',
+                    },
+                    {
+                      label: 'warning',
+                      value: 'warning',
+                    },
+                    {
+                      label: 'invalid',
+                      value: 'invalid',
+                    },
+                    {
+                      label: 'changed',
+                      value: 'changed',
+                    },
+                  ]}
+                  value={modalState}
+                />
+              </ModalContent>
+            </ModalBody>
+            <ModalFooter>
+              <Button
+                label="Close"
+                onClick={() => setModalOpen(false)}
+                ref={modalCloseButtonRef}
+              />
+            </ModalFooter>
+          </Modal>
+        )}
+      </div>
+    </GlobalPropsProvider>
+  );
+});
+```
+
 ## Mouse and Keyboard Control
 
 Modal can be controlled either by mouse or keyboard. To enhance user
@@ -1300,6 +1386,19 @@ Where:
   [color collections](/docs/foundation/collections#colors)
   (check [color variants](#color-variants) and [API](#api) to see which
   collections are supported),
+- `<PROPERTY>` is one of `border-color` or `background-color`.
+
+### Theming States
+
+It's possible to adjust the theme of specific state. Naming convention looks as
+follows:
+
+`--rui-Modal--state-<STATE>__<PROPERTY>`
+
+Where:
+
+- `<STATE>` is a value from the
+  [state collection](/docs/foundation/collections#states),
 - `<PROPERTY>` is one of `border-color` or `background-color`.
 
 [button-attributes]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attributes

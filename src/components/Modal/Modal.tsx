@@ -16,6 +16,7 @@ import { classNames } from '../../helpers/classNames';
 import { transferProps } from '../../helpers/transferProps';
 import { withGlobalProps } from '../../providers/globalProps';
 import { getRootColorClassName } from '../_helpers/getRootColorClassName';
+import { getRootStateClassName } from '../_helpers/getRootStateClassName';
 import { dialogOnCancelHandler } from './_helpers/dialogOnCancelHandler';
 import { dialogOnClickHandler } from './_helpers/dialogOnClickHandler';
 import { dialogOnCloseHandler } from './_helpers/dialogOnCloseHandler';
@@ -38,15 +39,18 @@ const preRender = (
   dialogRef: RefObject<HTMLDialogElement | null>,
   position: ModalPosition,
   size: ModalSize,
+  state: ModalProps['state'],
   events: ModalEvents,
-  restProps: Omit<ModalProps, 'children' | 'color' | 'position' | 'size'>,
+  restProps: Omit<ModalProps, 'children' | 'color' | 'position' | 'size' | 'state'>,
 ) => (
   <dialog
     {...transferProps(restProps)}
     {...transferProps(events)}
     className={classNames(
       styles.root,
-      color && getRootColorClassName(styles, color),
+      state
+        ? getRootStateClassName(styles, state)
+        : color && getRootColorClassName(styles, color),
       getSizeClassName(styles, size),
       getPositionClassName(styles, position),
     )}
@@ -70,6 +74,7 @@ export const Modal: React.FunctionComponent<ModalProps> = ({
   preventScrollUnderneath = window.document.body,
   primaryButtonRef,
   size = 'medium',
+  state,
   ...restProps
 }: ModalProps) => {
   const internalDialogRef = useRef<HTMLDialogElement>(null);
@@ -147,6 +152,7 @@ export const Modal: React.FunctionComponent<ModalProps> = ({
       internalDialogRef,
       position,
       size,
+      state,
       events,
       restProps,
     );
@@ -159,6 +165,7 @@ export const Modal: React.FunctionComponent<ModalProps> = ({
       internalDialogRef,
       position,
       size,
+      state,
       events,
       restProps,
     ),

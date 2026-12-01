@@ -2,7 +2,10 @@ import type {
   HTMLAttributes,
   ReactNode,
 } from 'react';
-import type { FeedbackColor } from '../../types';
+import type {
+  FeedbackColor,
+  State,
+} from '../../types';
 
 export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
   /**
@@ -29,6 +32,11 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
    * Add shadow to pull the card above surface.
    */
   raised?: boolean;
+  /**
+   * Alter the card to reflect the state of its data, e.g. a validation result or a change
+   * against the saved value. Takes precedence over `color`.
+   */
+  state?: State;
 };
 
 export type CardBodyProps = HTMLAttributes<HTMLDivElement> & {
