@@ -4276,13 +4276,19 @@ and is applied to the border of the modal and the modal footer.</p>
   );
 });</code></pre>
 <h2 id="states">States</h2>
-<p>Modal can reflect the <a href="/docs/foundation/collections#states">state</a> of the data
-it contains using the <code>state</code> prop, e.g. the changed state when the user edited
-the data in the modal and has not saved it yet. Like <code>color</code>, the state is
-applied to the border of the modal and the modal footer. When both <code>state</code> and
-<code>color</code> are set, <code>state</code> takes precedence.</p>
-<p>A modal shows one state at a time. When changed data is also invalid, it's up
-to you to pick the state that matters more to the user.</p>
+<p>Use a state when the modal shows or edits an entity, e.g. a form for one
+record, and should show the condition of its data. Set it with the <code>state</code>
+prop, which implements the
+<a href="/docs/foundation/collections#states">state collection</a>:
+<code>valid</code>, <code>invalid</code> and <code>warning</code> for the result of validation, and <code>changed</code>
+for data that differs from the saved one, e.g. edits the user has not saved
+yet. Like <code>color</code>, the state is applied to the border of the modal and the
+modal footer.</p>
+<p>Pick a color when the modal has a meaning that doesn't depend on data, e.g. a
+warning before a destructive action. Use a state when the data decides how the
+modal looks. When both <code>state</code> and <code>color</code> are set, <code>state</code> takes precedence.</p>
+<p>A modal shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">React.createElement(() =&gt; {
   const [modalOpen, setModalOpen] = React.useState(false);
   const [modalState, setModalState] = React.useState('changed');
