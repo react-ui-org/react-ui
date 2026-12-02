@@ -297,8 +297,9 @@ Actions), please follow these guidelines:
 7. **Request reviews only when a pull request is ready.** A draft has no
    reviewers.
 
-    1. **Open work in progress as a draft without reviewers.** Request reviews
-       when you mark it _Ready for review_.
+    1. **Open work in progress as a draft without reviewers.** Code owners are
+       requested automatically when you mark it _Ready for review_. Add other
+       reviewers only if needed.
     2. **When you convert a pull request back to draft,** remove its pending
        review requests.
     3. **Do not review a draft or request reviews on it** unless its author

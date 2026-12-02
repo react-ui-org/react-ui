@@ -18,8 +18,8 @@ Follow
 
 ## Reviewers
 
-Open a draft pull request without reviewers, and request reviews only when
-marking it ready for review. Follow
+Open a draft pull request without reviewers. Code owners are requested
+automatically when it is marked ready for review. Follow
 [General Guidelines › Git Workflow](../../src/docs/contribute/general-guidelines.md#git-workflow).
 
 ## Reference
