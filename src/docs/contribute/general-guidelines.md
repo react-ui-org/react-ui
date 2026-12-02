@@ -294,6 +294,16 @@ Actions), please follow these guidelines:
     2. **If there is no issue for your changes,** add your pull request in its
        _Projects_ section and move it to _In review_.
 
+7. **Request reviews only when a pull request is ready.** A draft has no
+   reviewers.
+
+    1. **Open work in progress as a draft without reviewers.** Request reviews
+       when you mark it _Ready for review_.
+    2. **When you convert a pull request back to draft,** remove its pending
+       review requests.
+    3. **Do not review a draft or request reviews on it** unless its author
+       asks you to.
+
 Pull requests are assigned to their author and labelled automatically. You can
 add more labels to better qualify the nature of the change — in such case, it
 will be included in all corresponding changelog groups. Or use the
