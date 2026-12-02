@@ -2,6 +2,25 @@ name: Playwright
 
 on:
   pull_request:
+    # Skip when a pull request changes only docs or AI agent and development
+    # environment tooling, which never reaches the Playwright container.
+    # Playwright must not be a required check: skipped runs report no status.
+    paths-ignore:
+      - '**/*.md'
+      - '.claude/**'
+      - '.codex/**'
+      - '.devcontainer/**'
+      - '.markdownlint.jsonc'
+      - '.mcp.json'
+      - 'docker/mkdocs/**'
+      - 'docker/react_ui_devcontainer/**'
+      - 'docker/react_ui_devcontainer_local/**'
+      - 'mkdocs.yml'
+      - 'opencode.json'
+      - 'scripts/auto-start-mkdocs.sh'
+      - 'scripts/auto-start-node.sh'
+      - 'scripts/mcps/**'
+      - 'src/docs/**'
   schedule:
     - cron: '0 6 * * *' # daily at 6:00 UTC (7:00 CET, 8:00 CEST)
 
