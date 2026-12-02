@@ -216,7 +216,7 @@
     --rui-Badge--filled--state-valid__background-color: var(--rui-color-background-state-valid);
     --rui-Badge--filled--state-invalid__color: var(--rui-color-state-invalid);
     --rui-Badge--filled--state-invalid__background-color: var(--rui-color-background-state-invalid);
-    --rui-Badge--filled--state-warning__color: var(--rui-color-state-warning-active);
+    --rui-Badge--filled--state-warning__color: var(--rui-color-state-warning);
     --rui-Badge--filled--state-warning__background-color: var(--rui-color-background-state-warning);
     --rui-Badge--filled--state-changed__color: var(--rui-color-state-changed);
     --rui-Badge--filled--state-changed__background-color: var(--rui-color-background-state-changed);
@@ -229,7 +229,7 @@
     --rui-Badge--outline--dark__color: var(--rui-color-neutral-dark);
     --rui-Badge--outline--state-valid__color: var(--rui-color-state-valid);
     --rui-Badge--outline--state-invalid__color: var(--rui-color-state-invalid);
-    --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning-active);
+    --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning);
     --rui-Badge--outline--state-changed__color: var(--rui-color-state-changed);
     --rui-Button__font-weight: var(--rui-font-weight-base);
     --rui-Button__letter-spacing: 0;
@@ -571,7 +571,7 @@
     --rui-Card--state-invalid__border-color: var(--rui-color-state-invalid);
     --rui-Card--state-invalid__background-color: var(--rui-color-background-layer-1);
     --rui-Card--state-warning__color: var(--rui-color-text-primary);
-    --rui-Card--state-warning__border-color: var(--rui-color-state-warning-hover);
+    --rui-Card--state-warning__border-color: var(--rui-color-state-warning);
     --rui-Card--state-warning__background-color: var(--rui-color-background-layer-1);
     --rui-Card--state-changed__color: var(--rui-color-text-primary);
     --rui-Card--state-changed__border-color: var(--rui-color-state-changed);
@@ -602,10 +602,10 @@
     --rui-FormField--valid--default__check-background-color: var(--rui-FormField--valid--default__background);
     --rui-FormField--valid--default__surrounding-text-color: var(--rui-color-state-valid);
     --rui-FormField--valid--checked__check-background-color: var(--rui-FormField--valid--default__border-color);
-    --rui-FormField--warning--default__border-color: var(--rui-color-state-warning-hover);
+    --rui-FormField--warning--default__border-color: var(--rui-color-state-warning);
     --rui-FormField--warning--default__background: var(--rui-color-background-state-warning);
     --rui-FormField--warning--default__check-background-color: var(--rui-FormField--warning--default__background);
-    --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-active);
+    --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning);
     --rui-FormField--warning--checked__check-background-color: var(--rui-FormField--warning--default__border-color);
     --rui-FormField--changed--default__border-color: var(--rui-color-state-changed);
     --rui-FormField--changed--default__background: var(--rui-color-background-state-changed);
@@ -703,7 +703,7 @@
     --rui-Modal--state-valid__background-color: var(--rui-color-background-state-valid);
     --rui-Modal--state-invalid__border-color: var(--rui-color-state-invalid);
     --rui-Modal--state-invalid__background-color: var(--rui-color-background-state-invalid);
-    --rui-Modal--state-warning__border-color: var(--rui-color-state-warning-hover);
+    --rui-Modal--state-warning__border-color: var(--rui-color-state-warning);
     --rui-Modal--state-warning__background-color: var(--rui-color-background-state-warning);
     --rui-Modal--state-changed__border-color: var(--rui-color-state-changed);
     --rui-Modal--state-changed__background-color: var(--rui-color-background-state-changed);
