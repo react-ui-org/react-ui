@@ -20,8 +20,9 @@ export const Badge: React.FunctionComponent<BadgeProps> = ({
     className={classNames(
       styles.root,
       getRootPriorityClassName(styles, priority),
-      getRootColorClassName(styles, color),
-      getRootStateClassName(styles, state),
+      state
+        ? getRootStateClassName(styles, state)
+        : getRootColorClassName(styles, color),
     )}
   >
     {label}

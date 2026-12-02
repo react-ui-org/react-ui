@@ -3,6 +3,7 @@ import {
   propTests,
   test,
 } from '../../../../tests/playwright';
+import { colorWithStatePropTest } from './_propTests/Modal/colorWithStatePropTest';
 import { positionPropTest } from './_propTests/Modal/positionPropTest';
 import { sizePropTest } from './_propTests/Modal/sizePropTest';
 
@@ -12,13 +13,7 @@ test.describe('Modal', () => {
       ...propTests.defaultComponentPropTest,
       ...propTests.feedbackColorPropTest,
       ...propTests.statePropTest,
-      {
-        name: 'color:string=danger & state:string=valid',
-        props: {
-          color: 'danger',
-          state: 'valid',
-        },
-      },
+      ...colorWithStatePropTest,
       ...positionPropTest,
       ...sizePropTest,
     ].forEach(({

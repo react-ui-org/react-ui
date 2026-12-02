@@ -3673,17 +3673,25 @@ Actions), please follow these guidelines:</p>
    will know the issue is linked correctly when it appears in the <em>Linked
    issues</em> section of the PR. (Having the issue mentioned in commit message
    and/or PR name does <em>not</em> have this effect.)</li>
-<li><strong>If there is no issue for your changes, please add your PR to <code>The
-   Board</code></strong> GitHub project in the <em>Projects</em> section of the PR. The correct
-   board column will be selected automatically. This helps us keep track of
-   what is in development.</li>
+</ol>
+</li>
+<li>
+<p><strong>Track your work on <code>The Board</code></strong> GitHub project. This helps us keep track
+   of what is in development.</p>
+<ol>
+<li><strong>If an issue exists for your changes,</strong> track the issue and do not add
+   the pull request: when you start working on the issue, assign it to
+   yourself and move it to <em>In progress</em>. Move it to <em>In review</em> when you
+   open the pull request.</li>
+<li><strong>If there is no issue for your changes,</strong> add your pull request in its
+   <em>Projects</em> section and move it to <em>In review</em>.</li>
 </ol>
 </li>
 </ol>
-<p>Pull requests are labelled automatically. You can add more labels to better
-qualify the nature of the change — in such case, it will be included in all
-corresponding changelog groups. Or use the <code>skip changelog</code> label to exclude a
-pull request from the changelog.</p>
+<p>Pull requests are assigned to their author and labelled automatically. You can
+add more labels to better qualify the nature of the change — in such case, it
+will be included in all corresponding changelog groups. Or use the
+<code>skip changelog</code> label to exclude a pull request from the changelog.</p>
 <h2 id="package-linking">Package Linking</h2>
 <p>The best way for development of React UI is to link <code>react-ui</code> into your
 application with <code>npm link</code> so you can see it in action.</p>

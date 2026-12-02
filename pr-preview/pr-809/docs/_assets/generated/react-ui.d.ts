@@ -69,7 +69,7 @@ export type BadgeProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> &
 	priority?: BadgePriority;
 	/**
 	 * Alter the badge to reflect the state of its data, e.g. a validation result or a change
-	 * against the saved value.
+	 * against the saved value. Takes precedence over `color`.
 	 */
 	state?: State;
 };
@@ -243,7 +243,7 @@ export type CardProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> & 
 	raised?: boolean;
 	/**
 	 * Alter the card to reflect the state of its data, e.g. a validation result or a change
-	 * against the saved value.
+	 * against the saved value. Takes precedence over `color`.
 	 */
 	state?: State;
 };
@@ -827,7 +827,7 @@ export type ModalProps = Omit<React$1.DialogHTMLAttributes<HTMLDialogElement>, "
 	size?: ModalSize;
 	/**
 	 * Alter the modal to reflect the state of its data, e.g. a validation result or a change
-	 * against the saved value.
+	 * against the saved value. Takes precedence over `color`.
 	 */
 	state?: State;
 };

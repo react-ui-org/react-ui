@@ -4,6 +4,7 @@ import {
   propTests,
   test,
 } from '../../../../tests/playwright';
+import { colorWithStatePropTest } from './_propTests/colorWithStatePropTest';
 import { labelPropTest } from './_propTests/labelPropTest';
 import { priorityPropTest } from './_propTests/priorityPropTest';
 
@@ -23,13 +24,10 @@ test.describe('Badge', () => {
         propTests.statePropTest,
         priorityPropTest,
       ]),
-      {
-        name: 'color:string=danger & state:string=valid',
-        props: {
-          color: 'danger',
-          state: 'valid',
-        },
-      },
+      ...mixPropTests([
+        colorWithStatePropTest,
+        priorityPropTest,
+      ]),
     ].forEach(({
       name,
       onBeforeTest,

@@ -381,7 +381,7 @@
         --rui-Badge--filled--state-invalid__background-color: var(--rui-color-background-state-invalid);
 
         // Badge: filled priority: warning state
-        --rui-Badge--filled--state-warning__color: var(--rui-color-state-warning);
+        --rui-Badge--filled--state-warning__color: var(--rui-color-state-warning-active);
         --rui-Badge--filled--state-warning__background-color: var(--rui-color-background-state-warning);
 
         // Badge: filled priority: changed state
@@ -418,7 +418,7 @@
         --rui-Badge--outline--state-invalid__color: var(--rui-color-state-invalid);
 
         // Badge: outline priority: warning state
-        --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning);
+        --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning-active);
 
         // Badge: outline priority: changed state
         --rui-Badge--outline--state-changed__color: var(--rui-color-state-changed);
@@ -878,7 +878,7 @@
 
         // Card: state: warning
         --rui-Card--state-warning__color: var(--rui-color-text-primary);
-        --rui-Card--state-warning__border-color: var(--rui-color-state-warning);
+        --rui-Card--state-warning__border-color: var(--rui-color-state-warning-hover);
         --rui-Card--state-warning__background-color: var(--rui-color-background-layer-1);
 
         // Card: state: changed
@@ -1088,7 +1088,7 @@
         --rui-Modal--state-invalid__background-color: var(--rui-color-background-state-invalid);
 
         // Modal: warning state
-        --rui-Modal--state-warning__border-color: var(--rui-color-state-warning);
+        --rui-Modal--state-warning__border-color: var(--rui-color-state-warning-hover);
         --rui-Modal--state-warning__background-color: var(--rui-color-background-state-warning);
 
         // Modal: changed state

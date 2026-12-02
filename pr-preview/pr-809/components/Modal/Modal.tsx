@@ -48,8 +48,9 @@ const preRender = (
     {...transferProps(events)}
     className={classNames(
       styles.root,
-      color && getRootColorClassName(styles, color),
-      getRootStateClassName(styles, state),
+      state
+        ? getRootStateClassName(styles, state)
+        : color && getRootColorClassName(styles, color),
       getSizeClassName(styles, size),
       getPositionClassName(styles, position),
     )}

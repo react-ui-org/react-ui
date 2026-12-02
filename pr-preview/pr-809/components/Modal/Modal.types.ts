@@ -99,7 +99,7 @@ export type ModalProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'color'> 
   size?: ModalSize;
   /**
    * Alter the modal to reflect the state of its data, e.g. a validation result or a change
-   * against the saved value.
+   * against the saved value. Takes precedence over `color`.
    */
   state?: State;
 };

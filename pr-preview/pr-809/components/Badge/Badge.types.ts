@@ -24,7 +24,7 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
   priority?: BadgePriority;
   /**
    * Alter the badge to reflect the state of its data, e.g. a validation result or a change
-   * against the saved value.
+   * against the saved value. Takes precedence over `color`.
    */
   state?: State;
 };
