@@ -164,9 +164,9 @@
         --rui-color-text-primary-disabled: #{colors.$gray-300};
         --rui-color-text-secondary: #{colors.$gray-500};
         --rui-color-text-secondary-disabled: #{colors.$gray-300};
-        --rui-color-text-link: #{colors.$note};
-        --rui-color-text-link-hover: #{colors.$note-dark};
-        --rui-color-text-link-active: #{colors.$note-darker};
+        --rui-color-text-link: #{colors.$link};
+        --rui-color-text-link-hover: #{colors.$link-dark};
+        --rui-color-text-link-active: #{colors.$link-darker};
 
         // Action colors
         --rui-color-action-primary: #{colors.$primary};
@@ -203,10 +203,6 @@
         --rui-color-feedback-info-hover: #{colors.$info-dark};
         --rui-color-feedback-info-active: #{colors.$info-darker};
         --rui-color-feedback-on-info: #{colors.$on-info};
-        --rui-color-feedback-note: #{colors.$note};
-        --rui-color-feedback-note-hover: #{colors.$note-dark};
-        --rui-color-feedback-note-active: #{colors.$note-darker};
-        --rui-color-feedback-on-note: #{colors.$on-note};
 
         // State colors
         --rui-color-state-valid: #{colors.$state-valid};
@@ -249,7 +245,6 @@
         --rui-color-background-danger: #{colors.$danger-light};
         --rui-color-background-help: #{colors.$help-light};
         --rui-color-background-info: #{colors.$info-light};
-        --rui-color-background-note: #{colors.$note-light};
         --rui-color-background-state-valid: #{colors.$state-valid-light};
         --rui-color-background-state-invalid: #{colors.$state-invalid-light};
         --rui-color-background-state-warning: #{colors.$state-warning-light};
@@ -333,11 +328,6 @@
         --rui-Alert--help__foreground-color: var(--rui-color-feedback-help);
         --rui-Alert--help__background-color: var(--rui-color-background-help);
 
-        // Alert: variant: note
-        --rui-Alert--note__color: var(--rui-color-text-primary);
-        --rui-Alert--note__foreground-color: var(--rui-color-feedback-note);
-        --rui-Alert--note__background-color: var(--rui-color-background-note);
-
         // Alert: variant: light
         --rui-Alert--light__color: var(--rui-color-neutral-on-light);
         --rui-Alert--light__foreground-color: var(--rui-color-neutral-on-light);
@@ -374,10 +364,6 @@
         --rui-Badge--filled--info__color: var(--rui-color-feedback-on-info);
         --rui-Badge--filled--info__background-color: var(--rui-color-feedback-info);
 
-        // Badge: filled priority: note variant
-        --rui-Badge--filled--note__color: var(--rui-color-feedback-on-note);
-        --rui-Badge--filled--note__background-color: var(--rui-color-feedback-note);
-
         // Badge: filled priority: light variant
         --rui-Badge--filled--light__color: var(--rui-color-neutral-on-light);
         --rui-Badge--filled--light__background-color: var(--rui-color-neutral-light);
@@ -402,9 +388,6 @@
 
         // Badge: outline priority: info variant
         --rui-Badge--outline--info__color: var(--rui-color-feedback-info);
-
-        // Badge: outline priority: note variant
-        --rui-Badge--outline--note__color: var(--rui-color-feedback-note);
 
         // Badge: outline priority: light variant
         --rui-Badge--outline--light__color: var(--rui-color-neutral-light);
@@ -541,20 +524,6 @@
         --rui-Button--filled--info--active__background: var(--rui-color-feedback-info-active);
         --rui-Button--filled--info--active__box-shadow: none;
 
-        // Buttons: filled priority: note variant
-        --rui-Button--filled--note--default__color: var(--rui-color-feedback-on-note);
-        --rui-Button--filled--note--default__border-color: var(--rui-color-feedback-note);
-        --rui-Button--filled--note--default__background: var(--rui-color-feedback-note);
-        --rui-Button--filled--note--default__box-shadow: none;
-        --rui-Button--filled--note--hover__color: var(--rui-color-feedback-on-note);
-        --rui-Button--filled--note--hover__border-color: var(--rui-color-feedback-note-hover);
-        --rui-Button--filled--note--hover__background: var(--rui-color-feedback-note-hover);
-        --rui-Button--filled--note--hover__box-shadow: none;
-        --rui-Button--filled--note--active__color: var(--rui-color-feedback-on-note);
-        --rui-Button--filled--note--active__border-color: var(--rui-color-feedback-note-active);
-        --rui-Button--filled--note--active__background: var(--rui-color-feedback-note-active);
-        --rui-Button--filled--note--active__box-shadow: none;
-
         // Buttons: filled priority: light variant
         --rui-Button--filled--light--default__color: var(--rui-color-neutral-on-light);
         --rui-Button--filled--light--default__border-color: var(--rui-color-neutral-light);
@@ -673,17 +642,6 @@
         --rui-Button--outline--info--active__border-color: var(--rui-color-feedback-info-active);
         --rui-Button--outline--info--active__background: var(--rui-color-feedback-info-active);
 
-        // Buttons: outline priority: note variant
-        --rui-Button--outline--note--default__color: var(--rui-color-feedback-note);
-        --rui-Button--outline--note--default__border-color: var(--rui-color-feedback-note);
-        --rui-Button--outline--note--default__background: transparent;
-        --rui-Button--outline--note--hover__color: var(--rui-color-feedback-on-note);
-        --rui-Button--outline--note--hover__border-color: var(--rui-color-feedback-note-hover);
-        --rui-Button--outline--note--hover__background: var(--rui-color-feedback-note-hover);
-        --rui-Button--outline--note--active__color: var(--rui-color-feedback-on-note);
-        --rui-Button--outline--note--active__border-color: var(--rui-color-feedback-note-active);
-        --rui-Button--outline--note--active__background: var(--rui-color-feedback-note-active);
-
         // Buttons: outline priority: light variant
         --rui-Button--outline--light--default__color: var(--rui-color-neutral-light);
         --rui-Button--outline--light--default__border-color: var(--rui-color-neutral-light);
@@ -771,14 +729,6 @@
         --rui-Button--flat--info--hover__background: var(--rui-color-background-info);
         --rui-Button--flat--info--active__color: var(--rui-color-feedback-info-active);
         --rui-Button--flat--info--active__background: var(--rui-color-background-info);
-
-        // Buttons: flat priority: note variant
-        --rui-Button--flat--note--default__color: var(--rui-color-feedback-note);
-        --rui-Button--flat--note--default__background: transparent;
-        --rui-Button--flat--note--hover__color: var(--rui-color-feedback-note-hover);
-        --rui-Button--flat--note--hover__background: var(--rui-color-background-note);
-        --rui-Button--flat--note--active__color: var(--rui-color-feedback-note-active);
-        --rui-Button--flat--note--active__background: var(--rui-color-background-note);
 
         // Buttons: flat priority: light variant
         --rui-Button--flat--light--default__color: var(--rui-color-neutral-light);
@@ -877,11 +827,6 @@
         --rui-Card--help__color: var(--rui-color-text-primary);
         --rui-Card--help__border-color: var(--rui-color-feedback-help);
         --rui-Card--help__background-color: var(--rui-color-background-layer-1);
-
-        // Card: variant: note
-        --rui-Card--note__color: var(--rui-color-text-primary);
-        --rui-Card--note__border-color: var(--rui-color-feedback-note);
-        --rui-Card--note__background-color: var(--rui-color-background-layer-1);
 
         // Card: variant: light
         --rui-Card--light__color: var(--rui-color-text-primary);
@@ -1085,10 +1030,6 @@
         // Modal: help variant
         --rui-Modal--help__border-color: var(--rui-color-feedback-help);
         --rui-Modal--help__background-color: var(--rui-color-background-help);
-
-        // Modal: note variant
-        --rui-Modal--note__border-color: var(--rui-color-feedback-note);
-        --rui-Modal--note__background-color: var(--rui-color-background-note);
 
         //
         // Paper

@@ -3335,6 +3335,8 @@ not least, the text colors define the color of links.</p>
 <p>Action colors communicate the <strong>importance</strong> of an action which can be primary
 or secondary. Using the <em>selected</em> color, you can also mark an action as the
 currently selected.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on an action color, e.g.
+<code>action-on-primary</code> on <code>action-primary</code>.</p>
 <div>
   <rui-swatch color="action-primary"></rui-swatch>
   <rui-swatch color="action-primary-hover"></rui-swatch>
@@ -3356,8 +3358,14 @@ currently selected.</p>
 
 <h2 id="feedback-colors">Feedback Colors</h2>
 <p>Feedback colors help communicate a meaning: green means success, orange means
-warning, and red means danger or error. On top of that, there are a few more
-feedback colors to fit various design situations.</p>
+warning, and red means danger or error. Two more colors are informative:</p>
+<ul>
+<li><code>info</code>: neutral information about the current situation or system state,
+  e.g. an operation in progress or a missing resource.</li>
+<li><code>help</code>: guidance on using the UI, e.g. tips, hints and explanations.</li>
+</ul>
+<p>Use the <code>on-*</code> color for text and icons placed on a feedback color, e.g.
+<code>feedback-on-success</code> on <code>feedback-success</code>.</p>
 <div>
   <rui-swatch color="feedback-success"></rui-swatch>
   <rui-swatch color="feedback-success-hover"></rui-swatch>
@@ -3388,18 +3396,16 @@ feedback colors to fit various design situations.</p>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
 </div>
-<div>
-  <rui-swatch color="feedback-note"></rui-swatch>
-  <rui-swatch color="feedback-note-hover"></rui-swatch>
-  <rui-swatch color="feedback-note-active"></rui-swatch>
-  <rui-swatch color="feedback-on-note"></rui-swatch>
-</div>
 
 <h2 id="state-colors">State Colors</h2>
 <p>State colors reflect the <a href="../collections/#states">state</a> of data in
 form fields. Valid, warning, and invalid states look like the success, warning,
 and danger feedback colors by default, but they are separate and can be
 customized independently. The changed state has a color of its own.</p>
+<p>State colors are meant for borders, for text on the surrounding
+<a href="#content-layers">content layer</a>, and for checked checkboxes, radios, and
+toggles. Form fields use them this way for their border, label, and help text.
+They are not meant as fills for text, so they have no <code>on-*</code> colors.</p>
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
@@ -3425,6 +3431,8 @@ customized independently. The changed state has a color of its own.</p>
 <p>Neutral colors are intended for neutral variants of components that support
 colors. The light color works well with dark backgrounds. Conversely, the dark
 color stands out on light backgrounds.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on a neutral color:
+<code>neutral-on-light</code> on <code>neutral-light</code> and <code>neutral-on-dark</code> on <code>neutral-dark</code>.</p>
 <div>
   <rui-swatch color="neutral-light"></rui-swatch>
   <rui-swatch color="neutral-light-hover"></rui-swatch>
@@ -3441,7 +3449,16 @@ color stands out on light backgrounds.</p>
 <h2 id="background-colors">Background Colors</h2>
 <p>Colors reserved for backgrounds.</p>
 <h3 id="content-layers">Content Layers</h3>
-<p>Backgrounds for the fundamental UI areas and content layering.</p>
+<p>Backgrounds for the fundamental UI areas and content layering:</p>
+<ul>
+<li><code>background-base</code> for the bottom-most layer of your UI,</li>
+<li><code>background-layer-1</code> for regular content, e.g. <a href="/components/Card">Card</a>,
+  <a href="/components/Paper">Paper</a>, and <a href="/components/Tabs">Tabs</a>,</li>
+<li><code>background-layer-2</code> for overlays, e.g. <a href="/components/Modal">Modal</a> and
+  <a href="/components/Popover">Popover</a>.</li>
+</ul>
+<p>Layers 1 and 2 can share a color in a light theme, but keep them apart: a dark
+theme needs them to differ.</p>
 <p>👉 Content layers can be separated from background using their
 <a href="/docs/foundation/shadows">shadow counterparts</a>: <code>background-layer-1</code> +
 <code>shadow-layer-1</code> etc.</p>
@@ -3472,7 +3489,9 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="action-backgrounds">Action Backgrounds</h3>
-<p>Backgrounds for areas with actionable content.</p>
+<p>Light tints of the <a href="#action-colors">action colors</a>. Flat
+<a href="/components/Button">Buttons</a> use them on hover and when pressed, and selected
+Buttons use <code>background-selected</code>.</p>
 <div>
   <rui-swatch color="background-primary"></rui-swatch>
   <rui-swatch color="background-secondary"></rui-swatch>
@@ -3480,18 +3499,24 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="feedback-backgrounds">Feedback Backgrounds</h3>
-<p>Backgrounds for feedback areas.</p>
+<p>Backgrounds for feedback surfaces, such as <a href="/components/Alert">Alert</a>,
+<a href="/components/Modal">Modal</a>, and flat <a href="/components/Button">Buttons</a> on hover and
+when pressed. Pair them with <a href="#feedback-colors">feedback colors</a>.</p>
 <div>
   <rui-swatch color="background-success"></rui-swatch>
   <rui-swatch color="background-warning"></rui-swatch>
   <rui-swatch color="background-danger"></rui-swatch>
   <rui-swatch color="background-help"></rui-swatch>
   <rui-swatch color="background-info"></rui-swatch>
-  <rui-swatch color="background-note"></rui-swatch>
 </div>
 
 <h3 id="state-backgrounds">State Backgrounds</h3>
-<p>Backgrounds for form fields in individual states.</p>
+<p>Backgrounds for components whose data is in a
+<a href="../collections/#states">state</a>, such as form fields. Pair them with
+<a href="#state-colors">state colors</a>.</p>
+<p>💡 State backgrounds may match feedback backgrounds, e.g.
+<code>background-state-valid</code> and <code>background-success</code>, but they are separate so
+you can customize states independently of feedback.</p>
 <div>
   <rui-swatch color="background-state-valid"></rui-swatch>
   <rui-swatch color="background-state-invalid"></rui-swatch>
