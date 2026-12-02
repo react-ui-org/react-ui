@@ -5,7 +5,7 @@ import { AnchorHTMLAttributes, ButtonHTMLAttributes, ChangeEvent, DialogHTMLAttr
 
 export type Breakpoint = "xs" | "sm" | "md" | "lg" | "xl" | "x2l" | "x3l";
 export type ActionColor = "primary" | "secondary" | "selected";
-export type FeedbackColor = "success" | "warning" | "danger" | "help" | "info" | "note";
+export type FeedbackColor = "success" | "warning" | "danger" | "help" | "info";
 export type NeutralColor = "light" | "dark";
 export type Color = ActionColor | FeedbackColor | NeutralColor;
 export type LabelPosition = "before" | "after";

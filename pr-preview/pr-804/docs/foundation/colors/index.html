@@ -3358,8 +3358,12 @@ currently selected.</p>
 
 <h2 id="feedback-colors">Feedback Colors</h2>
 <p>Feedback colors help communicate a meaning: green means success, orange means
-warning, and red means danger or error. On top of that, there are a few more
-feedback colors to fit various design situations.</p>
+warning, and red means danger or error. Two more colors are informative:</p>
+<ul>
+<li><code>info</code>: neutral information about the current situation or system state,
+  e.g. an operation in progress or a missing resource.</li>
+<li><code>help</code>: guidance on using the UI, e.g. tips, hints and explanations.</li>
+</ul>
 <p>Use the <code>on-*</code> color for text and icons placed on a feedback color, e.g.
 <code>feedback-on-success</code> on <code>feedback-success</code>.</p>
 <div>
@@ -3391,12 +3395,6 @@ feedback colors to fit various design situations.</p>
   <rui-swatch color="feedback-info-hover"></rui-swatch>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
-</div>
-<div>
-  <rui-swatch color="feedback-note"></rui-swatch>
-  <rui-swatch color="feedback-note-hover"></rui-swatch>
-  <rui-swatch color="feedback-note-active"></rui-swatch>
-  <rui-swatch color="feedback-on-note"></rui-swatch>
 </div>
 
 <h2 id="state-colors">State Colors</h2>
@@ -3510,7 +3508,6 @@ when pressed. Pair them with <a href="#feedback-colors">feedback colors</a>.</p>
   <rui-swatch color="background-danger"></rui-swatch>
   <rui-swatch color="background-help"></rui-swatch>
   <rui-swatch color="background-info"></rui-swatch>
-  <rui-swatch color="background-note"></rui-swatch>
 </div>
 
 <h3 id="state-backgrounds">State Backgrounds</h3>
