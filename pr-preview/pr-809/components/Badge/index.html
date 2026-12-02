@@ -3184,19 +3184,19 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge priority="outline" label="Light" color="light" /&gt;
 &lt;Badge priority="outline" label="Dark" color="dark" /&gt;</code></pre>
 <h2 id="states">States</h2>
-<p>A state shows the condition of the data the badge refers to, e.g. the number
-of changed or invalid values in a form. Set it with the <code>state</code> prop, which
-implements the
-<a href="/docs/foundation/collections#states">state collection</a>:
-<code>valid</code>, <code>invalid</code> and <code>warning</code> for the result of validation, and <code>changed</code>
-for data that differs from the saved one.</p>
-<p>Pick a color when the badge has a meaning that doesn't depend on data. Use a
-state when the data decides how the badge looks. When both <code>state</code> and <code>color</code>
-are set, <code>state</code> takes precedence.</p>
+<p>Use a state when the badge counts or summarizes data, e.g. changed or invalid
+values in a form, and should show the condition of that data. Set it with the
+<code>state</code> prop, which implements the <a href="/docs/foundation/collections#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one.</p>
+<p>Pick a color when the badge has a meaning that doesn't depend on data, e.g. a
+count of unread messages. Use a state when the data decides how the badge looks.
+When both <code>state</code> and <code>color</code> are set, <code>state</code> takes precedence.</p>
 <p>A badge shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.</p>
 <h3 id="validation-states">Validation States</h3>
-<p>Show the result of validation, e.g. the number of invalid values.</p>
+<p>Show the result of validation of the data.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="valid" /&gt;
 &lt;Badge label="4" state="warning" /&gt;
 &lt;Badge label="5" state="invalid" /&gt;
@@ -3204,8 +3204,8 @@ state that matters more to the user.</p>
 &lt;Badge priority="outline" label="4" state="warning" /&gt;
 &lt;Badge priority="outline" label="5" state="invalid" /&gt;</code></pre>
 <h3 id="changed-state">Changed State</h3>
-<p>Show that the data differs from the saved one, e.g. the number of changed
-values, so users can review their edits before saving.</p>
+<p>Show that the data differs from the saved one, so users can review their edits
+before saving.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="changed" /&gt;
 &lt;Badge priority="outline" label="3" state="changed" /&gt;</code></pre>
 <h2 id="forwarding-html-attributes">Forwarding HTML Attributes</h2>

@@ -3488,25 +3488,28 @@ for card content.</p>
   &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
 <h2 id="states">States</h2>
-<p>Use a state when the card represents an entity, such as a list item or a
-record, and should show the condition of its data. Set it with the <code>state</code>
-prop, which implements the
-<a href="/docs/foundation/collections#states">state collection</a>:
-<code>valid</code>, <code>invalid</code> and <code>warning</code> for the result of validation, and <code>changed</code>
-for data that differs from the saved one.</p>
+<p>Use a state when the card represents an entity with data, e.g. a list item or a
+record, and should show the condition of that data. Set it with the <code>state</code>
+prop, which implements the <a href="/docs/foundation/collections#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one.</p>
 <p>Pick a color when the card has a meaning that doesn't depend on data, e.g. a
 warning or a help. Use a state when the data decides how the card looks. When
 both <code>state</code> and <code>color</code> are set, <code>state</code> takes precedence.</p>
 <p>A card shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.</p>
 <h3 id="validation-states">Validation States</h3>
-<p>Show the result of validation of the data in the card.</p>
+<p>Show the result of validation of the data.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">&lt;Card state="valid"&gt;
   &lt;CardBody&gt;
     Hello! I&amp;apos;m a card in valid state.
     {' '}
     &lt;TextLink href="/" label="This is a link" /&gt;
   &lt;/CardBody&gt;
+  &lt;CardFooter&gt;
+    &lt;Button label="Read more" priority="outline" /&gt;
+  &lt;/CardFooter&gt;
 &lt;/Card&gt;
 &lt;Card state="warning"&gt;
   &lt;CardBody&gt;
@@ -3514,6 +3517,9 @@ state that matters more to the user.</p>
     {' '}
     &lt;TextLink href="/" label="This is a link" /&gt;
   &lt;/CardBody&gt;
+  &lt;CardFooter&gt;
+    &lt;Button label="Read more" priority="outline" /&gt;
+  &lt;/CardFooter&gt;
 &lt;/Card&gt;
 &lt;Card state="invalid"&gt;
   &lt;CardBody&gt;
@@ -3521,16 +3527,22 @@ state that matters more to the user.</p>
     {' '}
     &lt;TextLink href="/" label="This is a link" /&gt;
   &lt;/CardBody&gt;
+  &lt;CardFooter&gt;
+    &lt;Button label="Read more" priority="outline" /&gt;
+  &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
 <h3 id="changed-state">Changed State</h3>
-<p>Highlight a card whose data differs from the saved one, so users can review
-their edits before saving.</p>
+<p>Show that the data differs from the saved one, so users can review their edits
+before saving.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">&lt;Card state="changed"&gt;
   &lt;CardBody&gt;
     Hello! I&amp;apos;m a card in changed state.
     {' '}
     &lt;TextLink href="/" label="This is a link" /&gt;
   &lt;/CardBody&gt;
+  &lt;CardFooter&gt;
+    &lt;Button label="Read more" priority="outline" /&gt;
+  &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
 <h3 id="disabled-state">Disabled State</h3>
 <p>Entire card can appear disabled. However, you'll still need to manually disable
