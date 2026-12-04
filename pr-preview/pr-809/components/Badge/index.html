@@ -3184,15 +3184,15 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge priority="outline" label="Light" color="light" /&gt;
 &lt;Badge priority="outline" label="Dark" color="dark" /&gt;</code></pre>
 <h2 id="states">States</h2>
-<p>Use a state when the badge counts or summarizes data, e.g. changed or invalid
-values in a form, and should show the condition of that data. Set it with the
-<code>state</code> prop, which implements the <a href="/docs/foundation/collections#states">state
+<p>Use a state when the badge counts or summarizes values that are validated or
+compared with their saved version, e.g. changed or invalid fields in a form.
+Set it with the <code>state</code> prop, which implements the <a href="/docs/foundation/collections#states">state
 collection</a>: <code>valid</code>, <code>invalid</code> and
 <code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
 the saved one.</p>
-<p>Pick a color when the badge has a meaning that doesn't depend on data, e.g. a
-count of unread messages. Use a state when the data decides how the badge looks.
-When both <code>state</code> and <code>color</code> are set, <code>state</code> takes precedence.</p>
+<p>Pick a color when you choose the meaning yourself, e.g. a count of unread
+messages. Use a state when the meaning follows from the data. When both <code>state</code>
+and <code>color</code> are set, <code>state</code> takes precedence.</p>
 <p>A badge shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.</p>
 <h3 id="validation-states">Validation States</h3>

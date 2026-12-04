@@ -12,6 +12,7 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
   /**
    * Color to clarify importance and meaning of the badge. Implements
    * [Feedback and Neutral color collections](/docs/foundation/collections#colors).
+   * Not applied when `state` is set.
    */
   color?: FeedbackColor | NeutralColor;
   /**
@@ -23,7 +24,7 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
    */
   priority?: BadgePriority;
   /**
-   * Alter the badge to reflect the state of its data, e.g. a validation result or a change
+   * Alter the badge to reflect the condition of its data: a validation result or a change
    * against the saved value. Takes precedence over `color`.
    */
   state?: State;
