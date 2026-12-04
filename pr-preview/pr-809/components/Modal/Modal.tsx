@@ -50,7 +50,7 @@ const preRender = (
       styles.root,
       state
         ? getRootStateClassName(styles, state)
-        : color && getRootColorClassName(styles, color),
+        : getRootColorClassName(styles, color),
       getSizeClassName(styles, size),
       getPositionClassName(styles, position),
     )}
