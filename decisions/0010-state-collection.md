@@ -58,13 +58,9 @@ We do not reuse `valid` for changed data. `valid` is a validation result,
 `changed` is a comparison with the saved value, and a form that confirms valid
 input would look the same as a form with unsaved edits.
 
-Components that already have `color`, such as `Badge`, `Card` and `Modal`, get
-`state` too ([#794][794]), and they need both. `color` gives the component a
-meaning that doesn't depend on data, e.g. a warning before a destructive
-action. `state` shows the condition of the data the component represents, e.g.
-a count of changed values or an edited record. When both are set, `state` takes
-precedence and the colour is not applied at all, so the component looks the
-same as with `state` alone.
+Components that have `color`, such as `Badge`, `Card` and `Modal`, get `state`
+too ([#794][794]). When both are set, `state` takes precedence and `color` is
+not applied.
 
 ## Consequences
 
@@ -88,25 +84,13 @@ same as with `state` alone.
   already decide, and two props would interact in hidden ways.
 - **A generic `color` prop ([#721][721]).** Consumers would keep mapping meaning
   to colour themselves.
-- **States as values of `color` on non-form components**, e.g.
-  `<Card color="changed">`. One prop would mix the author's choice with the
-  condition of data, which is what this decision separates. In one prop,
-  `warning` would mean two different things and `invalid` and `danger` would be
-  two names for almost the same look. `changed` would be a colour that makes
-  sense only for some components. Form fields would still use `state`, so the
-  same data would need a different prop depending on the component.
+- **States as values of `color`.** With `<Card color="changed">`, users would
+  have to know which values fit which component, and feedback colours such as
+  `help` could end up on form fields. Other design systems we reviewed use one
+  prop for both outside form fields.
 - **`color` and `state` that cannot be combined.** Types would have to forbid
-  the combination in every such component and in every wrapper that passes
-  both props through. A precedence rule gives the same result and is easier to
-  use and to document.
-
-Other design systems we reviewed (Material UI, Atlassian, Carbon, Spectrum,
-Polaris, Fluent UI, Primer, Ant Design, Chakra UI, Radix Themes and Spirit)
-keep validation in separate props on form fields. On other components, they
-show the condition of data through their single colour or tone prop, mapped to
-feedback colours, and none of them has a visual `changed` state. React UI keeps
-the two concepts apart on all components instead, because `changed` has no
-feedback colour to map to.
+  the combination in every component and wrapper. A precedence rule is simpler
+  to use and document.
 
 [711]: https://github.com/react-ui-org/react-ui/issues/711
 [712]: https://github.com/react-ui-org/react-ui/issues/712
