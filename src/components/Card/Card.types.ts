@@ -18,6 +18,7 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
   /**
    * Color to clarify importance and meaning of the card. Implements
    * [Feedback color collection](/docs/foundation/collections#colors).
+   * Not applied when `state` is set.
    */
   color?: FeedbackColor;
   /**
@@ -33,7 +34,7 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> & {
    */
   raised?: boolean;
   /**
-   * Alter the card to reflect the state of its data, e.g. a validation result or a change
+   * Alter the card to reflect the condition of its data: a validation result or a change
    * against the saved value. Takes precedence over `color`.
    */
   state?: State;

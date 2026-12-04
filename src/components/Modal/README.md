@@ -772,17 +772,17 @@ React.createElement(() => {
 
 ## States
 
-Use a state when the modal shows or edits an entity with data, e.g. a form for
-one record, and should show the condition of that data. Set it with the `state`
+Use a state when the modal shows a record that is validated or compared with
+its saved version, e.g. a form for one record. Set it with the `state`
 prop, which implements the [state
 collection](/docs/foundation/collections#states): `valid`, `invalid` and
 `warning` for the result of validation, and `changed` for data that differs from
 the saved one. Like `color`, the state is applied to the border of the modal and
 the modal footer.
 
-Pick a color when the modal has a meaning that doesn't depend on data, e.g. a
-warning before a destructive action. Use a state when the data decides how the
-modal looks. When both `state` and `color` are set, `state` takes precedence.
+Pick a color when you choose the meaning yourself, e.g. a warning before a
+destructive action. Use a state when the meaning follows from the data. When
+both `state` and `color` are set, `state` takes precedence.
 
 A modal shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.

@@ -204,16 +204,16 @@ To cover all possible needs of your project, Card is available in colors from
 
 ## States
 
-Use a state when the card represents an entity with data, e.g. a list item or a
-record, and should show the condition of that data. Set it with the `state`
+Use a state when the card shows a record that is validated or compared with its
+saved version, e.g. an item in an editable list. Set it with the `state`
 prop, which implements the [state
 collection](/docs/foundation/collections#states): `valid`, `invalid` and
 `warning` for the result of validation, and `changed` for data that differs from
 the saved one.
 
-Pick a color when the card has a meaning that doesn't depend on data, e.g. a
-warning or a help. Use a state when the data decides how the card looks. When
-both `state` and `color` are set, `state` takes precedence.
+Pick a color when you choose the meaning yourself, e.g. a warning or a tip. Use
+a state when the meaning follows from the data. When both `state` and `color`
+are set, `state` takes precedence.
 
 A card shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.

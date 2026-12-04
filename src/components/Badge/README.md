@@ -83,16 +83,16 @@ Medium-emphasis priority to provide additional context in an unobtrusive way.
 
 ## States
 
-Use a state when the badge counts or summarizes data, e.g. changed or invalid
-values in a form, and should show the condition of that data. Set it with the
-`state` prop, which implements the [state
+Use a state when the badge counts or summarizes values that are validated or
+compared with their saved version, e.g. changed or invalid fields in a form.
+Set it with the `state` prop, which implements the [state
 collection](/docs/foundation/collections#states): `valid`, `invalid` and
 `warning` for the result of validation, and `changed` for data that differs from
 the saved one.
 
-Pick a color when the badge has a meaning that doesn't depend on data, e.g. a
-count of unread messages. Use a state when the data decides how the badge looks.
-When both `state` and `color` are set, `state` takes precedence.
+Pick a color when you choose the meaning yourself, e.g. a count of unread
+messages. Use a state when the meaning follows from the data. When both `state`
+and `color` are set, `state` takes precedence.
 
 A badge shows one state at a time. When changed data is also invalid, pick the
 state that matters more to the user.

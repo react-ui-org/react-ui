@@ -65,6 +65,7 @@ export type ModalProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'color'> 
   /**
    * Color to clarify importance and meaning of the modal. Implements
    * [Feedback color collection](/docs/foundation/collections#colors).
+   * Not applied when `state` is set.
    */
   color?: FeedbackColor;
   /**
@@ -98,7 +99,7 @@ export type ModalProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'color'> 
    */
   size?: ModalSize;
   /**
-   * Alter the modal to reflect the state of its data, e.g. a validation result or a change
+   * Alter the modal to reflect the condition of its data: a validation result or a change
    * against the saved value. Takes precedence over `color`.
    */
   state?: State;
