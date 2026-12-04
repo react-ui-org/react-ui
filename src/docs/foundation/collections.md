@@ -26,7 +26,7 @@ The following color names are designed for use in components that support the
 ## States
 
 The following state names are designed for use in components that support the
-`state` prop, such as form fields:
+`state` prop:
 
 | Collection | Available values                         | Description                      |
 |------------|------------------------------------------|----------------------------------|

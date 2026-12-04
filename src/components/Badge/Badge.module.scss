@@ -39,6 +39,19 @@
         );
     }
 
+    @each $state in settings.$states {
+        @include collections.generate-class(
+            $prefix: "rui-",
+            $component-name: "Badge",
+            $modifier-name: "priority",
+            $modifier-value: "filled",
+            $variant-name: "state",
+            $variant-value: $state,
+            $variant-category: "state",
+            $properties: settings.$themeable-properties-filled,
+        );
+    }
+
     .isRootColorLight,
     .isRootColorDark {
         --rui-local-box-shadow: none;
@@ -58,6 +71,19 @@
             $modifier-value: "outline",
             $variant-name: "color",
             $variant-value: $color,
+            $properties: settings.$themeable-properties-outline,
+        );
+    }
+
+    @each $state in settings.$states {
+        @include collections.generate-class(
+            $prefix: "rui-",
+            $component-name: "Badge",
+            $modifier-name: "priority",
+            $modifier-value: "outline",
+            $variant-name: "state",
+            $variant-value: $state,
+            $variant-category: "state",
             $properties: settings.$themeable-properties-outline,
         );
     }

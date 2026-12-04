@@ -123,9 +123,10 @@ Use the `on-*` color for text and icons placed on a feedback color, e.g.
 ## State Colors
 
 State colors reflect the [state](collections.md#states) of data in
-form fields. Valid, warning, and invalid states look like the success, warning,
-and danger feedback colors by default, but they are separate and can be
-customized independently. The changed state has a color of its own.
+components that support the `state` prop. Valid, warning, and invalid states
+look like the success, warning, and danger feedback colors by default, but they
+are separate and can be customized independently. The changed state has a color
+of its own.
 
 State colors are meant for borders, for text on the surrounding
 [content layer](#content-layers), and for checked checkboxes, radios, and
@@ -257,7 +258,7 @@ when pressed. Pair them with [feedback colors](#feedback-colors).
 ### State Backgrounds
 
 Backgrounds for components whose data is in a
-[state](collections.md#states), such as form fields. Pair them with
+[state](collections.md#states). Pair them with
 [state colors](#state-colors).
 
 💡 State backgrounds may match feedback backgrounds, e.g.
@@ -309,11 +310,8 @@ prop.
 
 ### States
 
-All form field components that support
-[states](collections.md#states)
-([CheckboxField](/components/CheckboxField),
-[TextField](/components/TextField), [Toggle](/components/Toggle) and more)
-apply [state colors](#state-colors) for individual states:
+All components that support [states](collections.md#states) apply
+[state colors](#state-colors) for individual states:
 
 - `state-valid` color for **valid** state,
 - `state-warning` color for **warning** state,
