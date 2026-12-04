@@ -22,7 +22,7 @@ export const Card: React.FunctionComponent<CardProps> = ({
       styles.root,
       state
         ? getRootStateClassName(styles, state)
-        : color && getRootColorClassName(styles, color),
+        : getRootColorClassName(styles, color),
       dense && styles.isRootDense,
       raised && styles.isRootRaised,
       disabled && styles.isRootDisabled,
