@@ -3,7 +3,7 @@ services:
   devcontainer:
     hostname: ${COMPOSE_PROJECT_NAME:-react-ui}_devcontainer
     build:
-      context: docker/react_ui_devcontainer/
+      context: docker/react-ui-devcontainer/
       dockerfile: Dockerfile
     # Start dependent services before starting the `devcontainer` service to ensure that the necessary environments
     # and tools are available when the `devcontainer` starts.
@@ -14,10 +14,9 @@ services:
         condition: service_started
       docs:
         condition: service_started
-    # Run as host UID/GID so files created in mounted volumes are owned correctly on the host.
-    # The images use `fixuid` (https://github.com/boxboat/fixuid) to remap the built-in `developer`
-    # user to these IDs at startup — the `user:` directive is required for that remap to work.
-    # Applied to all services below for the same reason.
+    # Run as the host UID/GID so that files created in the mounted workspace are owned by the host user.
+    # The `devcontainer` image remaps its `developer` user to these IDs at startup with `fixuid`
+    # (https://github.com/boxboat/fixuid). The other services run with the same IDs for the same reason.
     user: ${COMPOSE_UID}:${COMPOSE_GID}
     # Keep the container running indefinitely to allow developers to attach to it and use it as their development environment
     command: sleep infinity
@@ -52,7 +51,7 @@ services:
   node:
     build: docker/node
     user: ${COMPOSE_UID}:${COMPOSE_GID}
-    entrypoint: sh -c 'if [ "$$COMPOSE_AUTOSTART" = "true" ]; then sh scripts/auto-start-node.sh; else sleep infinity; fi'
+    entrypoint: sh -c 'if [ "$$COMPOSE_AUTOSTART" = "true" ]; then sh scripts/docker/autoStartNode.sh; else sleep infinity; fi'
     env_file:
       - .env
     volumes:
@@ -63,6 +62,10 @@ services:
     build: docker/playwright
     user: ${COMPOSE_UID}:${COMPOSE_GID}
     command: sleep infinity
+    # Chromium needs an init process to reap its child processes and more shared memory than the
+    # Docker default, see https://playwright.dev/docs/docker
+    init: true
+    ipc: host
     env_file:
       - .env
     ports:
@@ -74,7 +77,7 @@ services:
   docs:
     build: docker/mkdocs
     user: ${COMPOSE_UID}:${COMPOSE_GID}
-    entrypoint: sh -c 'if [ "$$COMPOSE_AUTOSTART" = "true" ]; then sh scripts/auto-start-mkdocs.sh; else sleep infinity; fi'
+    entrypoint: sh -c 'if [ "$$COMPOSE_AUTOSTART" = "true" ]; then sh scripts/docker/autoStartMkdocs.sh; else sleep infinity; fi'
     env_file:
       - .env
     ports:

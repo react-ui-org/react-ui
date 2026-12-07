@@ -12,15 +12,15 @@ on:
       - '.devcontainer/**'
       - '.markdownlint.jsonc'
       - '.mcp.json'
+      - 'docker/frontend-devcontainer/**'
       - 'docker/mkdocs/**'
-      - 'docker/react_ui_devcontainer/**'
-      - 'docker/react_ui_devcontainer_local/**'
+      - 'docker/react-ui-devcontainer-local/**'
+      - 'docker/react-ui-devcontainer/**'
       - 'mkdocs.yml'
       - 'opencode.json'
-      - 'scripts/auto-start-mkdocs.sh'
-      - 'scripts/auto-start-node.sh'
-      - 'scripts/mcps/**'
+      - 'scripts/docker/**'
       - 'src/docs/**'
+      - 'tools/**'
   schedule:
     - cron: '0 6 * * *' # daily at 6:00 UTC (7:00 CET, 8:00 CEST)
 
