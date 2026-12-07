@@ -1,0 +1,6 @@
+# System-wide Codex configuration for the `devcontainer`.
+# Codex's Linux sandbox needs user namespaces, which Docker blocks by default, and commands that run
+# in other containers through Docker-from-Docker need `sudo` and the Docker socket. The container is
+# the isolation boundary, so Codex runs commands without its own sandbox. User and project
+# configuration can override this.
+sandbox_mode = "danger-full-access"

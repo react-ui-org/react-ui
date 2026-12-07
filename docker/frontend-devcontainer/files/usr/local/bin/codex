@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# Codex CLI is installed outside of its data directory (`~/.codex`), so the binary is part of the image and
+# not of the volume. The standalone updater needs the installation directory as `CODEX_HOME`. `~/.local/bin`
+# is appended to PATH (lowest priority), so the updater finds it there and does not modify shell profiles.
+if [ "${1:-}" = "update" ]; then
+    CODEX_HOME="/home/developer/.local/share/codex-install" PATH="$PATH:/home/developer/.local/bin" \
+        exec /home/developer/.local/bin/codex "$@"
+fi
+
+exec /home/developer/.local/bin/codex "$@"
