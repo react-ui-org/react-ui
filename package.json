@@ -66,7 +66,7 @@
     "copy:js": "cp src/docs/_assets/generated/react-ui.js dist && cp src/docs/_assets/generated/react-ui.development.js dist",
     "lint": "npm run lint:stylelint && npm run lint:eslint && npm run lint:types && npm run lint:markdownlint",
     "lint:eslint": "eslint",
-    "lint:markdownlint": "markdownlint-cli2 \"README.md\" \"src/**/*.md\"",
+    "lint:markdownlint": "markdownlint-cli2",
     "lint:stylelint": "stylelint \"src/**/*.{css,scss}\" \"!src/docs/_assets/generated/**\" --config stylelint.config.mjs",
     "lint:types": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "postbuild": "npm run copy && npm run build:types",

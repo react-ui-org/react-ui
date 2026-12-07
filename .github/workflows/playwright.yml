@@ -11,6 +11,7 @@ on:
       - '.codex/**'
       - '.devcontainer/**'
       - '.markdownlint.jsonc'
+      - '.markdownlint-cli2.jsonc'
       - '.mcp.json'
       - 'docker/frontend-devcontainer/**'
       - 'docker/mkdocs/**'
