@@ -10,7 +10,7 @@ on:
       - 'mkdocs.yml'
       - 'package-lock.json'
       - 'package.json'
-      - 'postcss.config.js'
+      - 'postcss.config.mjs'
       - 'tsconfig.json'
       - 'webpack.config.js'
 
