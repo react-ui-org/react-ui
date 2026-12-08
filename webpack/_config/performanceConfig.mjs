@@ -1,5 +1,6 @@
-const MAX_DEVELOPMENT_OUTPUT_SIZE_BYTES = 3400000;
-const MAX_PRODUCTION_OUTPUT_SIZE_BYTES = 470000;
+// Limits of the production build. Raise them only when the growth of the output is expected.
+const MAX_ASSET_SIZE_BYTES = 370000;
+const MAX_ENTRYPOINT_SIZE_BYTES = 470000;
 
 /** @typedef {import('webpack').Configuration['performance']} WebpackPerformanceConfig */
 
@@ -7,14 +8,10 @@ const MAX_PRODUCTION_OUTPUT_SIZE_BYTES = 470000;
  * @param {Environment} environment
  * @returns {WebpackPerformanceConfig}
  */
-export const performanceConfig = (environment) => {
-  const maxOutputSize = environment.WEBPACK_MODE === 'production'
-    ? MAX_PRODUCTION_OUTPUT_SIZE_BYTES
-    : MAX_DEVELOPMENT_OUTPUT_SIZE_BYTES;
-
-  return {
-    hints: 'error',
-    maxAssetSize: maxOutputSize,
-    maxEntrypointSize: maxOutputSize,
-  };
-};
+export const performanceConfig = (environment) => ({
+  hints: environment.WEBPACK_MODE === 'production'
+    ? 'error'
+    : false,
+  maxAssetSize: MAX_ASSET_SIZE_BYTES,
+  maxEntrypointSize: MAX_ENTRYPOINT_SIZE_BYTES,
+});

@@ -4,7 +4,7 @@
 /playwright-report
 /site
 /src/docs/_assets/generated/*
-/statistics.html
+/stats.html
 /tests/playwright/.temp
 
 # Dependencies

@@ -23,6 +23,6 @@ export const pluginsConfig = (environment) => [
     files: '{src,tests}/**/*.{css,scss}',
   }),
   new VisualizerPlugin({
-    filename: '../../../../statistics.html', // Relative to `output.path`
+    filename: '../../../../stats.html', // Relative to `output.path`
   }),
 ];
