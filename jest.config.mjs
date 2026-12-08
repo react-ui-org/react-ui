@@ -1,4 +1,5 @@
-module.exports = {
+/** @type {import('jest').Config} */
+export default {
   moduleFileExtensions: [
     // Jest runner requires `js` extension to be defined
     'js',
@@ -9,18 +10,17 @@ module.exports = {
     '\\.scss$': 'identity-obj-proxy',
     '\\.svg$': '<rootDir>/tests/jest/mocks/svgrMock.ts',
   },
-  setupFiles: [
-    '<rootDir>/tests/jest/setupJest.ts',
+  roots: [
+    '<rootDir>/src',
+    '<rootDir>/tests',
   ],
   setupFilesAfterEnv: [
+    '<rootDir>/tests/jest/setupFailOnConsole.ts',
     '<rootDir>/tests/jest/setupTestingLibrary.ts',
   ],
   testEnvironment: '@happy-dom/jest-environment',
   testMatch: [
     '**/*.test.{ts,tsx}',
-  ],
-  transformIgnorePatterns: [
-    'node_modules/(?!(@react-ui-org))',
   ],
   verbose: true,
 };
