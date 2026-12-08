@@ -1,14 +1,7 @@
-import type { PropTests } from '../../../../../tests/playwright/types';
+import type { PropTests } from '../types';
 
 // `state` takes precedence over `color`, so each case must look the same as the `state` alone.
-export const colorWithStatePropTest: PropTests = [
-  {
-    name: 'color:string=danger & state:string=valid',
-    props: {
-      color: 'danger',
-      state: 'valid',
-    },
-  },
+export const neutralColorWithStatePropTest: PropTests = [
   {
     name: 'color:string=light & state:string=changed',
     props: {

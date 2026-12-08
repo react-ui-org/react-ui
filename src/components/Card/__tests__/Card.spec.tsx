@@ -4,7 +4,6 @@ import {
   propTests,
   test,
 } from '../../../../tests/playwright';
-import { colorWithStatePropTest } from './_propTests/colorWithStatePropTest';
 import { densePropTest } from './_propTests/densePropTest';
 
 test.describe('Card', () => {
@@ -22,7 +21,7 @@ test.describe('Card', () => {
         propTests.statePropTest,
       ]),
       ...mixPropTests([
-        colorWithStatePropTest,
+        propTests.feedbackColorWithStatePropTest,
         propTests.disabledPropTest,
       ]),
     ].forEach(({

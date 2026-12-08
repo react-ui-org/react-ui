@@ -7,6 +7,7 @@ import { disabledPropTest } from './propTests/disabledPropTest';
 import { checkedPropTest } from './propTests/checkedPropTest';
 import { endCornerPropTest } from './propTests/endCornerPropTest';
 import { feedbackColorPropTest } from './propTests/feedbackColorPropTest';
+import { feedbackColorWithStatePropTest } from './propTests/feedbackColorWithStatePropTest';
 import { feedbackIconPropTest } from './propTests/feedbackIconPropTest';
 import { fullWidthPropTest } from './propTests/fullWidthPropTest';
 import { helpTextPropTest } from './propTests/helpTextPropTest';
@@ -18,6 +19,7 @@ import { labelPropTest } from './propTests/labelPropTest';
 import { labelVisibilityPropTest } from './propTests/labelVisibilityPropTest';
 import { layoutPropTest } from './propTests/layoutPropTest';
 import { neutralColorPropTest } from './propTests/neutralColorPropTest';
+import { neutralColorWithStatePropTest } from './propTests/neutralColorWithStatePropTest';
 import { priorityPropTest } from './propTests/priorityPropTest';
 import { raisedPropTest } from './propTests/raisedPropTest';
 import { renderAsRequiredPropTest } from './propTests/renderAsRequiredPropTest';
@@ -47,6 +49,7 @@ export const propTests = {
   disabledPropTest,
   endCornerPropTest,
   feedbackColorPropTest,
+  feedbackColorWithStatePropTest,
   feedbackIconPropTest,
   fullWidthPropTest,
   helpTextAndValidationTextPropType,
@@ -58,6 +61,7 @@ export const propTests = {
   labelVisibilityPropTest,
   layoutPropTest,
   neutralColorPropTest,
+  neutralColorWithStatePropTest,
   priorityPropTest,
   raisedPropTest,
   renderAsRequiredPropTest,
