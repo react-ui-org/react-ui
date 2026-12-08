@@ -30,14 +30,40 @@ module.exports = (env, argv) => ({
       root: 'ReactDOM',
       umd: 'react-dom',
     },
+    // The JSX runtime must come from the React of the app, a bundled copy would only work with
+    // the React version it was taken from. React does not provide it as a global, so the docs
+    // define `ReactJSXRuntime` themselves, see `src/docs/_assets/js/reactJsxRuntime.js`.
+    'react/jsx-dev-runtime': {
+      amd: 'react/jsx-dev-runtime',
+      commonjs: 'react/jsx-dev-runtime',
+      commonjs2: 'react/jsx-dev-runtime',
+      root: 'ReactJSXRuntime',
+      umd: 'react/jsx-dev-runtime',
+    },
+    'react/jsx-runtime': {
+      amd: 'react/jsx-runtime',
+      commonjs: 'react/jsx-runtime',
+      commonjs2: 'react/jsx-runtime',
+      root: 'ReactJSXRuntime',
+      umd: 'react/jsx-runtime',
+    },
   },
   module: {
     rules: [
       {
-        // `core-js` must not be transpiled, see https://github.com/babel/babel-loader#exclude-libraries-that-should-not-be-transpiled
-        exclude: /node_modules[\\/]core-js/,
+        exclude: /node_modules/,
         test: /\.(js|jsx|ts|tsx)$/,
-        use: [{ loader: 'babel-loader' }],
+        use: [
+          {
+            loader: 'babel-loader',
+            options: {
+              // The Babel environment follows the webpack mode. Without it Babel falls back to `development`,
+              // and the automatic JSX runtime then emits `jsxDEV()` calls, which React does not provide
+              // in a production build.
+              envName: argv.mode,
+            },
+          },
+        ],
       },
       {
         test: /\.scss$/,
