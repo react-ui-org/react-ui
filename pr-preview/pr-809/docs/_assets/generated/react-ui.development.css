@@ -119,15 +119,19 @@
     --rui-color-state-valid: #2f9e44;
     --rui-color-state-valid-hover: rgb(16.5882352941%, 55.7647058824%, 24%);
     --rui-color-state-valid-active: rgb(14.7450980392%, 49.568627451%, 21.3333333333%);
+    --rui-color-state-on-valid: #fff;
     --rui-color-state-invalid: #e03131;
     --rui-color-state-invalid-hover: rgb(79.0588235294%, 17.2941176471%, 17.2941176471%);
     --rui-color-state-invalid-active: rgb(70.2745098039%, 15.3725490196%, 15.3725490196%);
+    --rui-color-state-on-invalid: #fff;
     --rui-color-state-warning: #f59f00;
     --rui-color-state-warning-hover: rgb(86.4705882353%, 56.1176470588%, 0%);
     --rui-color-state-warning-active: rgb(76.862745098%, 49.8823529412%, 0%);
+    --rui-color-state-on-warning: #000;
     --rui-color-state-changed: #b5179e;
     --rui-color-state-changed-hover: rgb(63.8823529412%, 8.1176470588%, 55.7647058824%);
     --rui-color-state-changed-active: rgb(56.7843137255%, 7.2156862745%, 49.568627451%);
+    --rui-color-state-on-changed: #fff;
     --rui-color-neutral-light: #fff;
     --rui-color-neutral-light-hover: rgb(95%, 95%, 95%);
     --rui-color-neutral-light-active: rgb(90%, 90%, 90%);
@@ -212,14 +216,14 @@
     --rui-Badge--filled--light__background-color: var(--rui-color-neutral-light);
     --rui-Badge--filled--dark__color: var(--rui-color-neutral-on-dark);
     --rui-Badge--filled--dark__background-color: var(--rui-color-neutral-dark);
-    --rui-Badge--filled--state-valid__color: var(--rui-color-state-valid);
-    --rui-Badge--filled--state-valid__background-color: var(--rui-color-background-state-valid);
-    --rui-Badge--filled--state-invalid__color: var(--rui-color-state-invalid);
-    --rui-Badge--filled--state-invalid__background-color: var(--rui-color-background-state-invalid);
-    --rui-Badge--filled--state-warning__color: var(--rui-color-state-warning);
-    --rui-Badge--filled--state-warning__background-color: var(--rui-color-background-state-warning);
-    --rui-Badge--filled--state-changed__color: var(--rui-color-state-changed);
-    --rui-Badge--filled--state-changed__background-color: var(--rui-color-background-state-changed);
+    --rui-Badge--filled--state-valid__color: var(--rui-color-state-on-valid);
+    --rui-Badge--filled--state-valid__background-color: var(--rui-color-state-valid);
+    --rui-Badge--filled--state-invalid__color: var(--rui-color-state-on-invalid);
+    --rui-Badge--filled--state-invalid__background-color: var(--rui-color-state-invalid);
+    --rui-Badge--filled--state-warning__color: var(--rui-color-state-on-warning);
+    --rui-Badge--filled--state-warning__background-color: var(--rui-color-state-warning);
+    --rui-Badge--filled--state-changed__color: var(--rui-color-state-on-changed);
+    --rui-Badge--filled--state-changed__background-color: var(--rui-color-state-changed);
     --rui-Badge--outline--success__color: var(--rui-color-feedback-success);
     --rui-Badge--outline--warning__color: var(--rui-color-feedback-warning);
     --rui-Badge--outline--danger__color: var(--rui-color-feedback-danger);
@@ -602,10 +606,10 @@
     --rui-FormField--valid--default__check-background-color: var(--rui-FormField--valid--default__background);
     --rui-FormField--valid--default__surrounding-text-color: var(--rui-color-state-valid);
     --rui-FormField--valid--checked__check-background-color: var(--rui-FormField--valid--default__border-color);
-    --rui-FormField--warning--default__border-color: var(--rui-color-state-warning);
+    --rui-FormField--warning--default__border-color: var(--rui-color-state-warning-hover);
     --rui-FormField--warning--default__background: var(--rui-color-background-state-warning);
     --rui-FormField--warning--default__check-background-color: var(--rui-FormField--warning--default__background);
-    --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning);
+    --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-active);
     --rui-FormField--warning--checked__check-background-color: var(--rui-FormField--warning--default__border-color);
     --rui-FormField--changed--default__border-color: var(--rui-color-state-changed);
     --rui-FormField--changed--default__background: var(--rui-color-background-state-changed);
@@ -7450,16 +7454,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .FileInputField-module__isRootLayoutHorizontal__lHc4IRZD .FileInputField-module__label__uLkyizW9 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .FileInputField-module__isRootLayoutHorizontal__lHc4IRZD .FileInputField-module__field__SZE7nT5K {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .FileInputField-module__isRootFullWidth__cpb0405R {
     display: flex;
     flex-direction: column;
@@ -7982,16 +7976,6 @@
       grid-area: field;
       align-self: var(--rui-FormField--horizontal__field__vertical-alignment);
       justify-self: start;
-    }
-  }
-  @media (min-width: 48em) {
-    .FormLayoutCustomField-module__isRootLayoutHorizontal__u3SsP1T1 .FormLayoutCustomField-module__label__hw7tDmY4 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .FormLayoutCustomField-module__isRootLayoutHorizontal__u3SsP1T1 .FormLayoutCustomField-module__field__e10UO6e7 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
     }
   }
   .FormLayoutCustomField-module__isRootLayoutVertical__IdZ7bObz .FormLayoutCustomField-module__field__e10UO6e7,
@@ -8867,16 +8851,6 @@
       grid-area: field;
       align-self: var(--rui-FormField--horizontal__field__vertical-alignment);
       justify-self: start;
-    }
-  }
-  @media (min-width: 48em) {
-    .InputGroup-module__isRootLayoutHorizontal__E9aM__PG .InputGroup-module__label__KUZV3N9L {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .InputGroup-module__isRootLayoutHorizontal__E9aM__PG .InputGroup-module__field__UIKh_s8O {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
     }
   }
   .InputGroup-module__isRootInFormLayout__U0mXoJGg {
@@ -9983,16 +9957,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .Radio-module__isRootLayoutHorizontal__kiXsrxex .Radio-module__label__k3Tu0CFO {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .Radio-module__isRootLayoutHorizontal__kiXsrxex .Radio-module__field__fEX1KJ1l {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .Radio-module__isRootFullWidth__kNpD_gnU {
     display: flex;
     flex-direction: column;
@@ -10918,16 +10882,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .SelectField-module__isRootLayoutHorizontal__CPQ6cI7b .SelectField-module__label__HmWhQIF6 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .SelectField-module__isRootLayoutHorizontal__CPQ6cI7b .SelectField-module__field__OGZrVIr0 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .SelectField-module__isRootFullWidth__VRGdlMAN {
     display: flex;
     flex-direction: column;
@@ -11835,16 +11789,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .TextArea-module__isRootLayoutHorizontal__cNOI7ysK .TextArea-module__label__dVtTGxY4 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextArea-module__isRootLayoutHorizontal__cNOI7ysK .TextArea-module__field__gBoGySQg {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .TextArea-module__isRootFullWidth__VJ__x0vM {
     display: flex;
     flex-direction: column;
@@ -12608,42 +12552,6 @@
     }
     .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__validationText__RUpmTkpH {
       grid-area: validationtext;
-    }
-  }
-  @media (min-width: 48em) {
-    .TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__label__InsU7Yhr {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__label__InsU7Yhr {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__field__iXnhzy2A {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__field__iXnhzy2A {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__inputContainer__cnUZf6EH {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__inputContainer__cnUZf6EH {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__helpText__YFCuDtPH {
-      -ms-grid-row: 2;
-      -ms-grid-column: 1;
-      -ms-grid-column-span: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__validationText__RUpmTkpH {
-      -ms-grid-row: 3;
-      -ms-grid-column: 1;
-      -ms-grid-column-span: 2;
     }
   }
   .TextField-module__isRootSizeSmall__uUxQrmLv {

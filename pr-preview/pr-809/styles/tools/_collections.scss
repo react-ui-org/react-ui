@@ -207,6 +207,26 @@
 //     --rui-local-color: var(--rui-Button--flat--success--active__color);
 //     --rui-local-background: var(--rui-Button--flat--success--active__background);
 // }
+//
+// @include collections.generate-class(
+//     $prefix: "rui-",
+//     $component-name: "Card",
+//     $variant-name: "state",
+//     $variant-value: "warning",
+//     $variant-category: "state",
+//     $properties: color, border-color, background-color,
+// );
+//
+// … will output:
+//
+// .isRootStateWarning {
+//     --rui-local-color: var(--rui-Card--state-warning__color);
+//     --rui-local-border-color: var(--rui-Card--state-warning__border-color);
+//     --rui-local-background-color: var(--rui-Card--state-warning__background-color);
+// }
+//
+// Without `$variant-category`, the custom properties would be named `--rui-Card--warning__*` and collide with the
+// tokens of the `warning` feedback color.
 
 @mixin generate-class(
     $prefix,

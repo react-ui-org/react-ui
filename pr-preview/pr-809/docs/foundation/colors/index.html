@@ -3310,10 +3310,11 @@ information, or signal different states of the UI. <strong>Use colors intentiona
   similarly to the primary <a href="#border-colors">border color</a>.</li>
 <li>Interactive color variants always define <strong>hover</strong> and <strong>active</strong> (pressed)
   states.</li>
-<li>Action, feedback, and neutral colors suggest <strong>what color should be used</strong> for
-  the text placed on them. You don't have to think if black or white makes a
-  better contrast — just use <code>on-primary</code> for text on primary color background
-  or <code>on-success</code> for success color background, and you should be safe.</li>
+<li>Action, feedback, state, and neutral colors suggest <strong>what color should be
+  used</strong> for the text placed on them. You don't have to think if black or white
+  makes a better contrast — just use <code>on-primary</code> for text on primary color
+  background or <code>on-success</code> for success color background, and you should be
+  safe.</li>
 </ul>
 <h2 id="text-colors">Text Colors</h2>
 <p>Colors reserved for text. Base text can have primary or secondary priority,
@@ -3403,29 +3404,35 @@ components that support the <code>state</code> prop. Valid, warning, and invalid
 look like the success, warning, and danger feedback colors by default, but they
 are separate and can be customized independently. The changed state has a color
 of its own.</p>
-<p>State colors are meant for borders, for text on the surrounding
-<a href="#content-layers">content layer</a>, and for checked checkboxes, radios, and
-toggles. Form fields use them this way for their border, label, and help text.
-They are not meant as fills for text, so they have no <code>on-*</code> colors.</p>
+<p>State colors are meant for borders, text on the surrounding
+<a href="#content-layers">content layer</a>, checked checkboxes, radios, and toggles, and
+the background of filled badges. Form fields use them for their border, label,
+and help text.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on a state color, e.g.
+<code>state-on-valid</code> on <code>state-valid</code>.</p>
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
   <rui-swatch color="state-valid-active"></rui-swatch>
+  <rui-swatch color="state-on-valid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-invalid"></rui-swatch>
   <rui-swatch color="state-invalid-hover"></rui-swatch>
   <rui-swatch color="state-invalid-active"></rui-swatch>
+  <rui-swatch color="state-on-invalid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-warning"></rui-swatch>
   <rui-swatch color="state-warning-hover"></rui-swatch>
   <rui-swatch color="state-warning-active"></rui-swatch>
+  <rui-swatch color="state-on-warning"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-changed"></rui-swatch>
   <rui-swatch color="state-changed-hover"></rui-swatch>
   <rui-swatch color="state-changed-active"></rui-swatch>
+  <rui-swatch color="state-on-changed"></rui-swatch>
 </div>
 
 <h2 id="neutral-colors">Neutral Colors</h2>
@@ -3663,6 +3670,8 @@ when its <code>state</code> prop is not specified.</p>
         <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
         <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       
