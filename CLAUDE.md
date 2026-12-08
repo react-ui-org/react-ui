@@ -47,7 +47,8 @@ Notes:
 
 * `npm run lint` runs all linters (ESLint, Stylelint, Markdownlint, type check).
   There is no `npm test` script.
-* `npm run lint:eslint` lints `src` and `tests`.
+* `npm run lint:eslint` lints the paths listed in the `app/lint-scope` block of
+  `eslint.config.mjs`.
 * The lint / Jest / Playwright commands are the same gates CI runs
   ([.github/workflows/](.github/workflows/)).
 * Commands like `npm`, `playwright` run in specific Docker containers.

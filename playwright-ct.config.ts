@@ -14,7 +14,7 @@ const componentTestingUrl = `http://localhost:${environment.CT_PORT}/index.html`
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
-module.exports = defineConfig({
+export default defineConfig({
   // Fail the build on CI if you accidentally left test.only in the source code
   forbidOnly: isCI,
   // Run tests in files in parallel
@@ -47,10 +47,6 @@ module.exports = defineConfig({
   use: {
     // URL of the Playwright Component Testing page the `mount` fixture navigates to
     baseURL: componentTestingUrl,
-    // Reuse the browser context across tests in a worker (`mount()` navigates, so tests stay isolated)
-    reuseContext: true,
-    // Prevent a service worker from serving cached responses that would shadow `page.route()` mocks
-    serviceWorkers: 'block',
     // Launch options for Playwright
     launchOptions: {
       args: [
@@ -63,6 +59,10 @@ module.exports = defineConfig({
         '--headless',
       ],
     },
+    // Reuse the browser context across tests in a worker (`mount()` navigates, so tests stay isolated)
+    reuseContext: true,
+    // Prevent a service worker from serving cached responses that would shadow `page.route()` mocks
+    serviceWorkers: 'block',
     // Collect trace on all retries
     trace: 'on-all-retries',
   },
