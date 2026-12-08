@@ -87,7 +87,7 @@ module.exports = (env, argv) => ({
             loader: 'sass-loader',
             options: {
               sassOptions: {
-                includePaths: ['node_modules'],
+                loadPaths: ['node_modules'],
               },
             },
           },
