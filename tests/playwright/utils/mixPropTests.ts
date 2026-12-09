@@ -43,6 +43,12 @@ const mixTwoPropTests = (
         };
       }
 
+      // Only one screenshot is taken, so the later prop test wins as it does with `props`
+      const takeScreenshot = propTestB.takeScreenshot ?? propTestA.takeScreenshot;
+      if (takeScreenshot) {
+        mixedPropTest.takeScreenshot = takeScreenshot;
+      }
+
       mixedPropTests.push(mixedPropTest);
     });
   });
