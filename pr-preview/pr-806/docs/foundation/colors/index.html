@@ -3310,10 +3310,11 @@ information, or signal different states of the UI. <strong>Use colors intentiona
   similarly to the primary <a href="#border-colors">border color</a>.</li>
 <li>Interactive color variants always define <strong>hover</strong> and <strong>active</strong> (pressed)
   states.</li>
-<li>Action, feedback, and neutral colors suggest <strong>what color should be used</strong> for
-  the text placed on them. You don't have to think if black or white makes a
-  better contrast — just use <code>on-primary</code> for text on primary color background
-  or <code>on-success</code> for success color background, and you should be safe.</li>
+<li>Action, feedback, state, and neutral colors suggest <strong>what color should be
+  used</strong> for the text placed on them. You don't have to think if black or white
+  makes a better contrast — just use <code>on-primary</code> for text on primary color
+  background or <code>on-success</code> for success color background, and you should be
+  safe.</li>
 </ul>
 <h2 id="text-colors">Text Colors</h2>
 <p>Colors reserved for text. Base text can have primary or secondary priority,
@@ -3335,6 +3336,8 @@ not least, the text colors define the color of links.</p>
 <p>Action colors communicate the <strong>importance</strong> of an action which can be primary
 or secondary. Using the <em>selected</em> color, you can also mark an action as the
 currently selected.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on an action color, e.g.
+<code>action-on-primary</code> on <code>action-primary</code>.</p>
 <div>
   <rui-swatch color="action-primary"></rui-swatch>
   <rui-swatch color="action-primary-hover"></rui-swatch>
@@ -3362,6 +3365,8 @@ warning, and red means danger or error. Two more colors are informative:</p>
   e.g. an operation in progress or a missing resource.</li>
 <li><code>help</code>: guidance on using the UI, e.g. tips, hints and explanations.</li>
 </ul>
+<p>Use the <code>on-*</code> color for text and icons placed on a feedback color, e.g.
+<code>feedback-on-success</code> on <code>feedback-success</code>.</p>
 <div>
   <rui-swatch color="feedback-success"></rui-swatch>
   <rui-swatch color="feedback-success-hover"></rui-swatch>
@@ -3395,19 +3400,25 @@ warning, and red means danger or error. Two more colors are informative:</p>
 
 <h2 id="state-colors">State Colors</h2>
 <p>State colors reflect the <a href="../collections/#states">state</a> of data in
-form fields. Valid, warning, and invalid states look like the success, warning,
-and danger feedback colors by default, but they are separate and can be
-customized independently. The changed state has a color of its own.</p>
+components that support the <code>state</code> prop. Valid, warning, and invalid states
+look like the success, warning, and danger feedback colors by default, but they
+are separate and can be customized independently. The changed state has a color
+of its own.</p>
 <p>Each state has two sets of colors:</p>
 <ul>
-<li><code>state-&lt;state&gt;</code> for decorations, such as borders,</li>
-<li><code>state-&lt;state&gt;-text</code> for text and links. It needs more contrast than
-  decorations, so it can be darker.</li>
+<li><code>state-&lt;state&gt;</code> for decorations, such as form field borders, checked
+  checkboxes, radios, and toggles, and the background of filled badges,</li>
+<li><code>state-&lt;state&gt;-text</code> for text and links on the surrounding
+  <a href="#content-layers">content layer</a>, such as form field labels and help texts.
+  It needs more contrast than decorations, so it can be darker.</li>
 </ul>
+<p>Use the <code>on-*</code> color for text and icons placed on a state color, e.g.
+<code>state-on-valid</code> on <code>state-valid</code>.</p>
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
   <rui-swatch color="state-valid-active"></rui-swatch>
+  <rui-swatch color="state-on-valid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-valid-text"></rui-swatch>
@@ -3418,6 +3429,7 @@ customized independently. The changed state has a color of its own.</p>
   <rui-swatch color="state-invalid"></rui-swatch>
   <rui-swatch color="state-invalid-hover"></rui-swatch>
   <rui-swatch color="state-invalid-active"></rui-swatch>
+  <rui-swatch color="state-on-invalid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-invalid-text"></rui-swatch>
@@ -3428,6 +3440,7 @@ customized independently. The changed state has a color of its own.</p>
   <rui-swatch color="state-warning"></rui-swatch>
   <rui-swatch color="state-warning-hover"></rui-swatch>
   <rui-swatch color="state-warning-active"></rui-swatch>
+  <rui-swatch color="state-on-warning"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-warning-text"></rui-swatch>
@@ -3438,6 +3451,7 @@ customized independently. The changed state has a color of its own.</p>
   <rui-swatch color="state-changed"></rui-swatch>
   <rui-swatch color="state-changed-hover"></rui-swatch>
   <rui-swatch color="state-changed-active"></rui-swatch>
+  <rui-swatch color="state-on-changed"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-changed-text"></rui-swatch>
@@ -3449,6 +3463,8 @@ customized independently. The changed state has a color of its own.</p>
 <p>Neutral colors are intended for neutral variants of components that support
 colors. The light color works well with dark backgrounds. Conversely, the dark
 color stands out on light backgrounds.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on a neutral color:
+<code>neutral-on-light</code> on <code>neutral-light</code> and <code>neutral-on-dark</code> on <code>neutral-dark</code>.</p>
 <div>
   <rui-swatch color="neutral-light"></rui-swatch>
   <rui-swatch color="neutral-light-hover"></rui-swatch>
@@ -3465,7 +3481,16 @@ color stands out on light backgrounds.</p>
 <h2 id="background-colors">Background Colors</h2>
 <p>Colors reserved for backgrounds.</p>
 <h3 id="content-layers">Content Layers</h3>
-<p>Backgrounds for the fundamental UI areas and content layering.</p>
+<p>Backgrounds for the fundamental UI areas and content layering:</p>
+<ul>
+<li><code>background-base</code> for the bottom-most layer of your UI,</li>
+<li><code>background-layer-1</code> for regular content, e.g. <a href="/components/Card">Card</a>,
+  <a href="/components/Paper">Paper</a>, and <a href="/components/Tabs">Tabs</a>,</li>
+<li><code>background-layer-2</code> for overlays, e.g. <a href="/components/Modal">Modal</a> and
+  <a href="/components/Popover">Popover</a>.</li>
+</ul>
+<p>Layers 1 and 2 can share a color in a light theme, but keep them apart: a dark
+theme needs them to differ.</p>
 <p>👉 Content layers can be separated from background using their
 <a href="/docs/foundation/shadows">shadow counterparts</a>: <code>background-layer-1</code> +
 <code>shadow-layer-1</code> etc.</p>
@@ -3496,7 +3521,9 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="action-backgrounds">Action Backgrounds</h3>
-<p>Backgrounds for areas with actionable content.</p>
+<p>Light tints of the <a href="#action-colors">action colors</a>. Flat
+<a href="/components/Button">Buttons</a> use them on hover and when pressed, and selected
+Buttons use <code>background-selected</code>.</p>
 <div>
   <rui-swatch color="background-primary"></rui-swatch>
   <rui-swatch color="background-secondary"></rui-swatch>
@@ -3504,7 +3531,9 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="feedback-backgrounds">Feedback Backgrounds</h3>
-<p>Backgrounds for feedback areas.</p>
+<p>Backgrounds for feedback surfaces, such as <a href="/components/Alert">Alert</a>,
+<a href="/components/Modal">Modal</a>, and flat <a href="/components/Button">Buttons</a> on hover and
+when pressed. Pair them with <a href="#feedback-colors">feedback colors</a>.</p>
 <div>
   <rui-swatch color="background-success"></rui-swatch>
   <rui-swatch color="background-warning"></rui-swatch>
@@ -3514,7 +3543,12 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="state-backgrounds">State Backgrounds</h3>
-<p>Backgrounds for form fields in individual states.</p>
+<p>Backgrounds for components whose data is in a
+<a href="../collections/#states">state</a>. Pair them with
+<a href="#state-colors">state colors</a>.</p>
+<p>💡 State backgrounds may match feedback backgrounds, e.g.
+<code>background-state-valid</code> and <code>background-success</code>, but they are separate so
+you can customize states independently of feedback.</p>
 <div>
   <rui-swatch color="background-state-valid"></rui-swatch>
   <rui-swatch color="background-state-invalid"></rui-swatch>
@@ -3551,11 +3585,8 @@ used. There is always a reasonable default color for the component in question
 that can be changed to any of supported collection values through the <code>color</code>
 prop.</p>
 <h3 id="states">States</h3>
-<p>All form field components that support
-<a href="../collections/#states">states</a>
-(<a href="/components/CheckboxField">CheckboxField</a>,
-<a href="/components/TextField">TextField</a>, <a href="/components/Toggle">Toggle</a> and more)
-apply <a href="#state-colors">state colors</a> for individual states:</p>
+<p>All components that support <a href="../collections/#states">states</a> apply
+<a href="#state-colors">state colors</a> for individual states:</p>
 <ul>
 <li><code>state-valid</code> color for <strong>valid</strong> state,</li>
 <li><code>state-warning</code> color for <strong>warning</strong> state,</li>
@@ -3663,6 +3694,8 @@ when its <code>state</code> prop is not specified.</p>
         <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
         <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       

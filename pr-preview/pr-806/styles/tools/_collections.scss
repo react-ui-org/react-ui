@@ -110,6 +110,8 @@
 //
 // @param {String} $prefix - The prefix for the CSS custom properties.
 // @param {String} $variant-value - The value of the variant.
+// @param {String} $color-category - Optional color category of the variant value. If not set, it is looked up in
+//                                   color collections.
 //
 // Example:
 //
@@ -124,8 +126,10 @@
 // --rui-local-link-color-hover: var(--rui-color-feedback-success-hover);
 // --rui-local-link-color-active: var(--rui-color-feedback-success-active);
 
-@mixin generate-link-properties($prefix, $variant-value) {
-    $color-category: _get-category-by-value($value: $variant-value, $collections: collections.$colors);
+@mixin generate-link-properties($prefix, $variant-value, $color-category: null) {
+    @if not $color-category {
+        $color-category: _get-category-by-value($value: $variant-value, $collections: collections.$colors);
+    }
 
     --#{$prefix}local-link-color: var(--rui-color-#{$color-category}-#{$variant-value});
     --#{$prefix}local-link-color-hover: var(--rui-color-#{$color-category}-#{$variant-value}-hover);
@@ -140,6 +144,10 @@
 // @param {String} $modifier-name - Optional value of the class name modifier.
 // @param {String} $variant-name - The name of the variant.
 // @param {String} $variant-value - The value of the variant.
+// @param {String} $variant-category - Optional category of the variant value, e.g. `state`. If set, it prefixes the
+//                                     variant value in the names of the CSS custom properties, so that values shared by
+//                                     more categories (such as `warning` feedback color and `warning` state) do not
+//                                     collide.
 // @param {Boolean} $generate-interaction-states - Whether to generate interaction states (disabled, hover, active).
 // @param {Boolean} $inherit-link-color - Whether to inherit link color from the component variant.
 // @param {List} $properties - The list of properties to generate CSS custom properties for.
@@ -199,6 +207,26 @@
 //     --rui-local-color: var(--rui-Button--flat--success--active__color);
 //     --rui-local-background: var(--rui-Button--flat--success--active__background);
 // }
+//
+// @include collections.generate-class(
+//     $prefix: "rui-",
+//     $component-name: "Card",
+//     $variant-name: "state",
+//     $variant-value: "warning",
+//     $variant-category: "state",
+//     $properties: color, border-color, background-color,
+// );
+//
+// … will output:
+//
+// .isRootStateWarning {
+//     --rui-local-color: var(--rui-Card--state-warning__color);
+//     --rui-local-border-color: var(--rui-Card--state-warning__border-color);
+//     --rui-local-background-color: var(--rui-Card--state-warning__background-color);
+// }
+//
+// Without `$variant-category`, the custom properties would be named `--rui-Card--warning__*` and collide with the
+// tokens of the `warning` feedback color.
 
 @mixin generate-class(
     $prefix,
@@ -207,11 +235,18 @@
     $modifier-value: null,
     $variant-name,
     $variant-value,
+    $variant-category: null,
     $generate-interaction-states: false,
     $inherit-link-color: false,
     $properties,
 ) {
     $modifier-class-name: "";
+    $custom-property-variant-value: $variant-value;
+
+    @if $variant-category {
+        $custom-property-variant-value: $variant-category + "-" + $variant-value;
+    }
+
     $variant-class-name: ".isRoot"
         + rui-string.capitalize($variant-name)
         + rui-string.capitalize($variant-value);
@@ -237,7 +272,7 @@
                         $prefix: $prefix,
                         $component-name: $component-name,
                         $modifier-value: $modifier-value,
-                        $variant-value: $variant-value,
+                        $variant-value: $custom-property-variant-value,
                         $interaction-state: $interaction-state,
                         $properties: $properties,
                     );
@@ -248,13 +283,17 @@
                 $prefix: $prefix,
                 $component-name: $component-name,
                 $modifier-value: $modifier-value,
-                $variant-value: $variant-value,
+                $variant-value: $custom-property-variant-value,
                 $properties: $properties,
             );
         }
 
         @if $inherit-link-color {
-            @include generate-link-properties($prefix: $prefix, $variant-value: $variant-value);
+            @include generate-link-properties(
+                $prefix: $prefix,
+                $variant-value: $variant-value,
+                $color-category: $variant-category,
+            );
         }
     }
 }

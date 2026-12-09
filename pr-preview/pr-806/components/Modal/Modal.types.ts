@@ -9,6 +9,7 @@ import type {
 import type {
   FeedbackColor,
   Size,
+  State,
 } from '../../types';
 
 export type ModalJustify = 'start' | 'center' | 'end' | 'space-between' | 'stretch';
@@ -64,6 +65,7 @@ export type ModalProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'color'> 
   /**
    * Color to clarify importance and meaning of the modal. Implements
    * [Feedback color collection](/docs/foundation/collections#colors).
+   * Not applied when `state` is set.
    */
   color?: FeedbackColor;
   /**
@@ -96,6 +98,11 @@ export type ModalProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'color'> 
    * Size of the modal.
    */
   size?: ModalSize;
+  /**
+   * Alter the modal to reflect the condition of its data: a validation result or a change
+   * against the saved value. Takes precedence over `color`.
+   */
+  state?: State;
 };
 
 export type ModalBodyProps = HTMLAttributes<HTMLDivElement> & {
