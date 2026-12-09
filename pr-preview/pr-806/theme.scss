@@ -223,9 +223,9 @@
         --rui-color-state-warning-hover: #{colors.$state-warning-dark};
         --rui-color-state-warning-active: #{colors.$state-warning-darker};
         --rui-color-state-on-warning: #{colors.$on-state-warning};
-        --rui-color-state-warning-text: var(--rui-color-state-warning-active);
-        --rui-color-state-warning-text-hover: color-mix(in srgb, var(--rui-color-state-warning-text), black 12.5%);
-        --rui-color-state-warning-text-active: color-mix(in srgb, var(--rui-color-state-warning-text), black 25%);
+        --rui-color-state-warning-text: var(--rui-color-state-warning);
+        --rui-color-state-warning-text-hover: var(--rui-color-state-warning-hover);
+        --rui-color-state-warning-text-active: var(--rui-color-state-warning-active);
         --rui-color-state-changed: #{colors.$state-changed};
         --rui-color-state-changed-hover: #{colors.$state-changed-dark};
         --rui-color-state-changed-active: #{colors.$state-changed-darker};
@@ -952,10 +952,10 @@
         --rui-FormField--valid--checked__check-background-color: var(--rui-FormField--valid--default__border-color);
 
         // Form fields: states: warning
-        --rui-FormField--warning--default__border-color: var(--rui-color-state-warning);
+        --rui-FormField--warning--default__border-color: var(--rui-color-state-warning-hover);
         --rui-FormField--warning--default__background: var(--rui-color-background-state-warning);
         --rui-FormField--warning--default__check-background-color: var(--rui-FormField--warning--default__background);
-        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-text);
+        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-text-active);
         --rui-FormField--warning--checked__check-background-color: var(--rui-FormField--warning--default__border-color);
 
         // Form fields: states: changed
