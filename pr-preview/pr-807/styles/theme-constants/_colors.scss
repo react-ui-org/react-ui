@@ -7,8 +7,6 @@ $_gray-base-color: #fff;
 $_amount-light: 90%;
 $_amount-dark: 10%;
 $_amount-darker: 20%;
-$_amount-state-warning-dark: 15%;
-$_state-warning-base: #f59f00;
 
 $gray-50: colors.darken-color($_gray-base-color, 5%);
 $gray-100: colors.darken-color($_gray-base-color, 10%);
@@ -38,7 +36,7 @@ $info: #007bff;
 
 $state-valid: #2f9e44;
 $state-invalid: #e03131;
-$state-warning: colors.darken-color($_state-warning-base, $_amount-dark);
+$state-warning: #f59f00;
 $state-changed: #b5179e;
 
 $white: #fff;
@@ -97,10 +95,9 @@ $state-invalid-dark: colors.darken-color($state-invalid, $_amount-dark);
 $state-invalid-darker: colors.darken-color($state-invalid, $_amount-darker);
 $on-state-invalid: $white;
 
-// Warning colors are derived from a color lighter than `$state-warning`, whose own value would be too light on borders.
-$state-warning-light: colors.lighten-color($_state-warning-base, $_amount-light);
-$state-warning-dark: colors.darken-color($_state-warning-base, $_amount-state-warning-dark);
-$state-warning-darker: colors.darken-color($_state-warning-base, $_amount-darker);
+$state-warning-light: colors.lighten-color($state-warning, $_amount-light);
+$state-warning-dark: colors.darken-color($state-warning, $_amount-dark);
+$state-warning-darker: colors.darken-color($state-warning, $_amount-darker);
 $on-state-warning: $black;
 
 $state-changed-light: colors.lighten-color($state-changed, $_amount-light);
