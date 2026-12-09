@@ -26,7 +26,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // Enable new headless mode
+        // @see https://playwright.dev/docs/browsers#chromium-new-headless-mode
+        channel: 'chromium',
+      },
     },
   ],
   // Reporter to use. See https://playwright.dev/docs/test-reporters
@@ -48,15 +53,32 @@ export default defineConfig({
   use: {
     // URL of the Playwright Component Testing page the `mount` fixture navigates to
     baseURL: componentTestingUrl,
-    // Launch options for Playwright
     launchOptions: {
       args: [
-        '--use-gl=egl',
-        // # Must be set to `new` to enable new version of Chromium Headless to obtain correct snapshots
+        // Runs Chromium in the new headless mode
         '--headless=new',
+
+        // Following Chromium flags are used to reduce platform-specific rendering differences
+        // and improve snapshot consistency across different environments
+
+        // Disables GPU acceleration to avoid GPU, driver and hardware-specific rendering diffs
+        '--disable-gpu',
+        // Disables LCD subpixel text rendering to reduce platform-specific text antialiasing diffs
+        '--disable-lcd-text',
+        // Disables subpixel font positioning to prevent pixel-level text layout diffs
+        '--disable-font-subpixel-positioning',
+        // Forces the sRGB color profile to avoid color and gamma differences across systems
+        '--force-color-profile=srgb',
+
+        // In case of persistent rendering issues, consider adding the following flags to further
+        // reduce hardware influence on rendering consistency:
+        //
+        // '--disable-skia-runtime-opts',
+        // '--disable-software-rasterizer',
+        // '--use-gl=swiftshader',
       ],
       ignoreDefaultArgs: [
-        // # Must be ignored to enable new version of Chromium Headless to obtain correct snapshots
+        // Must be ignored to run Chromium in the new headless mode
         '--headless',
       ],
     },
