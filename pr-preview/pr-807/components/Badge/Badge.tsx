@@ -4,6 +4,7 @@ import { classNames } from '../../helpers/classNames/classNames';
 import { transferProps } from '../../helpers/transferProps';
 import { getRootColorClassName } from '../_helpers/getRootColorClassName';
 import { getRootPriorityClassName } from '../_helpers/getRootPriorityClassName';
+import { getRootStateClassName } from '../_helpers/getRootStateClassName';
 import styles from './Badge.module.scss';
 import type { BadgeProps } from './Badge.types';
 
@@ -11,6 +12,7 @@ export const Badge: React.FunctionComponent<BadgeProps> = ({
   color = 'info',
   label,
   priority = 'filled',
+  state,
   ...restProps
 }: BadgeProps) => (
   <div
@@ -18,7 +20,9 @@ export const Badge: React.FunctionComponent<BadgeProps> = ({
     className={classNames(
       styles.root,
       getRootPriorityClassName(styles, priority),
-      getRootColorClassName(styles, color),
+      state
+        ? getRootStateClassName(styles, state)
+        : getRootColorClassName(styles, color),
     )}
   >
     {label}

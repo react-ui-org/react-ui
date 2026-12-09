@@ -57,6 +57,7 @@ export type BadgeProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> &
 	/**
 	 * Color to clarify importance and meaning of the badge. Implements
 	 * [Feedback and Neutral color collections](/docs/foundation/collections#colors).
+	 * Not applied when `state` is set.
 	 */
 	color?: FeedbackColor | NeutralColor;
 	/**
@@ -67,11 +68,17 @@ export type BadgeProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> &
 	 * Visual priority to highlight or suppress the badge.
 	 */
 	priority?: BadgePriority;
+	/**
+	 * Alter the badge to reflect the condition of its data: a validation result or a change
+	 * against the saved value. Takes precedence over `color`.
+	 */
+	state?: State;
 };
 declare const BadgeWithGlobalProps: React$1.ForwardRefExoticComponent<Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> & {
 	color?: FeedbackColor | NeutralColor;
 	label: string;
 	priority?: BadgePriority;
+	state?: State;
 } & React$1.RefAttributes<never>>;
 export type ButtonLabelVisibility = Breakpoint | "none";
 export type ButtonType = "button" | "submit";
@@ -221,6 +228,7 @@ export type CardProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> & 
 	/**
 	 * Color to clarify importance and meaning of the card. Implements
 	 * [Feedback color collection](/docs/foundation/collections#colors).
+	 * Not applied when `state` is set.
 	 */
 	color?: FeedbackColor;
 	/**
@@ -235,6 +243,11 @@ export type CardProps = Omit<React$1.HTMLAttributes<HTMLDivElement>, "color"> & 
 	 * Add shadow to pull the card above surface.
 	 */
 	raised?: boolean;
+	/**
+	 * Alter the card to reflect the condition of its data: a validation result or a change
+	 * against the saved value. Takes precedence over `color`.
+	 */
+	state?: State;
 };
 export type CardBodyProps = React$1.HTMLAttributes<HTMLDivElement> & {
 	/**
@@ -254,6 +267,7 @@ declare const CardWithGlobalProps: React$1.ForwardRefExoticComponent<Omit<React$
 	dense?: boolean;
 	disabled?: boolean;
 	raised?: boolean;
+	state?: State;
 } & React$1.RefAttributes<never>>;
 declare const CardBodyWithGlobalProps: React$1.ForwardRefExoticComponent<React$1.HTMLAttributes<HTMLDivElement> & {
 	children: React$1.ReactNode;
@@ -781,6 +795,7 @@ export type ModalProps = Omit<React$1.DialogHTMLAttributes<HTMLDialogElement>, "
 	/**
 	 * Color to clarify importance and meaning of the modal. Implements
 	 * [Feedback color collection](/docs/foundation/collections#colors).
+	 * Not applied when `state` is set.
 	 */
 	color?: FeedbackColor;
 	/**
@@ -813,6 +828,11 @@ export type ModalProps = Omit<React$1.DialogHTMLAttributes<HTMLDialogElement>, "
 	 * Size of the modal.
 	 */
 	size?: ModalSize;
+	/**
+	 * Alter the modal to reflect the condition of its data: a validation result or a change
+	 * against the saved value. Takes precedence over `color`.
+	 */
+	state?: State;
 };
 export type ModalBodyProps = React$1.HTMLAttributes<HTMLDivElement> & {
 	/**
@@ -891,6 +911,7 @@ declare const ModalWithGlobalProps: React$1.ForwardRefExoticComponent<Omit<React
 	preventScrollUnderneath?: ModalScrollPrevention;
 	primaryButtonRef?: React$1.RefObject<HTMLButtonElement | null>;
 	size?: ModalSize;
+	state?: State;
 } & React$1.RefAttributes<never>>;
 declare const ModalBodyWithGlobalProps: React$1.ForwardRefExoticComponent<React$1.HTMLAttributes<HTMLDivElement> & {
 	children?: React$1.ReactNode;

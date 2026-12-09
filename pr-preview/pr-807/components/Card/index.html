@@ -1698,6 +1698,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#disabled-state" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1791,6 +1813,17 @@
     <span class="md-ellipsis">
       
         Theming Variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theming-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theming States
       
     </span>
   </a>
@@ -3129,6 +3162,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#disabled-state" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3222,6 +3277,17 @@
     <span class="md-ellipsis">
       
         Theming Variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theming-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theming States
       
     </span>
   </a>
@@ -3422,6 +3488,50 @@ for card content.</p>
   &lt;/CardFooter&gt;
 &lt;/Card&gt;</code></pre>
 <h2 id="states">States</h2>
+<p>Use a state when the card shows a record that is validated or compared with its
+saved version, e.g. an item in an editable list. Set it with the <code>state</code>
+prop, which implements the <a href="/docs/foundation/collections#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one.</p>
+<p>Pick a color when you choose the meaning yourself, e.g. a warning or a tip. Use
+a state when the meaning follows from the data. When both <code>state</code> and <code>color</code>
+are set, <code>state</code> takes precedence.</p>
+<p>A card shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.</p>
+<h3 id="validation-states">Validation States</h3>
+<p>Show the result of validation of the data.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Card state="valid"&gt;
+  &lt;CardBody&gt;
+    Hello! I&amp;apos;m a card in valid state.
+    {' '}
+    &lt;TextLink href="/" label="This is a link" /&gt;
+  &lt;/CardBody&gt;
+&lt;/Card&gt;
+&lt;Card state="warning"&gt;
+  &lt;CardBody&gt;
+    Hello! I&amp;apos;m a card in warning state.
+    {' '}
+    &lt;TextLink href="/" label="This is a link" /&gt;
+  &lt;/CardBody&gt;
+&lt;/Card&gt;
+&lt;Card state="invalid"&gt;
+  &lt;CardBody&gt;
+    Hello! I&amp;apos;m a card in invalid state.
+    {' '}
+    &lt;TextLink href="/" label="This is a link" /&gt;
+  &lt;/CardBody&gt;
+&lt;/Card&gt;</code></pre>
+<h3 id="changed-state">Changed State</h3>
+<p>Show that the data differs from the saved one, so users can review their edits
+before saving.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Card state="changed"&gt;
+  &lt;CardBody&gt;
+    Hello! I&amp;apos;m a card in changed state.
+    {' '}
+    &lt;TextLink href="/" label="This is a link" /&gt;
+  &lt;/CardBody&gt;
+&lt;/Card&gt;</code></pre>
 <h3 id="disabled-state">Disabled State</h3>
 <p>Entire card can appear disabled. However, you'll still need to manually disable
 its interactive elements to disallow user's interaction.</p>
@@ -3543,6 +3653,17 @@ looks as follows:</p>
   <a href="/docs/foundation/collections#colors">color collections</a>
   (check <a href="#color-variants">color variants</a> and <a href="#api">API</a> to see which
   collections are supported),</li>
+<li><code>&lt;PROPERTY&gt;</code> is one of <code>color</code> (color of text), <code>border-color</code>, or
+  <code>background-color</code>.</li>
+</ul>
+<h3 id="theming-states">Theming States</h3>
+<p>It's possible to adjust the theme of specific state. Naming convention looks as
+follows:</p>
+<p><code>--rui-Card--state-&lt;STATE&gt;__&lt;PROPERTY&gt;</code></p>
+<p>Where:</p>
+<ul>
+<li><code>&lt;STATE&gt;</code> is a value from the
+  <a href="/docs/foundation/collections#states">state collection</a>,</li>
 <li><code>&lt;PROPERTY&gt;</code> is one of <code>color</code> (color of text), <code>border-color</code>, or
   <code>background-color</code>.</li>
 </ul>

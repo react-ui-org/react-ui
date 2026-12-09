@@ -1742,6 +1742,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mouse-and-keyboard-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1941,6 +1952,17 @@
     <span class="md-ellipsis">
       
         Theming Variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theming-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theming States
       
     </span>
   </a>
@@ -3267,6 +3289,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mouse-and-keyboard-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3466,6 +3499,17 @@
     <span class="md-ellipsis">
       
         Theming Variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theming-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theming States
       
     </span>
   </a>
@@ -4231,6 +4275,85 @@ and is applied to the border of the modal and the modal footer.</p>
     &lt;/GlobalPropsProvider&gt;
   );
 });</code></pre>
+<h2 id="states">States</h2>
+<p>Use a state when the modal shows a record that is validated or compared with
+its saved version, e.g. a form for one record. Set it with the <code>state</code>
+prop, which implements the <a href="/docs/foundation/collections#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one. Like <code>color</code>, the state is applied to the border of the modal and
+the modal footer.</p>
+<p>Pick a color when you choose the meaning yourself, e.g. a warning before a
+destructive action. Use a state when the meaning follows from the data. When
+both <code>state</code> and <code>color</code> are set, <code>state</code> takes precedence.</p>
+<p>A modal shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">React.createElement(() =&gt; {
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [modalState, setModalState] = React.useState('changed');
+  const modalCloseButtonRef = React.useRef();
+  {/*
+    The `preventScrollUnderneath` feature is necessary for Modals to work in
+    React UI docs. You may not need it in your application.
+  */}
+  return (
+    &lt;GlobalPropsProvider globalProps={{
+      Modal: { preventScrollUnderneath: window.document.documentElement }
+    }}&gt;
+      &lt;Button
+        label="Launch modal with state options"
+        onClick={() =&gt; setModalOpen(true)}
+      /&gt;
+      &lt;div&gt;
+        {modalOpen &amp;&amp; (
+          &lt;Modal
+            closeButtonRef={modalCloseButtonRef}
+            state={modalState}
+          &gt;
+            &lt;ModalHeader&gt;
+              &lt;ModalTitle&gt;Modal state&lt;/ModalTitle&gt;
+              &lt;ModalCloseButton onClick={() =&gt; setModalOpen(false)} /&gt;
+            &lt;/ModalHeader&gt;
+            &lt;ModalBody&gt;
+              &lt;ModalContent&gt;
+                &lt;Radio
+                  label="Modal state"
+                  onChange={(e) =&gt; setModalState(e.target.value)}
+                  options={[
+                    {
+                      label: 'valid',
+                      value: 'valid',
+                    },
+                    {
+                      label: 'warning',
+                      value: 'warning',
+                    },
+                    {
+                      label: 'invalid',
+                      value: 'invalid',
+                    },
+                    {
+                      label: 'changed',
+                      value: 'changed',
+                    },
+                  ]}
+                  value={modalState}
+                /&gt;
+              &lt;/ModalContent&gt;
+            &lt;/ModalBody&gt;
+            &lt;ModalFooter&gt;
+              &lt;Button
+                label="Close"
+                onClick={() =&gt; setModalOpen(false)}
+                ref={modalCloseButtonRef}
+              /&gt;
+            &lt;/ModalFooter&gt;
+          &lt;/Modal&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/GlobalPropsProvider&gt;
+  );
+});</code></pre>
 <h2 id="mouse-and-keyboard-control">Mouse and Keyboard Control</h2>
 <p>Modal can be controlled either by mouse or keyboard. To enhance user
 experience, primary action can be fired by pressing <code>Enter</code> key and
@@ -4780,6 +4903,16 @@ looks as follows:</p>
   <a href="/docs/foundation/collections#colors">color collections</a>
   (check <a href="#color-variants">color variants</a> and <a href="#api">API</a> to see which
   collections are supported),</li>
+<li><code>&lt;PROPERTY&gt;</code> is one of <code>border-color</code> or <code>background-color</code>.</li>
+</ul>
+<h3 id="theming-states">Theming States</h3>
+<p>It's possible to adjust the theme of specific state. Naming convention looks as
+follows:</p>
+<p><code>--rui-Modal--state-&lt;STATE&gt;__&lt;PROPERTY&gt;</code></p>
+<p>Where:</p>
+<ul>
+<li><code>&lt;STATE&gt;</code> is a value from the
+  <a href="/docs/foundation/collections#states">state collection</a>,</li>
 <li><code>&lt;PROPERTY&gt;</code> is one of <code>border-color</code> or <code>background-color</code>.</li>
 </ul>
 
