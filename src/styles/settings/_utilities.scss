@@ -110,10 +110,10 @@ $map: (
             help: var(--rui-color-feedback-help),
             info: var(--rui-color-feedback-info),
             // State colors
-            state-valid: var(--rui-color-state-valid),
-            state-invalid: var(--rui-color-state-invalid),
-            state-warning: var(--rui-color-state-warning),
-            state-changed: var(--rui-color-state-changed),
+            state-valid: var(--rui-color-state-valid-text),
+            state-invalid: var(--rui-color-state-invalid-text),
+            state-warning: var(--rui-color-state-warning-text),
+            state-changed: var(--rui-color-state-changed-text),
             // Neutral colors
             light: var(--rui-color-neutral-light),
             dark: var(--rui-color-neutral-dark),
