@@ -122,18 +122,26 @@
 //
 // … will output:
 //
-// --rui-local-link-color: var(--rui-color-feedback-success);
-// --rui-local-link-color-hover: var(--rui-color-feedback-success-hover);
-// --rui-local-link-color-active: var(--rui-color-feedback-success-active);
+// --rui-local-link-color: var(--rui-color-feedback-success-text);
+// --rui-local-link-color-hover: var(--rui-color-feedback-success-text-hover);
+// --rui-local-link-color-active: var(--rui-color-feedback-success-text-active);
+//
+// 1. Only feedback and state colors have separate text tokens.
 
 @mixin generate-link-properties($prefix, $variant-value, $color-category: null) {
     @if not $color-category {
         $color-category: _get-category-by-value($value: $variant-value, $collections: collections.$colors);
     }
 
-    --#{$prefix}local-link-color: var(--rui-color-#{$color-category}-#{$variant-value});
-    --#{$prefix}local-link-color-hover: var(--rui-color-#{$color-category}-#{$variant-value}-hover);
-    --#{$prefix}local-link-color-active: var(--rui-color-#{$color-category}-#{$variant-value}-active);
+    $token: "--rui-color-#{$color-category}-#{$variant-value}";
+
+    @if $color-category == "feedback" or $color-category == "state" {
+        $token: "#{$token}-text"; // 1.
+    }
+
+    --#{$prefix}local-link-color: var(#{$token});
+    --#{$prefix}local-link-color-hover: var(#{$token}-hover);
+    --#{$prefix}local-link-color-active: var(#{$token}-active);
 }
 
 // Mixin to generate CSS classes for a component variant.

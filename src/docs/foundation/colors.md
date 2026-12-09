@@ -87,6 +87,12 @@ warning, and red means danger or error. Two more colors are informative:
   e.g. an operation in progress or a missing resource.
 - `help`: guidance on using the UI, e.g. tips, hints and explanations.
 
+Each feedback color has two sets of colors:
+
+- `feedback-<color>` for decorations, such as borders and filled backgrounds,
+- `feedback-<color>-text` for text and links. It needs more contrast than
+  decorations, so it can be darker.
+
 Use the `on-*` color for text and icons placed on a feedback color, e.g.
 `feedback-on-success` on `feedback-success`.
 
@@ -97,10 +103,20 @@ Use the `on-*` color for text and icons placed on a feedback color, e.g.
   <rui-swatch color="feedback-on-success"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-success-text"></rui-swatch>
+  <rui-swatch color="feedback-success-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-success-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-warning"></rui-swatch>
   <rui-swatch color="feedback-warning-hover"></rui-swatch>
   <rui-swatch color="feedback-warning-active"></rui-swatch>
   <rui-swatch color="feedback-on-warning"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="feedback-warning-text"></rui-swatch>
+  <rui-swatch color="feedback-warning-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-warning-text-active"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="feedback-danger"></rui-swatch>
@@ -109,16 +125,31 @@ Use the `on-*` color for text and icons placed on a feedback color, e.g.
   <rui-swatch color="feedback-on-danger"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-danger-text"></rui-swatch>
+  <rui-swatch color="feedback-danger-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-danger-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-help"></rui-swatch>
   <rui-swatch color="feedback-help-hover"></rui-swatch>
   <rui-swatch color="feedback-help-active"></rui-swatch>
   <rui-swatch color="feedback-on-help"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-help-text"></rui-swatch>
+  <rui-swatch color="feedback-help-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-help-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-info"></rui-swatch>
   <rui-swatch color="feedback-info-hover"></rui-swatch>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="feedback-info-text"></rui-swatch>
+  <rui-swatch color="feedback-info-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-info-text-active"></rui-swatch>
 </div>
 
 ## State Colors
