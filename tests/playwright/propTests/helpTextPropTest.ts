@@ -12,6 +12,6 @@ export const helpTextPropTest: PropTests = [
   },
   {
     name: 'helpText:node[normal]',
-    props: { validationText: element('div', { children: 'Node help text' }) },
+    props: { helpText: element('div', { children: 'Node help text' }) },
   },
 ];
