@@ -28,15 +28,15 @@ $focus: color.scale($selected, $alpha: -50%);
 
 $transparent: transparent;
 
-$success: #28a745;
+$success: colors.darken-color(#28a745, 22%);
 $warning: #ffc107;
 $danger: #dc3545;
 $help: #6610f2;
-$info: #007bff;
+$info: colors.darken-color(#007bff, 14%);
 
 $state-valid: #2f9e44;
 $state-invalid: #e03131;
-$state-warning: #f59f00;
+$state-warning: colors.darken-color(#f59f00, 22%);
 $state-changed: #b5179e;
 
 $white: #fff;
@@ -104,3 +104,8 @@ $state-changed-light: colors.lighten-color($state-changed, $_amount-light);
 $state-changed-dark: colors.darken-color($state-changed, $_amount-dark);
 $state-changed-darker: colors.darken-color($state-changed, $_amount-darker);
 $on-state-changed: $white;
+
+// Darkens a `var()` color in CSS, so the result follows when a theme overrides the custom property
+@function darken-var($color, $weight) {
+    @return color-mix(in srgb, $color, #{$black} $weight);
+}

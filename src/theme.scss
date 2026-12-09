@@ -186,23 +186,23 @@
         --rui-color-feedback-success: #{colors.$success};
         --rui-color-feedback-success-hover: #{colors.$success-dark};
         --rui-color-feedback-success-active: #{colors.$success-darker};
-        --rui-color-feedback-success-text: var(--rui-color-feedback-success);
-        --rui-color-feedback-success-text-hover: var(--rui-color-feedback-success-hover);
-        --rui-color-feedback-success-text-active: var(--rui-color-feedback-success-active);
+        --rui-color-feedback-success-text: #{colors.darken-var(var(--rui-color-feedback-success), 5%)};
+        --rui-color-feedback-success-text-hover: #{colors.darken-var(var(--rui-color-feedback-success-text), 10%)};
+        --rui-color-feedback-success-text-active: #{colors.darken-var(var(--rui-color-feedback-success-text), 20%)};
         --rui-color-feedback-on-success: #{colors.$on-success};
         --rui-color-feedback-warning: #{colors.$warning};
         --rui-color-feedback-warning-hover: #{colors.$warning-dark};
         --rui-color-feedback-warning-active: #{colors.$warning-darker};
-        --rui-color-feedback-warning-text: var(--rui-color-feedback-warning);
-        --rui-color-feedback-warning-text-hover: var(--rui-color-feedback-warning-hover);
-        --rui-color-feedback-warning-text-active: var(--rui-color-feedback-warning-active);
+        --rui-color-feedback-warning-text: #{colors.darken-var(var(--rui-color-feedback-warning), 44%)};
+        --rui-color-feedback-warning-text-hover: #{colors.darken-var(var(--rui-color-feedback-warning-text), 10%)};
+        --rui-color-feedback-warning-text-active: #{colors.darken-var(var(--rui-color-feedback-warning-text), 20%)};
         --rui-color-feedback-on-warning: #{colors.$on-warning};
         --rui-color-feedback-danger: #{colors.$danger};
         --rui-color-feedback-danger-hover: #{colors.$danger-dark};
         --rui-color-feedback-danger-active: #{colors.$danger-darker};
-        --rui-color-feedback-danger-text: var(--rui-color-feedback-danger);
-        --rui-color-feedback-danger-text-hover: var(--rui-color-feedback-danger-hover);
-        --rui-color-feedback-danger-text-active: var(--rui-color-feedback-danger-active);
+        --rui-color-feedback-danger-text: #{colors.darken-var(var(--rui-color-feedback-danger), 9%)};
+        --rui-color-feedback-danger-text-hover: #{colors.darken-var(var(--rui-color-feedback-danger-text), 10%)};
+        --rui-color-feedback-danger-text-active: #{colors.darken-var(var(--rui-color-feedback-danger-text), 20%)};
         --rui-color-feedback-on-danger: #{colors.$on-danger};
         --rui-color-feedback-help: #{colors.$help};
         --rui-color-feedback-help-hover: #{colors.$help-dark};
@@ -214,9 +214,9 @@
         --rui-color-feedback-info: #{colors.$info};
         --rui-color-feedback-info-hover: #{colors.$info-dark};
         --rui-color-feedback-info-active: #{colors.$info-darker};
-        --rui-color-feedback-info-text: var(--rui-color-feedback-info);
-        --rui-color-feedback-info-text-hover: var(--rui-color-feedback-info-hover);
-        --rui-color-feedback-info-text-active: var(--rui-color-feedback-info-active);
+        --rui-color-feedback-info-text: #{colors.darken-var(var(--rui-color-feedback-info), 3%)};
+        --rui-color-feedback-info-text-hover: #{colors.darken-var(var(--rui-color-feedback-info-text), 10%)};
+        --rui-color-feedback-info-text-active: #{colors.darken-var(var(--rui-color-feedback-info-text), 20%)};
         --rui-color-feedback-on-info: #{colors.$on-info};
 
         // State colors
@@ -224,23 +224,23 @@
         --rui-color-state-valid-hover: #{colors.$state-valid-dark};
         --rui-color-state-valid-active: #{colors.$state-valid-darker};
         --rui-color-state-on-valid: #{colors.$on-state-valid};
-        --rui-color-state-valid-text: var(--rui-color-state-valid);
-        --rui-color-state-valid-text-hover: var(--rui-color-state-valid-hover);
-        --rui-color-state-valid-text-active: var(--rui-color-state-valid-active);
+        --rui-color-state-valid-text: #{colors.darken-var(var(--rui-color-state-valid), 21%)};
+        --rui-color-state-valid-text-hover: #{colors.darken-var(var(--rui-color-state-valid-text), 10%)};
+        --rui-color-state-valid-text-active: #{colors.darken-var(var(--rui-color-state-valid-text), 20%)};
         --rui-color-state-invalid: #{colors.$state-invalid};
         --rui-color-state-invalid-hover: #{colors.$state-invalid-dark};
         --rui-color-state-invalid-active: #{colors.$state-invalid-darker};
         --rui-color-state-on-invalid: #{colors.$on-state-invalid};
-        --rui-color-state-invalid-text: var(--rui-color-state-invalid);
-        --rui-color-state-invalid-text-hover: var(--rui-color-state-invalid-hover);
-        --rui-color-state-invalid-text-active: var(--rui-color-state-invalid-active);
+        --rui-color-state-invalid-text: #{colors.darken-var(var(--rui-color-state-invalid), 9%)};
+        --rui-color-state-invalid-text-hover: #{colors.darken-var(var(--rui-color-state-invalid-text), 10%)};
+        --rui-color-state-invalid-text-active: #{colors.darken-var(var(--rui-color-state-invalid-text), 20%)};
         --rui-color-state-warning: #{colors.$state-warning};
         --rui-color-state-warning-hover: #{colors.$state-warning-dark};
         --rui-color-state-warning-active: #{colors.$state-warning-darker};
         --rui-color-state-on-warning: #{colors.$on-state-warning};
-        --rui-color-state-warning-text: var(--rui-color-state-warning);
-        --rui-color-state-warning-text-hover: var(--rui-color-state-warning-hover);
-        --rui-color-state-warning-text-active: var(--rui-color-state-warning-active);
+        --rui-color-state-warning-text: #{colors.darken-var(var(--rui-color-state-warning), 22%)};
+        --rui-color-state-warning-text-hover: #{colors.darken-var(var(--rui-color-state-warning-text), 10%)};
+        --rui-color-state-warning-text-active: #{colors.darken-var(var(--rui-color-state-warning-text), 20%)};
         --rui-color-state-changed: #{colors.$state-changed};
         --rui-color-state-changed-hover: #{colors.$state-changed-dark};
         --rui-color-state-changed-active: #{colors.$state-changed-darker};
@@ -659,7 +659,7 @@
 
         // Buttons: outline priority: warning variant
         --rui-Button--outline--warning--default__color: var(--rui-color-feedback-warning-text);
-        --rui-Button--outline--warning--default__border-color: var(--rui-color-feedback-warning);
+        --rui-Button--outline--warning--default__border-color: var(--rui-color-feedback-warning-text);
         --rui-Button--outline--warning--default__background: transparent;
         --rui-Button--outline--warning--hover__color: var(--rui-color-feedback-on-warning);
         --rui-Button--outline--warning--hover__border-color: var(--rui-color-feedback-warning-hover);
@@ -869,7 +869,7 @@
 
         // Card: variant: warning
         --rui-Card--warning__color: var(--rui-color-text-primary);
-        --rui-Card--warning__border-color: var(--rui-color-feedback-warning);
+        --rui-Card--warning__border-color: var(--rui-color-feedback-warning-text);
         --rui-Card--warning__background-color: var(--rui-color-background-layer-1);
 
         // Card: variant: danger
@@ -967,10 +967,10 @@
         --rui-FormField--valid--checked__check-background-color: var(--rui-FormField--valid--default__border-color);
 
         // Form fields: states: warning
-        --rui-FormField--warning--default__border-color: var(--rui-color-state-warning-hover);
+        --rui-FormField--warning--default__border-color: var(--rui-color-state-warning);
         --rui-FormField--warning--default__background: var(--rui-color-background-state-warning);
         --rui-FormField--warning--default__check-background-color: var(--rui-FormField--warning--default__background);
-        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-text-active);
+        --rui-FormField--warning--default__surrounding-text-color: var(--rui-color-state-warning-text);
         --rui-FormField--warning--checked__check-background-color: var(--rui-FormField--warning--default__border-color);
 
         // Form fields: states: changed
@@ -1095,7 +1095,7 @@
         --rui-Modal--success__background-color: var(--rui-color-background-success);
 
         // Modal: warning variant
-        --rui-Modal--warning__border-color: var(--rui-color-feedback-warning);
+        --rui-Modal--warning__border-color: var(--rui-color-feedback-warning-text);
         --rui-Modal--warning__background-color: var(--rui-color-background-warning);
 
         // Modal: danger variant
