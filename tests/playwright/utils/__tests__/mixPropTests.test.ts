@@ -230,4 +230,52 @@ describe('mixPropTests', () => {
     expect(beforeSnapshotB).toHaveBeenCalledTimes(1);
     expect(beforeTestB).toHaveBeenCalledTimes(1);
   });
+
+  it('keeps takeScreenshot of the prop test that defines it', () => {
+    const takeScreenshotA = jest.fn<NonNullable<PropTest['takeScreenshot']>>();
+
+    const groupA = [
+      {
+        name: 'A',
+        props: { a: 1 },
+        takeScreenshot: takeScreenshotA,
+      },
+    ];
+
+    const groupB = [
+      {
+        name: 'B',
+        props: { b: 2 },
+      },
+    ];
+
+    expect(mixPropTests([groupA, groupB])[0].takeScreenshot).toBe(takeScreenshotA);
+    expect(mixPropTests([groupB, groupA])[0].takeScreenshot).toBe(takeScreenshotA);
+    expect(mixPropTests([groupB, groupB])[0].takeScreenshot).toBeUndefined();
+  });
+
+  it('uses takeScreenshot of the later prop test if both define it', () => {
+    const takeScreenshotA = jest.fn<NonNullable<PropTest['takeScreenshot']>>();
+    const takeScreenshotB = jest.fn<NonNullable<PropTest['takeScreenshot']>>();
+
+    const groupA = [
+      {
+        name: 'A',
+        props: { a: 1 },
+        takeScreenshot: takeScreenshotA,
+      },
+    ];
+
+    const groupB = [
+      {
+        name: 'B',
+        props: { b: 2 },
+        takeScreenshot: takeScreenshotB,
+      },
+    ];
+
+    const [mixed] = mixPropTests([groupA, groupB]);
+
+    expect(mixed.takeScreenshot).toBe(takeScreenshotB);
+  });
 });
