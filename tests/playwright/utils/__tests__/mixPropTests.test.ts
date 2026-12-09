@@ -1,5 +1,7 @@
+import { jest } from '@jest/globals';
 import type { Page } from '@playwright/test';
 import type { MountResult } from '../../test';
+import type { PropTest } from '../../types';
 import { mixPropTests } from '../mixPropTests';
 
 describe('mixPropTests', () => {
@@ -156,10 +158,10 @@ describe('mixPropTests', () => {
   });
 
   it('calls onBeforeSnapshot and onBeforeTest from both prop tests if defined', async () => {
-    const beforeSnapshotA = jest.fn();
-    const beforeSnapshotB = jest.fn();
-    const beforeTestA = jest.fn();
-    const beforeTestB = jest.fn();
+    const beforeSnapshotA = jest.fn<NonNullable<PropTest['onBeforeSnapshot']>>();
+    const beforeSnapshotB = jest.fn<NonNullable<PropTest['onBeforeSnapshot']>>();
+    const beforeTestA = jest.fn<NonNullable<PropTest['onBeforeTest']>>();
+    const beforeTestB = jest.fn<NonNullable<PropTest['onBeforeTest']>>();
 
     const groupA = [
       {
@@ -199,8 +201,8 @@ describe('mixPropTests', () => {
   });
 
   it('handles missing onBeforeSnapshot or onBeforeTest', async () => {
-    const beforeSnapshotB = jest.fn();
-    const beforeTestB = jest.fn();
+    const beforeSnapshotB = jest.fn<NonNullable<PropTest['onBeforeSnapshot']>>();
+    const beforeTestB = jest.fn<NonNullable<PropTest['onBeforeTest']>>();
 
     const groupA = [
       {
