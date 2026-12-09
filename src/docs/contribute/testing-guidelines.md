@@ -72,6 +72,16 @@ Update snapshots by adding `--update-snapshots`, optionally limited to a path:
 npm run test:playwright -- [<path>] --update-snapshots
 ```
 
+If the component test cache goes stale, clear it:
+
+```bash
+npm run test:playwright:clear-cache
+```
+
+Stop the component testing dev server first if it is still running. Locally,
+Playwright reuses a running server, which keeps serving the old build even
+after the cache is cleared.
+
 #### Writing Tests
 
 Component tests mount *stories*: named exports of the `*.story.tsx` file next

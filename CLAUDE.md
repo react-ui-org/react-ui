@@ -39,6 +39,8 @@ Run these inside the `devcontainer` (from the host, prefix with
 | Run component tests               | `npm run test:playwright`                                |
 | Component tests for one component | `npm run test:playwright -- src/components/Button`       |
 | Update component snapshots        | `npm run test:playwright -- [<path>] --update-snapshots` |
+| Clear component tests cache       | `npm run test:playwright:clear-cache`                    |
+| Serve component tests report      | `npm run test:playwright:report`                         |
 | Start build watcher               | `npm start`                                              |
 | Build documentation               | `mkdocs build`                                           |
 | Serve documentation               | `mkdocs serve`                                           |
