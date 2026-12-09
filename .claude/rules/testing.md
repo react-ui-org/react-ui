@@ -16,6 +16,9 @@ paths:
   component, `npm run test:playwright -- src/components/Button`.
 * Update Playwright snapshots with
   `npm run test:playwright -- [<path>] --update-snapshots`.
+* Clear a stale CT cache with `npm run test:playwright:clear-cache`. Stop the
+  CT dev server first: locally, Playwright reuses a running server, which
+  keeps serving the old build.
 * Serve the report with `npm run test:playwright:report`.
 
 ## Testing
