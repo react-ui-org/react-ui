@@ -3099,6 +3099,11 @@ their designated Docker containers before pushing changes to the repository.</p>
 <pre class="highlight"><code class="language-bash">npm run test:playwright -- &lt;match_path_or_cli_argument&gt;</code></pre>
 <p>Update snapshots by adding <code>--update-snapshots</code>, optionally limited to a path:</p>
 <pre class="highlight"><code class="language-bash">npm run test:playwright -- [&lt;path&gt;] --update-snapshots</code></pre>
+<p>If the component test cache goes stale, clear it:</p>
+<pre class="highlight"><code class="language-bash">npm run test:playwright:clear-cache</code></pre>
+<p>Stop the component testing dev server first if it is still running. Locally,
+Playwright reuses a running server, which keeps serving the old build even
+after the cache is cleared.</p>
 <h4 id="writing-tests">Writing Tests</h4>
 <p>Component tests mount <em>stories</em>: named exports of the <code>*.story.tsx</code> file next
 to the spec. Specs import <code>test</code> and <code>expect</code> from <code>tests/playwright</code>, whose
