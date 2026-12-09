@@ -4,6 +4,7 @@ import {
 } from '@playwright/test';
 import { parseEnvironment } from './tests/playwright/env/parseEnvironment';
 
+// Load and parse Playwright's environment file arguments
 const environment = parseEnvironment();
 
 const isCI = !!process.env.CI;
@@ -28,8 +29,8 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  // Reporter to use. See https://playwright.dev/docs/test-reporters
+  reporter: [['html', { open: 'never' }]],
   // Retry failed tests once to eliminate flakiness
   retries: 1,
   // Directory where the snapshots are located
@@ -63,8 +64,8 @@ export default defineConfig({
     reuseContext: true,
     // Prevent a service worker from serving cached responses that would shadow `page.route()` mocks
     serviceWorkers: 'block',
-    // Collect trace on all retries
-    trace: 'on-all-retries',
+    // Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
+    trace: 'on-first-retry',
   },
   // Webpack dev server serving the Playwright Component Testing page
   webServer: {
