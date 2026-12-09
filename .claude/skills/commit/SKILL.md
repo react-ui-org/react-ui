@@ -1,4 +1,5 @@
 ---
+name: commit
 description: Draft a commit message and commit staged changes, following the project git conventions
 allowed-tools: Bash(git status), Bash(git diff:*), Bash(git log:*), Bash(git blame:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git add:*), Bash(git commit:*)
 ---

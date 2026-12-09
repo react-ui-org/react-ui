@@ -7,6 +7,7 @@ on:
     # Playwright must not be a required check: skipped runs report no status.
     paths-ignore:
       - '**/*.md'
+      - '.agents/**'
       - '.claude/**'
       - '.codex/**'
       - '.devcontainer/**'
