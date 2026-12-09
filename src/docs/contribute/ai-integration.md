@@ -76,8 +76,7 @@ through Docker Compose). See `.env.dist` for the available options.
 
     * **Claude** and **GitHub Copilot CLI** read the project's `.mcp.json`.
     * **Codex** reads the project's `.codex/config.toml` once you trust the
-      project. The file also points Codex to the project instructions in
-      `CLAUDE.md`.
+      project.
     * **OpenCode** reads the project's `opencode.json`.
 
 3. **Use it.** The assistant can now navigate, click, screenshot, and inspect
