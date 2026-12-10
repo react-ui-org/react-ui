@@ -16,6 +16,14 @@ test.describe('Card', () => {
         propTests.feedbackColorPropTest,
       ]),
       ...propTests.raisedPropTest,
+      ...mixPropTests([
+        propTests.disabledPropTest,
+        propTests.statePropTest,
+      ]),
+      ...mixPropTests([
+        propTests.feedbackColorWithStatePropTest,
+        propTests.disabledPropTest,
+      ]),
     ].forEach(({
       name,
       onBeforeTest,

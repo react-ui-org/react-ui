@@ -1642,6 +1642,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-html-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3001,6 +3040,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-html-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3105,6 +3183,31 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge priority="outline" label="Info" /&gt;
 &lt;Badge priority="outline" label="Light" color="light" /&gt;
 &lt;Badge priority="outline" label="Dark" color="dark" /&gt;</code></pre>
+<h2 id="states">States</h2>
+<p>Use a state when the badge counts or summarizes values that are validated or
+compared with their saved version, e.g. changed or invalid fields in a form.
+Set it with the <code>state</code> prop, which implements the <a href="/docs/foundation/collections#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one.</p>
+<p>Pick a color when you choose the meaning yourself, e.g. a count of unread
+messages. Use a state when the meaning follows from the data. When both <code>state</code>
+and <code>color</code> are set, <code>state</code> takes precedence.</p>
+<p>A badge shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.</p>
+<h3 id="validation-states">Validation States</h3>
+<p>Show the result of validation of the data.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="valid" /&gt;
+&lt;Badge label="4" state="warning" /&gt;
+&lt;Badge label="5" state="invalid" /&gt;
+&lt;Badge priority="outline" label="3" state="valid" /&gt;
+&lt;Badge priority="outline" label="4" state="warning" /&gt;
+&lt;Badge priority="outline" label="5" state="invalid" /&gt;</code></pre>
+<h3 id="changed-state">Changed State</h3>
+<p>Show that the data differs from the saved one, so users can review their edits
+before saving.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="changed" /&gt;
+&lt;Badge priority="outline" label="3" state="changed" /&gt;</code></pre>
 <h2 id="forwarding-html-attributes">Forwarding HTML Attributes</h2>
 <p>In addition to the options below in the <a href="#api">component's API</a> section, you
 can specify <strong>any HTML attribute you like.</strong> All attributes that don't
@@ -3132,6 +3235,11 @@ convention looks as follows:</p>
 <li><code>&lt;PROPERTY&gt;</code> is one of <code>color</code> (color of text) or <code>background-color</code> for the
   filled priority, or just <code>color</code> for the outline priority.</li>
 </ul>
+<p>It's also possible to adjust the theme of specific badge state:</p>
+<p><code>--rui-Badge--&lt;PRIORITY&gt;--state-&lt;STATE&gt;__&lt;PROPERTY&gt;</code></p>
+<p>Where <code>&lt;STATE&gt;</code> is a value from the
+<a href="/docs/foundation/collections#states">state collection</a>. <code>&lt;PRIORITY&gt;</code> and
+<code>&lt;PROPERTY&gt;</code> are the same as above.</p>
 
 
 

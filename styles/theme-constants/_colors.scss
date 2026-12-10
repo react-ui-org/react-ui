@@ -88,15 +88,19 @@ $on-info: $white;
 $state-valid-light: colors.lighten-color($state-valid, $_amount-light);
 $state-valid-dark: colors.darken-color($state-valid, $_amount-dark);
 $state-valid-darker: colors.darken-color($state-valid, $_amount-darker);
+$on-state-valid: $white;
 
 $state-invalid-light: colors.lighten-color($state-invalid, $_amount-light);
 $state-invalid-dark: colors.darken-color($state-invalid, $_amount-dark);
 $state-invalid-darker: colors.darken-color($state-invalid, $_amount-darker);
+$on-state-invalid: $white;
 
 $state-warning-light: colors.lighten-color($state-warning, $_amount-light);
 $state-warning-dark: colors.darken-color($state-warning, $_amount-dark);
 $state-warning-darker: colors.darken-color($state-warning, $_amount-darker);
+$on-state-warning: $black;
 
 $state-changed-light: colors.lighten-color($state-changed, $_amount-light);
 $state-changed-dark: colors.darken-color($state-changed, $_amount-dark);
 $state-changed-darker: colors.darken-color($state-changed, $_amount-darker);
+$on-state-changed: $white;

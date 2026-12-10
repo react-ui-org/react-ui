@@ -208,15 +208,19 @@
         --rui-color-state-valid: #{colors.$state-valid};
         --rui-color-state-valid-hover: #{colors.$state-valid-dark};
         --rui-color-state-valid-active: #{colors.$state-valid-darker};
+        --rui-color-state-on-valid: #{colors.$on-state-valid};
         --rui-color-state-invalid: #{colors.$state-invalid};
         --rui-color-state-invalid-hover: #{colors.$state-invalid-dark};
         --rui-color-state-invalid-active: #{colors.$state-invalid-darker};
+        --rui-color-state-on-invalid: #{colors.$on-state-invalid};
         --rui-color-state-warning: #{colors.$state-warning};
         --rui-color-state-warning-hover: #{colors.$state-warning-dark};
         --rui-color-state-warning-active: #{colors.$state-warning-darker};
+        --rui-color-state-on-warning: #{colors.$on-state-warning};
         --rui-color-state-changed: #{colors.$state-changed};
         --rui-color-state-changed-hover: #{colors.$state-changed-dark};
         --rui-color-state-changed-active: #{colors.$state-changed-darker};
+        --rui-color-state-on-changed: #{colors.$on-state-changed};
 
         // Neutral colors
         --rui-color-neutral-light: #{colors.$white};
@@ -372,6 +376,22 @@
         --rui-Badge--filled--dark__color: var(--rui-color-neutral-on-dark);
         --rui-Badge--filled--dark__background-color: var(--rui-color-neutral-dark);
 
+        // Badge: filled priority: valid state
+        --rui-Badge--filled--state-valid__color: var(--rui-color-state-on-valid);
+        --rui-Badge--filled--state-valid__background-color: var(--rui-color-state-valid);
+
+        // Badge: filled priority: invalid state
+        --rui-Badge--filled--state-invalid__color: var(--rui-color-state-on-invalid);
+        --rui-Badge--filled--state-invalid__background-color: var(--rui-color-state-invalid);
+
+        // Badge: filled priority: warning state
+        --rui-Badge--filled--state-warning__color: var(--rui-color-state-on-warning);
+        --rui-Badge--filled--state-warning__background-color: var(--rui-color-state-warning);
+
+        // Badge: filled priority: changed state
+        --rui-Badge--filled--state-changed__color: var(--rui-color-state-on-changed);
+        --rui-Badge--filled--state-changed__background-color: var(--rui-color-state-changed);
+
         // Badge: outline priority
 
         // Badge: outline priority: success variant
@@ -394,6 +414,18 @@
 
         // Badge: outline priority: dark variant
         --rui-Badge--outline--dark__color: var(--rui-color-neutral-dark);
+
+        // Badge: outline priority: valid state
+        --rui-Badge--outline--state-valid__color: var(--rui-color-state-valid);
+
+        // Badge: outline priority: invalid state
+        --rui-Badge--outline--state-invalid__color: var(--rui-color-state-invalid);
+
+        // Badge: outline priority: warning state
+        --rui-Badge--outline--state-warning__color: var(--rui-color-state-warning);
+
+        // Badge: outline priority: changed state
+        --rui-Badge--outline--state-changed__color: var(--rui-color-state-changed);
 
         //
         // Button
@@ -838,6 +870,26 @@
         --rui-Card--dark__border-color: var(--rui-color-neutral-on-dark);
         --rui-Card--dark__background-color: var(--rui-color-background-dark);
 
+        // Card: state: valid
+        --rui-Card--state-valid__color: var(--rui-color-text-primary);
+        --rui-Card--state-valid__border-color: var(--rui-color-state-valid);
+        --rui-Card--state-valid__background-color: var(--rui-color-background-layer-1);
+
+        // Card: state: invalid
+        --rui-Card--state-invalid__color: var(--rui-color-text-primary);
+        --rui-Card--state-invalid__border-color: var(--rui-color-state-invalid);
+        --rui-Card--state-invalid__background-color: var(--rui-color-background-layer-1);
+
+        // Card: state: warning
+        --rui-Card--state-warning__color: var(--rui-color-text-primary);
+        --rui-Card--state-warning__border-color: var(--rui-color-state-warning);
+        --rui-Card--state-warning__background-color: var(--rui-color-background-layer-1);
+
+        // Card: state: changed
+        --rui-Card--state-changed__color: var(--rui-color-text-primary);
+        --rui-Card--state-changed__border-color: var(--rui-color-state-changed);
+        --rui-Card--state-changed__background-color: var(--rui-color-background-layer-1);
+
         //
         // Form Fields
         // ===========
@@ -1030,6 +1082,22 @@
         // Modal: help variant
         --rui-Modal--help__border-color: var(--rui-color-feedback-help);
         --rui-Modal--help__background-color: var(--rui-color-background-help);
+
+        // Modal: valid state
+        --rui-Modal--state-valid__border-color: var(--rui-color-state-valid);
+        --rui-Modal--state-valid__background-color: var(--rui-color-background-state-valid);
+
+        // Modal: invalid state
+        --rui-Modal--state-invalid__border-color: var(--rui-color-state-invalid);
+        --rui-Modal--state-invalid__background-color: var(--rui-color-background-state-invalid);
+
+        // Modal: warning state
+        --rui-Modal--state-warning__border-color: var(--rui-color-state-warning);
+        --rui-Modal--state-warning__background-color: var(--rui-color-background-state-warning);
+
+        // Modal: changed state
+        --rui-Modal--state-changed__border-color: var(--rui-color-state-changed);
+        --rui-Modal--state-changed__background-color: var(--rui-color-background-state-changed);
 
         //
         // Paper
