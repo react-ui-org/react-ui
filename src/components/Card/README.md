@@ -204,6 +204,63 @@ To cover all possible needs of your project, Card is available in colors from
 
 ## States
 
+Use a state when the card shows a record that is validated or compared with its
+saved version, e.g. an item in an editable list. Set it with the `state`
+prop, which implements the [state
+collection](/docs/foundation/collections#states): `valid`, `invalid` and
+`warning` for the result of validation, and `changed` for data that differs from
+the saved one.
+
+Pick a color when you choose the meaning yourself, e.g. a warning or a tip. Use
+a state when the meaning follows from the data. When both `state` and `color`
+are set, `state` takes precedence.
+
+A card shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.
+
+### Validation States
+
+Show the result of validation of the data.
+
+```docoff-react-preview
+<Card state="valid">
+  <CardBody>
+    Hello! I&apos;m a card in valid state.
+    {' '}
+    <TextLink href="/" label="This is a link" />
+  </CardBody>
+</Card>
+<Card state="warning">
+  <CardBody>
+    Hello! I&apos;m a card in warning state.
+    {' '}
+    <TextLink href="/" label="This is a link" />
+  </CardBody>
+</Card>
+<Card state="invalid">
+  <CardBody>
+    Hello! I&apos;m a card in invalid state.
+    {' '}
+    <TextLink href="/" label="This is a link" />
+  </CardBody>
+</Card>
+```
+
+### Changed State
+
+Show that the data differs from the saved one, so users can review their edits
+before saving.
+
+```docoff-react-preview
+<Card state="changed">
+  <CardBody>
+    Hello! I&apos;m a card in changed state.
+    {' '}
+    <TextLink href="/" label="This is a link" />
+  </CardBody>
+</Card>
+```
+
 ### Disabled State
 
 Entire card can appear disabled. However, you'll still need to manually disable
@@ -305,6 +362,20 @@ Where:
   [color collections](/docs/foundation/collections#colors)
   (check [color variants](#color-variants) and [API](#api) to see which
   collections are supported),
+- `<PROPERTY>` is one of `color` (color of text), `border-color`, or
+  `background-color`.
+
+### Theming States
+
+It's possible to adjust the theme of specific state. Naming convention looks as
+follows:
+
+`--rui-Card--state-<STATE>__<PROPERTY>`
+
+Where:
+
+- `<STATE>` is a value from the
+  [state collection](/docs/foundation/collections#states),
 - `<PROPERTY>` is one of `color` (color of text), `border-color`, or
   `background-color`.
 

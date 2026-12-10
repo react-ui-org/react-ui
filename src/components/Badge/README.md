@@ -81,6 +81,45 @@ Medium-emphasis priority to provide additional context in an unobtrusive way.
 <Badge priority="outline" label="Dark" color="dark" />
 ```
 
+## States
+
+Use a state when the badge counts or summarizes values that are validated or
+compared with their saved version, e.g. changed or invalid fields in a form.
+Set it with the `state` prop, which implements the [state
+collection](/docs/foundation/collections#states): `valid`, `invalid` and
+`warning` for the result of validation, and `changed` for data that differs from
+the saved one.
+
+Pick a color when you choose the meaning yourself, e.g. a count of unread
+messages. Use a state when the meaning follows from the data. When both `state`
+and `color` are set, `state` takes precedence.
+
+A badge shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.
+
+### Validation States
+
+Show the result of validation of the data.
+
+```docoff-react-preview
+<Badge label="3" state="valid" />
+<Badge label="4" state="warning" />
+<Badge label="5" state="invalid" />
+<Badge priority="outline" label="3" state="valid" />
+<Badge priority="outline" label="4" state="warning" />
+<Badge priority="outline" label="5" state="invalid" />
+```
+
+### Changed State
+
+Show that the data differs from the saved one, so users can review their edits
+before saving.
+
+```docoff-react-preview
+<Badge label="3" state="changed" />
+<Badge priority="outline" label="3" state="changed" />
+```
+
 ## Forwarding HTML Attributes
 
 In addition to the options below in the [component's API](#api) section, you
@@ -114,6 +153,14 @@ Where:
   (check [API](#api) to see which collections are supported),
 - `<PROPERTY>` is one of `color` (color of text) or `background-color` for the
   filled priority, or just `color` for the outline priority.
+
+It's also possible to adjust the theme of specific badge state:
+
+`--rui-Badge--<PRIORITY>--state-<STATE>__<PROPERTY>`
+
+Where `<STATE>` is a value from the
+[state collection](/docs/foundation/collections#states). `<PRIORITY>` and
+`<PROPERTY>` are the same as above.
 
 [div-attributes]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div#attributes
 [React common props]: https://react.dev/reference/react-dom/components/common#common-props
