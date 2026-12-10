@@ -3,9 +3,13 @@
 // loaded as a global, so the JSX runtime is provided here, built on `React.createElement`.
 // `jsxs` gets static children as an array, so they are passed as separate arguments like in
 // classic JSX, which does not require keys for them.
+/* global React -- The docs load React as a global */
 (() => {
   const toArgs = (props, key) => {
-    const { children, ...config } = props;
+    const {
+      children,
+      ...config
+    } = props;
     if (key !== undefined) {
       config.key = key;
     }
