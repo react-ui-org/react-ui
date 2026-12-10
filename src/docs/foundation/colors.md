@@ -26,10 +26,11 @@ information, or signal different states of the UI. **Use colors intentionally**
   similarly to the primary [border color](#border-colors).
 - Interactive color variants always define **hover** and **active** (pressed)
   states.
-- Action, feedback, and neutral colors suggest **what color should be used** for
-  the text placed on them. You don't have to think if black or white makes a
-  better contrast — just use `on-primary` for text on primary color background
-  or `on-success` for success color background, and you should be safe.
+- Action, feedback, state, and neutral colors suggest **what color should be
+  used** for the text placed on them. You don't have to think if black or white
+  makes a better contrast — just use `on-primary` for text on primary color
+  background or `on-success` for success color background, and you should be
+  safe.
 
 ## Text Colors
 
@@ -123,34 +124,42 @@ Use the `on-*` color for text and icons placed on a feedback color, e.g.
 ## State Colors
 
 State colors reflect the [state](collections.md#states) of data in
-form fields. Valid, warning, and invalid states look like the success, warning,
-and danger feedback colors by default, but they are separate and can be
-customized independently. The changed state has a color of its own.
+components that support the `state` prop. Valid, warning, and invalid states
+look like the success, warning, and danger feedback colors by default, but they
+are separate and can be customized independently. The changed state has a color
+of its own.
 
-State colors are meant for borders, for text on the surrounding
-[content layer](#content-layers), and for checked checkboxes, radios, and
-toggles. Form fields use them this way for their border, label, and help text.
-They are not meant as fills for text, so they have no `on-*` colors.
+State colors are meant for borders, text on the surrounding
+[content layer](#content-layers), checked checkboxes, radios, and toggles, and
+the background of filled badges. Form fields use them for their border, label,
+and help text.
+
+Use the `on-*` color for text and icons placed on a state color, e.g.
+`state-on-valid` on `state-valid`.
 
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
   <rui-swatch color="state-valid-active"></rui-swatch>
+  <rui-swatch color="state-on-valid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-invalid"></rui-swatch>
   <rui-swatch color="state-invalid-hover"></rui-swatch>
   <rui-swatch color="state-invalid-active"></rui-swatch>
+  <rui-swatch color="state-on-invalid"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-warning"></rui-swatch>
   <rui-swatch color="state-warning-hover"></rui-swatch>
   <rui-swatch color="state-warning-active"></rui-swatch>
+  <rui-swatch color="state-on-warning"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="state-changed"></rui-swatch>
   <rui-swatch color="state-changed-hover"></rui-swatch>
   <rui-swatch color="state-changed-active"></rui-swatch>
+  <rui-swatch color="state-on-changed"></rui-swatch>
 </div>
 
 ## Neutral Colors
@@ -257,7 +266,7 @@ when pressed. Pair them with [feedback colors](#feedback-colors).
 ### State Backgrounds
 
 Backgrounds for components whose data is in a
-[state](collections.md#states), such as form fields. Pair them with
+[state](collections.md#states). Pair them with
 [state colors](#state-colors).
 
 💡 State backgrounds may match feedback backgrounds, e.g.
@@ -309,11 +318,8 @@ prop.
 
 ### States
 
-All form field components that support
-[states](collections.md#states)
-([CheckboxField](/components/CheckboxField),
-[TextField](/components/TextField), [Toggle](/components/Toggle) and more)
-apply [state colors](#state-colors) for individual states:
+All components that support [states](collections.md#states) apply
+[state colors](#state-colors) for individual states:
 
 - `state-valid` color for **valid** state,
 - `state-warning` color for **warning** state,

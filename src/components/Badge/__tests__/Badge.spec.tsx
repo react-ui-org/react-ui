@@ -19,6 +19,17 @@ test.describe('Badge', () => {
         ],
         priorityPropTest,
       ]),
+      ...mixPropTests([
+        propTests.statePropTest,
+        priorityPropTest,
+      ]),
+      ...mixPropTests([
+        [
+          ...propTests.feedbackColorWithStatePropTest,
+          ...propTests.neutralColorWithStatePropTest,
+        ],
+        priorityPropTest,
+      ]),
     ].forEach(({
       name,
       onBeforeTest,
