@@ -43,9 +43,12 @@
         @include inline-field-elements.check-input($type: radio);
     }
 
-    .helpText,
-    .validationText {
+    .helpText {
         @include foundation.help-text();
+    }
+
+    .validationText {
+        @include foundation.validation-text();
     }
 
     .isRootRequired .label {

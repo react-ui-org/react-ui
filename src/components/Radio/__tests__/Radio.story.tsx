@@ -10,6 +10,9 @@ import {
 import type { StoryProps } from '../../../../tests/playwright';
 
 type RadioForTestProps = StoryProps<RadioProps, 'label' | 'options'>;
+type RadioForThemeTestProps = RadioForTestProps & {
+  themeProperties: Record<string, string>;
+};
 export type RadioForFormLayoutTestsProps = RadioForTestProps & {
   layout: 'vertical' | 'horizontal';
 };
@@ -42,6 +45,15 @@ export const RadioForTest = ({
     value={defaultOptions[0].value}
     {...props}
   />
+);
+
+export const RadioForThemeTest = ({
+  themeProperties,
+  ...props
+}: RadioForThemeTestProps) => (
+  <div style={themeProperties}>
+    <RadioForTest {...props} />
+  </div>
 );
 
 export const RadioForFormLayoutLabelWidthTests = () => (

@@ -38,6 +38,7 @@ export {
 export { element } from './utils/element';
 export { mixPropTests } from './utils/mixPropTests';
 export { getActualFocusedElementText } from './utils/getActualFocusedElementText';
+export { getSurroundingTextColorPropTests } from './propTests/surroundingTextColorPropTest';
 
 export const propTests = {
   actionColorPropTest,
