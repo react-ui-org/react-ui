@@ -5,8 +5,8 @@ information, or signal different states of the UI. **Use colors intentionally**
 — they are not decoration and should always serve a purpose.
 
 👉 All colors on this page can be changed by
-[overriding](/docs/customize/theming/overview) values in your
-[design tokens](/docs/foundation/design-tokens).
+[overriding](../customize/theming/overview.md) values in your
+[design tokens](design-tokens.md).
 
 ## General Guidelines
 
@@ -193,16 +193,19 @@ Colors reserved for backgrounds.
 Backgrounds for the fundamental UI areas and content layering:
 
 - `background-base` for the bottom-most layer of your UI,
-- `background-layer-1` for regular content, e.g. [Card](/components/Card),
-  [Paper](/components/Paper), and [Tabs](/components/Tabs),
-- `background-layer-2` for overlays, e.g. [Modal](/components/Modal) and
-  [Popover](/components/Popover).
+- `background-layer-1` for regular content, e.g.
+  [Card](../../components/Card/README.md),
+  [Paper](../../components/Paper/README.md), and
+  [Tabs](../../components/Tabs/README.md),
+- `background-layer-2` for overlays, e.g.
+  [Modal](../../components/Modal/README.md) and
+  [Popover](../../components/Popover/README.md).
 
 Layers 1 and 2 can share a color in a light theme, but keep them apart: a dark
 theme needs them to differ.
 
 👉 Content layers can be separated from background using their
-[shadow counterparts](/docs/foundation/shadows): `background-layer-1` +
+[shadow counterparts](shadows.md): `background-layer-1` +
 `shadow-layer-1` etc.
 
 <div>
@@ -240,8 +243,8 @@ does not stand in the way of the underlying component background.
 ### Action Backgrounds
 
 Light tints of the [action colors](#action-colors). Flat
-[Buttons](/components/Button) use them on hover and when pressed, and selected
-Buttons use `background-selected`.
+[Buttons](../../components/Button/README.md) use them on hover and when pressed,
+and selected Buttons use `background-selected`.
 
 <div>
   <rui-swatch color="background-primary"></rui-swatch>
@@ -251,9 +254,11 @@ Buttons use `background-selected`.
 
 ### Feedback Backgrounds
 
-Backgrounds for feedback surfaces, such as [Alert](/components/Alert),
-[Modal](/components/Modal), and flat [Buttons](/components/Button) on hover and
-when pressed. Pair them with [feedback colors](#feedback-colors).
+Backgrounds for feedback surfaces, such as
+[Alert](../../components/Alert/README.md),
+[Modal](../../components/Modal/README.md), and flat
+[Buttons](../../components/Button/README.md) on hover and when pressed. Pair
+them with [feedback colors](#feedback-colors).
 
 <div>
   <rui-swatch color="background-success"></rui-swatch>
@@ -308,13 +313,14 @@ Components can apply colors above using one or more following approaches.
 
 ### Color Collections
 
-Some components ([Alert](/components/Alert), [Badge](/components/Badge),
-[Button](/components/Button), and more) come in more color variants to help you
-better reflect their place in content hierarchy or the meaning of their content.
-In such cases, one or more [Color Collections][collection-colors] are always
-used. There is always a reasonable default color for the component in question
-that can be changed to any of supported collection values through the `color`
-prop.
+Some components ([Alert](../../components/Alert/README.md),
+[Badge](../../components/Badge/README.md),
+[Button](../../components/Button/README.md), and more) come in more color
+variants to help you better reflect their place in content hierarchy or the
+meaning of their content. In such cases, one or more
+[Color Collections][collection-colors] are always used. There is always a
+reasonable default color for the component in question that can be changed to
+any of supported collection values through the `color` prop.
 
 ### States
 
@@ -329,4 +335,4 @@ All components that support [states](collections.md#states) apply
 State is always optional. Default styling is applied for the given component
 when its `state` prop is not specified.
 
-[collection-colors]: /docs/foundation/collections#colors
+[collection-colors]: collections.md#colors
