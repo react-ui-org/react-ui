@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   mixPropTests,
   propTests,
   test,
@@ -72,6 +73,32 @@ test.describe('FileInputField', () => {
         await expect(component.locator('input[type="file"]')).toHaveAttribute('id', testId);
         await expect(component.getByText(helpText)).toHaveAttribute('id', `${testId}__helpText`);
         await expect(component.getByText(validationText)).toHaveAttribute('id', `${testId}__validationText`);
+      });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+        const testHelpText = 'testHelpText';
+        const testValidationText = 'testValidationText';
+
+        getSurroundingTextColorPropTests('custom').forEach(({
+          expectedColors,
+          name,
+          props,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('FileInputField/FileInputFieldForThemeTest', {
+              helpText: testHelpText,
+              label: testLabel,
+              validationText: testValidationText,
+              ...props,
+            });
+
+            await expect(component.getByText(testLabel)).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(testHelpText)).toHaveCSS('color', expectedColors.helpText);
+            await expect(component.getByText(testValidationText))
+              .toHaveCSS('color', expectedColors.validationText);
+          });
+        });
       });
 
       test('ref', async ({ mount }) => {

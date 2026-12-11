@@ -71,6 +71,7 @@ export {
 
 export { element } from './utils/element';
 export { getActualFocusedElementText } from './utils/getActualFocusedElementText';
+export { getSurroundingTextColorPropTests } from './propTests/surroundingTextColorPropTest';
 export { mixPropTests } from './utils/mixPropTests';
 export type { MountResult } from './test';
 export type {

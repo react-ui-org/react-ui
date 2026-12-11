@@ -19,6 +19,7 @@
     .root {
         @include foundation.root();
         @include foundation.fieldset();
+        @include variants.custom-surrounding-text();
     }
 
     // 5.
@@ -42,7 +43,16 @@
     .helpText,
     .validationText {
         @include reset.list();
+    }
+
+    // 1.
+    .helpText {
         @include foundation.help-text();
+    }
+
+    // 1.
+    .validationText {
+        @include foundation.validation-text();
     }
 
     .isRootRequired .label {

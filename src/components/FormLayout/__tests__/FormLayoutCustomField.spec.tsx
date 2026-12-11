@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   test,
 } from '../../../../tests/playwright';
 import { customFieldStatesPropTest } from './_propTests/customFieldTests/customFieldStatesPropTest';
@@ -83,6 +84,79 @@ test.describe('FormLayoutCustomField', () => {
         });
 
         await expect(component.locator(`label[id=${id}__label][for=${labelForId}]`)).not.toBeEmpty();
+      });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+
+        getSurroundingTextColorPropTests('custom').forEach(({
+          expectedColors,
+          name,
+          props,
+        }) => {
+          test(name, async ({ mount }) => {
+            const {
+              themeProperties,
+              ...customFieldLayoutProps
+            } = props;
+
+            const component = await mount('FormLayoutCustomField/FormLayoutCustomFieldForThemeTest', {
+              customFieldLayoutProps: {
+                label: testLabel,
+                ...customFieldLayoutProps,
+              },
+              themeProperties,
+            });
+
+            await expect(component.getByText(testLabel)).toHaveCSS('color', expectedColors.label);
+          });
+        });
+
+        test('state colors are kept on hover', async ({ mount }) => {
+          const stateSurroundingTextColor = 'rgb(11, 12, 13)';
+
+          const component = await mount('FormLayoutCustomField/FormLayoutCustomFieldForThemeTest', {
+            customFieldLayoutProps: {
+              label: testLabel,
+              state: 'invalid',
+            },
+            themeProperties: {
+              '--rui-FormField--custom--default__label-color': 'rgb(10, 20, 30)',
+              '--rui-FormField--custom--default__surrounding-text-color': 'rgb(1, 2, 3)',
+              '--rui-FormField--invalid--default__surrounding-text-color': stateSurroundingTextColor,
+            },
+          });
+
+          await component.getByText(testLabel).hover();
+
+          await expect(component.getByText(testLabel)).toHaveCSS('color', stateSurroundingTextColor);
+        });
+
+        test('nested field does not take over state colors', async ({ mount }) => {
+          const testHelpText = 'testHelpText';
+          const testValidationText = 'testValidationText';
+          const helpTextColor = 'rgb(40, 50, 60)';
+          const stateSurroundingTextColor = 'rgb(11, 12, 13)';
+
+          const component = await mount('FormLayoutCustomField/FormLayoutCustomFieldForThemeTest', {
+            customFieldLayoutProps: {
+              label: testLabel,
+              state: 'invalid',
+            },
+            fileInputFieldProps: {
+              helpText: testHelpText,
+              validationText: testValidationText,
+            },
+            themeProperties: {
+              '--rui-FormField--invalid--default__surrounding-text-color': stateSurroundingTextColor,
+              '--rui-FormField__help-text__color': helpTextColor,
+            },
+          });
+
+          await expect(component.getByText(testLabel)).toHaveCSS('color', stateSurroundingTextColor);
+          await expect(component.getByText(testHelpText)).toHaveCSS('color', helpTextColor);
+          await expect(component.getByText(testValidationText)).toHaveCSS('color', helpTextColor);
+        });
       });
     });
 

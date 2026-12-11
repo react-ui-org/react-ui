@@ -23,6 +23,16 @@ The following theme options define basic appearance of all form fields.
 | `--rui-FormField__help-text__font-size`              | Help text font size                                          |
 | `--rui-FormField__help-text__font-style`             | Help text font style, e.g. italic                            |
 | `--rui-FormField__help-text__color`                  | Help text color                                              |
+| `--rui-FormField__validation-text__font-size`        | Validation text font size                                    |
+| `--rui-FormField__validation-text__font-style`       | Validation text font style, e.g. italic                      |
+| `--rui-FormField__validation-text__color`            | Validation text color                                        |
+
+👉 Validation text options are not defined in the default theme. Validation
+text looks like help text until you define them.
+`--rui-FormField__validation-text__color` applies only when the variant or
+state of the field defines neither `surrounding-text-color` nor
+`validation-text-color`, the same as the help text color. See
+[Surrounding Text](#surrounding-text).
 
 ## Horizontal Layout
 
@@ -140,9 +150,11 @@ Where:
 
 - `<VISUAL VARIANT>` is one of `filled` or `outline`,
 - `<INTERACTION STATE>` is one of `default`, `hover`, `focus`, or `disabled`,
-- `<PROPERTY>` is one of `color`, `border-color`, `background`, `box-shadow`, or
-  `surrounding-text-color` (the last one being available only for `default` and
-  `disabled` interaction states).
+- `<PROPERTY>` is one of `color`, `border-color`, `background`, `box-shadow`,
+  `surrounding-text-color`, `label-color`, `help-text-color`, or
+  `validation-text-color` (the last four being available only for `default` and
+  `disabled` interaction states, see
+  [Surrounding Text](#surrounding-text)).
 
 Example:
 
@@ -322,6 +334,12 @@ Interaction states:
 | `--rui-FormField--check--checked-disabled__border-color`           | Border color of disabled checked inputs       |
 | `--rui-FormField--check--checked-disabled__check-background-color` | Background color of disabled checked inputs   |
 
+The text around check fields can be colored using
+`--rui-FormField--check--<INTERACTION STATE>__<PROPERTY>`, where
+`<INTERACTION STATE>` is one of `default` or `disabled` and `<PROPERTY>` is one
+of `surrounding-text-color`, `label-color`, `help-text-color`, or
+`validation-text-color`, see [Surrounding Text](#surrounding-text).
+
 Example:
 
 ```docoff-react-preview
@@ -419,6 +437,26 @@ React.createElement(() => {
 });
 ```
 
+## Custom Fields
+
+Options shared by form fields without a visual variant. This includes
+[FormLayoutCustomField](/components/FormLayout#custom-fields),
+[InputGroup](/components/InputGroup), and
+[FileInputField](/components/FileInputField). Naming convention looks as
+follows:
+
+`--rui-FormField--custom--<INTERACTION STATE>__<PROPERTY>`
+
+Where:
+
+- `<INTERACTION STATE>` is one of `default` or `disabled`,
+- `<PROPERTY>` is one of `surrounding-text-color`, `label-color`,
+  `help-text-color`, or `validation-text-color`, see
+  [Surrounding Text](#surrounding-text).
+
+👉 These options only color the text around the field. The fields inside
+InputGroup and the drop zone of FileInputField are not affected.
+
 ## States
 
 Theming options for states are shared by all form components. Naming
@@ -432,7 +470,10 @@ Where:
 - `<INTERACTION STATE>` is one of `default`, `checked`, `disabled`, or
   `checked-disabled`
 - `<PROPERTY>` is one of `color`, `border-color`, `background`,
-  `check-background-color`, `box-shadow`, or `surrounding-text-color`
+  `check-background-color`, `box-shadow`, `surrounding-text-color`,
+  `label-color`, `help-text-color`, or `validation-text-color` (the last four
+  being available only for `default` and `disabled` interaction states, see
+  [Surrounding Text](#surrounding-text))
 
 Not all properties are used by all components, this varies from component to
 component. Also, `hover` interaction state is unavailable for form field states
@@ -589,6 +630,97 @@ React.createElement(() => {
           label="Themed valid toggle"
           state="valid"
           validationText="This field is valid"
+        />
+      </div>
+    </React.Fragment>
+  )
+});
+```
+
+## Surrounding Text
+
+The `surrounding-text-color` property of field variants and states colors the
+label, help text, and validation text at once. To color them individually, use
+the `label-color`, `help-text-color`, and `validation-text-color` properties.
+Each of them takes precedence over `surrounding-text-color` for its part of the
+field.
+
+All four properties are available for `default` and `disabled` interaction
+states of [box field variants](#box-field-variants),
+[check fields](#check-fields), [custom fields](#custom-fields), and
+[states](#states). FormLayoutCustomField only has a label.
+
+Things to keep in mind:
+
+- Interaction states are resolved separately. The color of each part of
+  a disabled field is looked up in this order: its `disabled` individual color,
+  its `default` individual color, `disabled` `surrounding-text-color`, and
+  `default` `surrounding-text-color`. When you theme the disabled state, define
+  the individual colors for it too.
+- A field in a state uses the colors of the state only, individual colors of
+  its variant are not used.
+- Every field takes these colors from its own variant and state only. A field
+  placed in [FormLayoutCustomField](/components/FormLayout#custom-fields) or
+  [InputGroup](/components/InputGroup) in a state does not take over the colors
+  of the state.
+- `label-color` also colors the option labels of [Radio](/components/Radio) and
+  replaces the [color of required labels](#required-state).
+
+To keep the label and help text of fields in a state neutral, color just the
+validation text and set `surrounding-text-color` of the state to `initial`,
+because the default theme defines it. The first themed field in the following
+example does that for the invalid state, the second one only brings its help
+text back to the default color:
+
+```docoff-react-preview
+React.createElement(() => {
+  return (
+    <React.Fragment>
+      <style type="text/css">
+        {`
+        .example {
+          margin: 0;
+        }
+
+        .example > * {
+          margin: 4px;
+        }
+
+        .example--themed-validation-text {
+          --rui-FormField--invalid--default__surrounding-text-color: initial;
+          --rui-FormField--invalid--default__validation-text-color: var(--rui-color-state-invalid-text);
+        }
+
+        .example--themed-help-text {
+          --rui-FormField--invalid--default__help-text-color: var(--rui-FormField__help-text__color);
+        }
+    `}
+      </style>
+      <div className="example">
+        <TextField
+          helpText="Use your work email"
+          id="default-invalid-surrounding-text"
+          label="Default invalid text field"
+          state="invalid"
+          validationText="This field is invalid"
+        />
+      </div>
+      <div className="example example--themed-validation-text mt-6">
+        <TextField
+          helpText="Use your work email"
+          id="themed-invalid-validation-text"
+          label="Invalid text field with colored validation text only"
+          state="invalid"
+          validationText="This field is invalid"
+        />
+      </div>
+      <div className="example example--themed-help-text mt-6">
+        <TextField
+          helpText="Use your work email"
+          id="themed-invalid-help-text"
+          label="Invalid text field with neutral help text"
+          state="invalid"
+          validationText="This field is invalid"
         />
       </div>
     </React.Fragment>

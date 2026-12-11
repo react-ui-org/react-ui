@@ -6,6 +6,8 @@
 //    `--rui-local-padding-y` (handled by the `size()` mixin in case of box form fields, see
 //    `_box-field-sizes.scss`) is defined. This is useful because FormLayoutCustomField may have no
 //    size specified therefore its label should have no padding at the top.
+//
+// 2. Validation text looks like help text unless its own custom properties are defined.
 
 // Forms fields: common properties
 $label-color: var(--rui-FormField__label__color);
@@ -13,6 +15,9 @@ $label-font-size: var(--rui-FormField__label__font-size);
 $help-text-font-size: var(--rui-FormField__help-text__font-size);
 $help-text-font-style: var(--rui-FormField__help-text__font-style);
 $help-text-color: var(--rui-FormField__help-text__color);
+$validation-text-font-size: var(--rui-FormField__validation-text__font-size, #{$help-text-font-size}); // 2.
+$validation-text-font-style: var(--rui-FormField__validation-text__font-style, #{$help-text-font-style}); // 2.
+$validation-text-color: var(--rui-FormField__validation-text__color, #{$help-text-color}); // 2.
 $required-label-color: var(--rui-FormField--required__label__color);
 $required-sign: var(--rui-FormField--required__sign);
 $required-sign-color: var(--rui-FormField--required__sign__color);
