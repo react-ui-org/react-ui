@@ -19,6 +19,9 @@ type TextFieldForRefTestProps = TextFieldForTestProps & {
   testRefAttrName: string;
   testRefAttrValue: string;
 };
+type TextFieldForThemeTestProps = TextFieldForTestProps & {
+  themeProperties: Record<string, string>;
+};
 export type TextFieldForFormLayoutTestsProps = TextFieldForTestProps & {
   layout: 'vertical' | 'horizontal';
 };
@@ -55,6 +58,19 @@ export const TextFieldForRefTest = ({
     />
   );
 };
+
+export const TextFieldForThemeTest = ({
+  label = defaultLabel,
+  themeProperties,
+  ...props
+}: TextFieldForThemeTestProps) => (
+  <div style={themeProperties}>
+    <TextField
+      label={label}
+      {...props}
+    />
+  </div>
+);
 
 export const TextFieldForFormLayoutLabelWidthTests = () => (
   <FormLayout fieldLayout="horizontal" labelWidth="100px">

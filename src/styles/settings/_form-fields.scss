@@ -1,6 +1,7 @@
 // 1. Input `line-height` is specified in `rem` so inputs do not break when their font size gets
 //    changed later.
 
+@use "sass:list";
 @use "sass:map";
 @use "../theme/typography";
 @use "../tools/spacing";
@@ -42,11 +43,24 @@ $themeable-variant-states: (
     ),
 );
 
+$themeable-surrounding-text-properties: (
+    surrounding-text-color,
+    label-color,
+    help-text-color,
+    validation-text-color,
+);
+
+$_themeable-default-and-disabled-properties:
+    list.join(
+        (color, border-color, background, check-background-color, box-shadow),
+        $themeable-surrounding-text-properties
+    );
+
 $themeable-state-properties: (
-    default: (color, border-color, background, check-background-color, box-shadow, surrounding-text-color),
+    default: $_themeable-default-and-disabled-properties,
     hover: (color, border-color, background, box-shadow),
     focus: (color, border-color, background, check-background-color, box-shadow),
     checked: (border-color, check-background-color),
-    disabled: (color, border-color, background, check-background-color, box-shadow, surrounding-text-color),
+    disabled: $_themeable-default-and-disabled-properties,
     checked-disabled: (border-color, check-background-color),
 );

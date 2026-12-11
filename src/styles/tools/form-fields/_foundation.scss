@@ -1,5 +1,7 @@
 // 1. Don't let text alignment be affected by a parent.
 // 2. Override foundation reset.
+// 3. Label, help text and validation text can be colored individually for each variant and state.
+//    Unless their own color is defined, they share the surrounding text color.
 
 @use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
@@ -15,11 +17,15 @@
 }
 
 @mixin label() {
-    color: var(--rui-local-surrounding-text-color, #{theme.$label-color});
+    color: var(--rui-local-label-color, var(--rui-local-surrounding-text-color, #{theme.$label-color})); // 3.
 }
 
 @mixin label-required($show-require-sign: true) {
-    color: var(--rui-local-surrounding-text-color, #{theme.$required-label-color});
+    color:
+        var(
+            --rui-local-label-color,
+            var(--rui-local-surrounding-text-color, #{theme.$required-label-color})
+        ); // 3.
 
     @if $show-require-sign {
         &::after {
@@ -33,5 +39,20 @@
     font-style: theme.$help-text-font-style;
     font-size: theme.$help-text-font-size;
     line-height: settings.$help-text-line-height;
-    color: var(--rui-local-surrounding-text-color, #{theme.$help-text-color});
+    color:
+        var(
+            --rui-local-help-text-color,
+            var(--rui-local-surrounding-text-color, #{theme.$help-text-color})
+        ); // 3.
+}
+
+@mixin validation-text() {
+    font-style: theme.$validation-text-font-style;
+    font-size: theme.$validation-text-font-size;
+    line-height: settings.$help-text-line-height;
+    color:
+        var(
+            --rui-local-validation-text-color,
+            var(--rui-local-surrounding-text-color, #{theme.$validation-text-color})
+        ); // 3.
 }
