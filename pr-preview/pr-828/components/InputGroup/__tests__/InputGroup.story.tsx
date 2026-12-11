@@ -16,6 +16,9 @@ type InputGroupWithCustomInputTestProps = InputGroupTestProps & {
   // Overrides `inputProps` for the text field to combine different states
   textFieldInputProps?: { state: State };
 };
+type InputGroupForThemeTestProps = InputGroupWithCustomInputTestProps & {
+  themeProperties: Record<string, string>;
+};
 
 const options = [
   {
@@ -99,6 +102,15 @@ export const InputGroupWithCustomInputPropsForTest = ({
     </InputGroup>
   );
 };
+
+export const InputGroupForThemeTest = ({
+  themeProperties,
+  ...props
+}: InputGroupForThemeTestProps) => (
+  <div style={themeProperties}>
+    <InputGroupWithCustomInputPropsForTest {...props} />
+  </div>
+);
 
 export const InputGroupWithoutChildrenForTest = ({
   label = 'Input group label',

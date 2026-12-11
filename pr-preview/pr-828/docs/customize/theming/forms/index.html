@@ -3812,9 +3812,12 @@ label.</p>
   When you theme the disabled state, define the individual colors for it too.</li>
 <li>A field in a state uses the colors of the state only, individual colors of
   its variant are not used.</li>
-<li><a href="/components/InputGroup">InputGroup</a> and
-  <a href="/components/FileInputField">FileInputField</a> have no visual variant, so they
-  take these colors from states only.</li>
+<li><a href="/components/InputGroup">InputGroup</a> has no visual variant. Unless it is in
+  a state, it takes these colors from
+  <code>--rui-FormField--custom--&lt;default|disabled&gt;__&lt;PROPERTY&gt;</code>, the same as custom
+  fields of <a href="/components/FormLayout">FormLayout</a>.</li>
+<li><a href="/components/FileInputField">FileInputField</a> has no visual variant, so it
+  takes these colors from states only.</li>
 <li><code>label-color</code> also replaces the
   <a href="#required-state">color of required labels</a>.</li>
 </ul>

@@ -8778,6 +8778,68 @@
   .InputGroup-module__root__LvmotAvO:not(:last-child) {
     margin-bottom: 0;
   }
+  .InputGroup-module__root__LvmotAvO, .InputGroup-module__root__LvmotAvO:hover {
+    --rui-local-color: var(--rui-FormField--custom--default__color);
+    --rui-local-border-color: var(--rui-FormField--custom--default__border-color);
+    --rui-local-background: var(--rui-FormField--custom--default__background);
+    --rui-local-check-background-color: var(--rui-FormField--custom--default__check-background-color);
+    --rui-local-box-shadow: var(--rui-FormField--custom--default__box-shadow);
+    --rui-local-surrounding-text-color: var(--rui-FormField--custom--default__surrounding-text-color);
+    --rui-local-label-color: var(--rui-FormField--custom--default__label-color);
+    --rui-local-help-text-color: var(--rui-FormField--custom--default__help-text-color);
+    --rui-local-validation-text-color: var(--rui-FormField--custom--default__validation-text-color);
+  }
+  .InputGroup-module__root__LvmotAvO.InputGroup-module__isRootDisabled__xmAO_NpX {
+    --rui-local-color:
+        var(
+            --rui-FormField--custom--disabled__color,
+            var(--rui-FormField--custom--default__color)
+        );
+    --rui-local-border-color:
+        var(
+            --rui-FormField--custom--disabled__border-color,
+            var(--rui-FormField--custom--default__border-color)
+        );
+    --rui-local-background:
+        var(
+            --rui-FormField--custom--disabled__background,
+            var(--rui-FormField--custom--default__background)
+        );
+    --rui-local-check-background-color:
+        var(
+            --rui-FormField--custom--disabled__check-background-color,
+            var(--rui-FormField--custom--default__check-background-color)
+        );
+    --rui-local-box-shadow:
+        var(
+            --rui-FormField--custom--disabled__box-shadow,
+            var(--rui-FormField--custom--default__box-shadow)
+        );
+    --rui-local-surrounding-text-color:
+        var(
+            --rui-FormField--custom--disabled__surrounding-text-color,
+            var(--rui-FormField--custom--default__surrounding-text-color)
+        );
+    --rui-local-label-color:
+        var(
+            --rui-FormField--custom--disabled__label-color,
+            var(--rui-FormField--custom--default__label-color)
+        );
+    --rui-local-help-text-color:
+        var(
+            --rui-FormField--custom--disabled__help-text-color,
+            var(--rui-FormField--custom--default__help-text-color)
+        );
+    --rui-local-validation-text-color:
+        var(
+            --rui-FormField--custom--disabled__validation-text-color,
+            var(--rui-FormField--custom--default__validation-text-color)
+        );
+  }
+  .InputGroup-module__root__LvmotAvO .InputGroup-module__input__m3nCQTQs:disabled {
+    opacity: var(--rui-FormField--disabled__opacity);
+    cursor: var(--rui-FormField--disabled__cursor);
+  }
   .InputGroup-module__legend__hmC65lXU {
     position: absolute;
     clip-path: inset(50%);

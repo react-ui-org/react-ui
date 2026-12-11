@@ -75,6 +75,96 @@ test.describe('InputGroup', () => {
         await expect(component.getByRole('list').first()).toHaveAttribute('id', `${id}__helpTexts`);
         await expect(component.getByRole('list').last()).toHaveAttribute('id', `${id}__validationTexts`);
       });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+        const testHelpText = 'testHelpText';
+        const testValidationText = 'testValidationText';
+        const surroundingTextColor = 'rgb(1, 2, 3)';
+        const labelColor = 'rgb(10, 20, 30)';
+        const helpTextColor = 'rgb(40, 50, 60)';
+        const validationTextColor = 'rgb(70, 80, 90)';
+        const disabledSurroundingTextColor = 'rgb(100, 110, 120)';
+        const stateSurroundingTextColor = 'rgb(130, 140, 150)';
+
+        [
+          {
+            expectedColors: {
+              helpText: surroundingTextColor,
+              label: surroundingTextColor,
+              validationText: surroundingTextColor,
+            },
+            name: 'surrounding text color only',
+            props: {},
+            themeProperties: {
+              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
+            },
+          },
+          {
+            expectedColors: {
+              helpText: helpTextColor,
+              label: labelColor,
+              validationText: validationTextColor,
+            },
+            name: 'individual colors take precedence over surrounding text color',
+            props: {},
+            themeProperties: {
+              '--rui-FormField--custom--default__help-text-color': helpTextColor,
+              '--rui-FormField--custom--default__label-color': labelColor,
+              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
+              '--rui-FormField--custom--default__validation-text-color': validationTextColor,
+            },
+          },
+          {
+            expectedColors: {
+              helpText: disabledSurroundingTextColor,
+              label: disabledSurroundingTextColor,
+              validationText: disabledSurroundingTextColor,
+            },
+            name: 'disabled surrounding text color',
+            props: { disabled: true },
+            themeProperties: {
+              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
+              '--rui-FormField--custom--disabled__surrounding-text-color': disabledSurroundingTextColor,
+            },
+          },
+          {
+            expectedColors: {
+              helpText: stateSurroundingTextColor,
+              label: stateSurroundingTextColor,
+              validationText: stateSurroundingTextColor,
+            },
+            name: 'state colors replace default colors',
+            props: { inputProps: { state: 'invalid' } },
+            themeProperties: {
+              '--rui-FormField--custom--default__label-color': labelColor,
+              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
+              '--rui-FormField--invalid--default__surrounding-text-color': stateSurroundingTextColor,
+            },
+          },
+        ].forEach(({
+          expectedColors,
+          name,
+          props,
+          themeProperties,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('InputGroup/InputGroupForThemeTest', {
+              helpTexts: [testHelpText],
+              isLabelVisible: true,
+              label: testLabel,
+              themeProperties,
+              validationTexts: [testValidationText],
+              ...props,
+            });
+
+            await expect(component.getByText(testLabel).last()).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(testHelpText)).toHaveCSS('color', expectedColors.helpText);
+            await expect(component.getByText(testValidationText))
+              .toHaveCSS('color', expectedColors.validationText);
+          });
+        });
+      });
     });
 
     test.describe('functionality', () => {

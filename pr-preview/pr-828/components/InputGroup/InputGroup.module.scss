@@ -19,6 +19,7 @@
     .root {
         @include foundation.root();
         @include foundation.fieldset();
+        @include variants.visual(custom);
     }
 
     // 5.
