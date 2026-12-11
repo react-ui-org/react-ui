@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
   <link rel="preconnect" href="https://unpkg.com" />
 
@@ -32,10 +32,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1642,6 +1642,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-html-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3001,6 +3040,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validation-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-html-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3079,7 +3157,6 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge label="4" color="warning" /&gt;
 &lt;Badge label="5" color="danger" /&gt;
 &lt;Badge label="10" color="help" /&gt;
-&lt;Badge label="34" color="info" /&gt;
 &lt;Badge label="99+" /&gt;
 &lt;Badge label="365" color="light" /&gt;
 &lt;Badge label="999+" color="dark" /&gt;</code></pre>
@@ -3087,8 +3164,7 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge label="Warning" color="warning" /&gt;
 &lt;Badge label="Danger" color="danger" /&gt;
 &lt;Badge label="Help" color="help" /&gt;
-&lt;Badge label="Info" color="info" /&gt;
-&lt;Badge label="Note" /&gt;
+&lt;Badge label="Info" /&gt;
 &lt;Badge label="Light" color="light" /&gt;
 &lt;Badge label="Dark" color="dark" /&gt;</code></pre>
 <h3 id="outline">Outline</h3>
@@ -3097,7 +3173,6 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge priority="outline" label="4" color="warning" /&gt;
 &lt;Badge priority="outline" label="5" color="danger" /&gt;
 &lt;Badge priority="outline" label="10" color="help" /&gt;
-&lt;Badge priority="outline" label="34" color="info" /&gt;
 &lt;Badge priority="outline" label="99+" /&gt;
 &lt;Badge priority="outline" label="365" color="light" /&gt;
 &lt;Badge priority="outline" label="999+" color="dark" /&gt;</code></pre>
@@ -3105,10 +3180,34 @@ Check <a href="#api">API</a> to see which collections are supported.</p>
 &lt;Badge priority="outline" label="Warning" color="warning" /&gt;
 &lt;Badge priority="outline" label="Danger" color="danger" /&gt;
 &lt;Badge priority="outline" label="Help" color="help" /&gt;
-&lt;Badge priority="outline" label="Info" color="info" /&gt;
-&lt;Badge priority="outline" label="Note" /&gt;
+&lt;Badge priority="outline" label="Info" /&gt;
 &lt;Badge priority="outline" label="Light" color="light" /&gt;
 &lt;Badge priority="outline" label="Dark" color="dark" /&gt;</code></pre>
+<h2 id="states">States</h2>
+<p>Use a state when the badge counts or summarizes values that are validated or
+compared with their saved version, e.g. changed or invalid fields in a form.
+Set it with the <code>state</code> prop, which implements the <a href="../../docs/foundation/collections/#states">state
+collection</a>: <code>valid</code>, <code>invalid</code> and
+<code>warning</code> for the result of validation, and <code>changed</code> for data that differs from
+the saved one.</p>
+<p>Pick a color when you choose the meaning yourself, e.g. a count of unread
+messages. Use a state when the meaning follows from the data. When both <code>state</code>
+and <code>color</code> are set, <code>state</code> takes precedence.</p>
+<p>A badge shows one state at a time. When changed data is also invalid, pick the
+state that matters more to the user.</p>
+<h3 id="validation-states">Validation States</h3>
+<p>Show the result of validation of the data.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="valid" /&gt;
+&lt;Badge label="4" state="warning" /&gt;
+&lt;Badge label="5" state="invalid" /&gt;
+&lt;Badge priority="outline" label="3" state="valid" /&gt;
+&lt;Badge priority="outline" label="4" state="warning" /&gt;
+&lt;Badge priority="outline" label="5" state="invalid" /&gt;</code></pre>
+<h3 id="changed-state">Changed State</h3>
+<p>Show that the data differs from the saved one, so users can review their edits
+before saving.</p>
+<pre class="highlight"><code class="language-docoff-react-preview">&lt;Badge label="3" state="changed" /&gt;
+&lt;Badge priority="outline" label="3" state="changed" /&gt;</code></pre>
 <h2 id="forwarding-html-attributes">Forwarding HTML Attributes</h2>
 <p>In addition to the options below in the <a href="#api">component's API</a> section, you
 can specify <strong>any HTML attribute you like.</strong> All attributes that don't
@@ -3122,7 +3221,7 @@ helps to improve its accessibility.</p>
 <li><a href="https://react.dev/reference/react-dom/components/common#common-props" target="_blank">React common props</a></li>
 </ul>
 <h2 id="api">API</h2>
-<p><docoff-react-props src="/components/Badge/Badge.tsx" /></p>
+<p><docoff-react-props src="/components/Badge/Badge.tsx" name="Badge" /></p>
 <h2 id="theming">Theming</h2>
 <p>It's possible to adjust the theme of specific badge color variant. Naming
 convention looks as follows:</p>
@@ -3136,6 +3235,11 @@ convention looks as follows:</p>
 <li><code>&lt;PROPERTY&gt;</code> is one of <code>color</code> (color of text) or <code>background-color</code> for the
   filled priority, or just <code>color</code> for the outline priority.</li>
 </ul>
+<p>It's also possible to adjust the theme of specific badge state:</p>
+<p><code>--rui-Badge--&lt;PRIORITY&gt;--state-&lt;STATE&gt;__&lt;PROPERTY&gt;</code></p>
+<p>Where <code>&lt;STATE&gt;</code> is a value from the
+<a href="../../docs/foundation/collections/#states">state collection</a>. <code>&lt;PRIORITY&gt;</code> and
+<code>&lt;PROPERTY&gt;</code> are the same as above.</p>
 
 
 
@@ -3225,16 +3329,18 @@ convention looks as follows:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/@babel/standalone@7.20.15/babel.min.js"></script>
       
-        <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
-        <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../docs/_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       
@@ -3250,7 +3356,7 @@ convention looks as follows:</p>
       
         <script src="../../docs/_assets/js/setupDocoff.js"></script>
       
-        <script src="https://unpkg.com/@react-ui-org/docoff@0.7.2/public/generated/bundle.js"></script>
+        <script src="https://unpkg.com/@react-ui-org/docoff@0.9.1/public/generated/bundle.js"></script>
       
         <script src="https://unpkg.com/prismjs@1.29.0/components/prism-core.min.js"></script>
       

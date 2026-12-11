@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
   <link rel="preconnect" href="https://unpkg.com" />
 
@@ -32,10 +32,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2914,7 +2914,8 @@
 <h2 id="text-colors">Text Colors</h2>
 <p>The text color helpers allow coloring any text with predefined
 <a href="../../foundation/colors/#text-colors">text colors</a>,
-<a href="../../foundation/colors/#feedback-colors">feedback colors</a>, and
+<a href="../../foundation/colors/#feedback-colors">feedback colors</a>,
+<a href="../../foundation/colors/#state-colors">state colors</a>, and
 <a href="../../foundation/colors/#neutral-colors">neutral colors</a>.</p>
 <pre class="highlight"><code class="language-docoff-react-preview">  &lt;docoff-placeholder bordered&gt;
     &lt;code className="text-primary"&gt;.text-primary&lt;/code&gt;
@@ -2944,7 +2945,16 @@
     &lt;code className="text-info"&gt;.text-info&lt;/code&gt;
   &lt;/docoff-placeholder&gt;
   &lt;docoff-placeholder bordered&gt;
-    &lt;code className="text-note"&gt;.text-note&lt;/code&gt;
+    &lt;code className="text-state-valid"&gt;.text-state-valid&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="text-state-invalid"&gt;.text-state-invalid&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="text-state-warning"&gt;.text-state-warning&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="text-state-changed"&gt;.text-state-changed&lt;/code&gt;
   &lt;/docoff-placeholder&gt;
   &lt;docoff-placeholder bordered dark&gt;
     &lt;code className="text-light"&gt;.text-light&lt;/code&gt;
@@ -2997,7 +3007,16 @@ used only in CSS).</p>
     &lt;code className="bg-info"&gt;.bg-info&lt;/code&gt;
   &lt;/docoff-placeholder&gt;
   &lt;docoff-placeholder bordered&gt;
-    &lt;code className="bg-note"&gt;.bg-note&lt;/code&gt;
+    &lt;code className="bg-state-valid"&gt;.bg-state-valid&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="bg-state-invalid"&gt;.bg-state-invalid&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="bg-state-warning"&gt;.bg-state-warning&lt;/code&gt;
+  &lt;/docoff-placeholder&gt;
+  &lt;docoff-placeholder bordered&gt;
+    &lt;code className="bg-state-changed"&gt;.bg-state-changed&lt;/code&gt;
   &lt;/docoff-placeholder&gt;
   &lt;docoff-placeholder bordered&gt;
     &lt;code className="bg-light"&gt;.bg-light&lt;/code&gt;
@@ -3094,16 +3113,18 @@ used only in CSS).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/@babel/standalone@7.20.15/babel.min.js"></script>
       
-        <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
-        <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       
@@ -3119,7 +3140,7 @@ used only in CSS).</p>
       
         <script src="../../_assets/js/setupDocoff.js"></script>
       
-        <script src="https://unpkg.com/@react-ui-org/docoff@0.7.2/public/generated/bundle.js"></script>
+        <script src="https://unpkg.com/@react-ui-org/docoff@0.9.1/public/generated/bundle.js"></script>
       
         <script src="https://unpkg.com/prismjs@1.29.0/components/prism-core.min.js"></script>
       

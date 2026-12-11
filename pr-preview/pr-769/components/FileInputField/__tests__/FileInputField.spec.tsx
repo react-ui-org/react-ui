@@ -13,14 +13,14 @@ test.describe('FileInputField', () => {
         ...propTests.defaultComponentPropTest,
         ...mixPropTests([
           propTests.disabledPropTest,
-          propTests.validationStatePropTest,
+          propTests.statePropTest,
         ]),
         ...fileSelectedPropTest,
         ...mixPropTests([
           propTests.fullWidthPropTest,
           propTests.layoutPropTest,
         ]),
-        ...propTests.helpTextAndValidationTextPropType,
+        ...propTests.helpTextAndValidationTextPropTest,
         ...propTests.helpTextPropTest,
         ...propTests.isLabelVisiblePropTest,
         ...propTests.labelPropTest,

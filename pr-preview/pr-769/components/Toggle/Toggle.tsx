@@ -1,9 +1,8 @@
-import PropTypes from 'prop-types';
 import React, { useContext } from 'react';
 import { withGlobalProps } from '../../providers/globalProps';
 import { classNames } from '../../helpers/classNames/classNames';
 import { transferProps } from '../../helpers/transferProps';
-import { getRootValidationStateClassName } from '../_helpers/getRootValidationStateClassName';
+import { getRootStateClassName } from '../_helpers/getRootStateClassName';
 import { FormLayoutContext } from '../FormLayout/FormLayoutContext';
 import styles from './Toggle.module.scss';
 import type { ToggleProps } from './Toggle.types';
@@ -17,7 +16,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
   labelPosition = 'after',
   renderAsRequired = false,
   required = false,
-  validationState,
+  state,
   validationText,
   ...restProps
 }, ref) => {
@@ -32,7 +31,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
         labelPosition === 'before' && styles.hasRootLabelBefore,
         disabled && styles.isRootDisabled,
         (required || renderAsRequired) && styles.isRootRequired,
-        getRootValidationStateClassName(styles, validationState),
+        getRootStateClassName(styles, state),
       )}
       htmlFor={id}
       id={id && `${id}__label`}
@@ -77,56 +76,6 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
     </label>
   );
 });
-
-// `propTypes` are kept for runtime validation until the TypeScript migration is complete.
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-Toggle.propTypes = {
-  /**
-   * If `true`, the input will be disabled.
-   */
-  disabled: PropTypes.bool,
-  /**
-   * Optional help text.
-   */
-  helpText: PropTypes.node,
-  /**
-    * ID of the input HTML element. It also serves as a prefix for nested elements:
-    * * `<ID>__label`
-    * * `<ID>__labelText`
-    * * `<ID>__helpText`
-    * * `<ID>__validationText`
-    */
-  id: PropTypes.string,
-  /**
-   * If `false`, the label will be visually hidden (but remains accessible by assistive
-   * technologies).
-   */
-  isLabelVisible: PropTypes.bool,
-  /**
-   * Toggle label.
-   */
-  label: PropTypes.node.isRequired,
-  /**
-   * Placement of the label relative to the input.
-   */
-  labelPosition: PropTypes.oneOf(['before', 'after']),
-  /**
-   * If `true`, the input will be rendered as if it was required.
-   */
-  renderAsRequired: PropTypes.bool,
-  /**
-   * If `true`, the input will be made and rendered as required, regardless of the `renderAsRequired` prop.
-   */
-  required: PropTypes.bool,
-  /**
-   * Alter the field to provide feedback based on validation result.
-   */
-  validationState: PropTypes.oneOf(['invalid', 'valid', 'warning']),
-  /**
-   * Validation message to be displayed.
-   */
-  validationText: PropTypes.node,
-};
 
 export const ToggleWithGlobalProps = withGlobalProps<ToggleProps, HTMLInputElement>(Toggle, 'Toggle');
 

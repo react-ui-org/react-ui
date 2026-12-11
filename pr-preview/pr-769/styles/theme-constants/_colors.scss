@@ -22,6 +22,7 @@ $gray-900: colors.darken-color($_gray-base-color, 90%);
 $primary: #00778b;
 $secondary: $gray-500;
 $selected: #007bff;
+$link: #007bff;
 
 $focus: color.scale($selected, $alpha: -50%);
 
@@ -31,8 +32,12 @@ $success: #28a745;
 $warning: #ffc107;
 $danger: #dc3545;
 $help: #6610f2;
-$info: #17a2b8;
-$note: #007bff;
+$info: #007bff;
+
+$state-valid: #2f9e44;
+$state-invalid: #e03131;
+$state-warning: #f59f00;
+$state-changed: #b5179e;
 
 $white: #fff;
 $black: #000;
@@ -51,6 +56,9 @@ $selected-light: colors.lighten-color($selected, $_amount-light);
 $selected-dark: colors.darken-color($selected, $_amount-dark);
 $selected-darker: colors.darken-color($selected, $_amount-darker);
 $on-selected: $white;
+
+$link-dark: colors.darken-color($link, $_amount-dark);
+$link-darker: colors.darken-color($link, $_amount-darker);
 
 $success-light: colors.lighten-color($success, $_amount-light);
 $success-dark: colors.darken-color($success, $_amount-dark);
@@ -77,7 +85,22 @@ $info-dark: colors.darken-color($info, $_amount-dark);
 $info-darker: colors.darken-color($info, $_amount-darker);
 $on-info: $white;
 
-$note-light: colors.lighten-color($note, $_amount-light);
-$note-dark: colors.darken-color($note, $_amount-dark);
-$note-darker: colors.darken-color($note, $_amount-darker);
-$on-note: $white;
+$state-valid-light: colors.lighten-color($state-valid, $_amount-light);
+$state-valid-dark: colors.darken-color($state-valid, $_amount-dark);
+$state-valid-darker: colors.darken-color($state-valid, $_amount-darker);
+$on-state-valid: $white;
+
+$state-invalid-light: colors.lighten-color($state-invalid, $_amount-light);
+$state-invalid-dark: colors.darken-color($state-invalid, $_amount-dark);
+$state-invalid-darker: colors.darken-color($state-invalid, $_amount-darker);
+$on-state-invalid: $white;
+
+$state-warning-light: colors.lighten-color($state-warning, $_amount-light);
+$state-warning-dark: colors.darken-color($state-warning, $_amount-dark);
+$state-warning-darker: colors.darken-color($state-warning, $_amount-darker);
+$on-state-warning: $black;
+
+$state-changed-light: colors.lighten-color($state-changed, $_amount-light);
+$state-changed-dark: colors.darken-color($state-changed, $_amount-dark);
+$state-changed-darker: colors.darken-color($state-changed, $_amount-darker);
+$on-state-changed: $white;

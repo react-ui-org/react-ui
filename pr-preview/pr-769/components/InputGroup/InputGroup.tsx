@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React, {
   useContext,
   useMemo,
@@ -11,15 +10,17 @@ import { withGlobalProps } from '../../providers/globalProps';
 import { classNames } from '../../helpers/classNames/classNames';
 import { transferProps } from '../../helpers/transferProps';
 import { getRootSizeClassName } from '../_helpers/getRootSizeClassName';
-import { getRootValidationStateClassName } from '../_helpers/getRootValidationStateClassName';
+import { getRootStateClassName } from '../_helpers/getRootStateClassName';
 import { isChildrenEmpty } from '../../helpers/isChildrenEmpty/isChildrenEmpty';
 import { resolveContextOrProp } from '../_helpers/resolveContextOrProp';
 import { FormLayoutContext } from '../FormLayout/FormLayoutContext';
 import { Text } from '../Text';
-import type { ValidationState } from '../../types';
+import type { State } from '../../types';
 import { InputGroupContext } from './InputGroupContext';
 import styles from './InputGroup.module.scss';
 import type { InputGroupProps } from './InputGroup.types';
+
+const statePriority: State[] = ['invalid', 'warning', 'changed', 'valid'];
 
 export const InputGroup: React.FunctionComponent<InputGroupProps> = ({
   children,
@@ -45,17 +46,9 @@ export const InputGroup: React.FunctionComponent<InputGroupProps> = ({
     return null;
   }
 
-  const validationState = React.Children.toArray(children).reduce<ValidationState | undefined>(
-    (state, child) => {
-      const childValidationState = (child as ReactElement<{ validationState?: ValidationState }>).props.validationState;
-
-      if (state === 'invalid' || (state === 'warning' && childValidationState === 'valid')) {
-        return state;
-      }
-      return childValidationState ?? state;
-    },
-    undefined,
-  );
+  const childStates = React.Children.toArray(children)
+    .map((child) => (child as ReactElement<{ state?: State }>).props.state);
+  const state = statePriority.find((priorityState) => childStates.includes(priorityState));
 
   return (
     <fieldset
@@ -69,7 +62,7 @@ export const InputGroup: React.FunctionComponent<InputGroupProps> = ({
         disabled && styles.isRootDisabled,
         required && styles.isRootRequired,
         getRootSizeClassName(styles, size),
-        getRootValidationStateClassName(styles, validationState),
+        getRootStateClassName(styles, state),
       )}
       disabled={disabled}
       id={id}
@@ -129,67 +122,6 @@ export const InputGroup: React.FunctionComponent<InputGroupProps> = ({
       </div>
     </fieldset>
   );
-};
-
-// `propTypes` are kept for runtime validation until the TypeScript migration is complete.
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-InputGroup.propTypes = {
-  /**
-   * Supported elements to be grouped:
-   * * `Button`
-   * * `SelectField`
-   * * `TextField`
-   *
-   * If none are provided nothing is rendered.
-   */
-  children: PropTypes.node,
-  /**
-   * If `true`, the whole input group with all nested inputs and buttons will be disabled.
-   */
-  disabled: PropTypes.bool,
-  /**
-   * An array of help texts to be displayed.
-   */
-  helpTexts: PropTypes.arrayOf(PropTypes.node),
-  /**
-   * ID of the root HTML element.
-   *
-   * Also serves as base for ids of nested elements:
-   * * `<ID>__label`
-   * * `<ID>__displayLabel`
-   * * `<ID>__group`
-   * * `<ID>__validationTexts`
-   */
-  id: PropTypes.string,
-  /**
-   * If `false`, the label will be visually hidden (but remains accessible by assistive
-   * technologies).
-   */
-  isLabelVisible: PropTypes.bool,
-  /**
-   * Input group label.
-   */
-  label: PropTypes.node.isRequired,
-  /**
-   * Layout of the group.
-   *
-   * Ignored if the component is rendered within `FormLayout` component
-   * as the value is inherited in such case.
-   */
-  layout: PropTypes.oneOf(['horizontal', 'vertical']),
-  /**
-   * If `true`, the `InputGroup`'s label appears as required. Underlying `<fieldset>`
-   * element does not take `required` attribute so there is no functional effect.
-   */
-  required: PropTypes.bool,
-  /**
-   * Size of the `children` elements.
-   */
-  size: PropTypes.oneOf(['small', 'medium', 'large']),
-  /**
-   * An array of validation messages to be displayed.
-   */
-  validationTexts: PropTypes.arrayOf(PropTypes.node),
 };
 
 export const InputGroupWithGlobalProps = withGlobalProps<InputGroupProps, never>(InputGroup, 'InputGroup');

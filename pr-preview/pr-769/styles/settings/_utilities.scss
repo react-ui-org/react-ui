@@ -109,7 +109,11 @@ $map: (
             danger: var(--rui-color-feedback-danger),
             help: var(--rui-color-feedback-help),
             info: var(--rui-color-feedback-info),
-            note: var(--rui-color-feedback-note),
+            // State colors
+            state-valid: var(--rui-color-state-valid),
+            state-invalid: var(--rui-color-state-invalid),
+            state-warning: var(--rui-color-state-warning),
+            state-changed: var(--rui-color-state-changed),
             // Neutral colors
             light: var(--rui-color-neutral-light),
             dark: var(--rui-color-neutral-dark),
@@ -138,7 +142,11 @@ $map: (
             danger: var(--rui-color-background-danger),
             help: var(--rui-color-background-help),
             info: var(--rui-color-background-info),
-            note: var(--rui-color-background-note),
+            // State backgrounds
+            state-valid: var(--rui-color-background-state-valid),
+            state-invalid: var(--rui-color-background-state-invalid),
+            state-warning: var(--rui-color-background-state-warning),
+            state-changed: var(--rui-color-background-state-changed),
             // Neutral backgrounds
             light: var(--rui-color-background-light),
             dark: var(--rui-color-background-dark),

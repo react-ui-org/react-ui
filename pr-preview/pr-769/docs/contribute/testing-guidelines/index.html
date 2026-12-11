@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
   <link rel="preconnect" href="https://unpkg.com" />
 
@@ -32,10 +32,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2668,10 +2668,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#linters-eslint-markdownlint-markdown-link-check-stylelint" class="md-nav__link">
+  <a href="#linters-eslint-markdownlint-markdown-link-check-stylelint-typescript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Linters (ESLint, Markdownlint, Markdown link check, Stylelint)
+        Linters (ESLint, Markdownlint, Markdown link check, Stylelint, TypeScript)
       
     </span>
   </a>
@@ -2958,10 +2958,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#linters-eslint-markdownlint-markdown-link-check-stylelint" class="md-nav__link">
+  <a href="#linters-eslint-markdownlint-markdown-link-check-stylelint-typescript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Linters (ESLint, Markdownlint, Markdown link check, Stylelint)
+        Linters (ESLint, Markdownlint, Markdown link check, Stylelint, TypeScript)
       
     </span>
   </a>
@@ -3075,28 +3075,41 @@
 <li><strong>Jest</strong> (unit tests)</li>
 <li><strong>Playwright</strong> (visual and functional component testing)</li>
 </ul>
-<p>Generally, <code>npm test</code> and <code>npm run test:playwright-ct:all</code> should be run  within
+<p>Generally, <code>npm run test:jest</code> and <code>npm run test:playwright</code> should be run within
 their designated Docker containers before pushing changes to the repository.</p>
 <h2 id="tools">Tools</h2>
 <p>You can run all tests with a single command:</p>
-<pre class="highlight"><code class="language-bash">npm run lint &amp;&amp; npm test &amp;&amp; npm run test:playwright-ct:all</code></pre>
-<h3 id="linters-eslint-markdownlint-markdown-link-check-stylelint">Linters (ESLint, Markdownlint, Markdown link check, Stylelint)</h3>
+<pre class="highlight"><code class="language-bash">npm run lint &amp;&amp; npm run test:jest &amp;&amp; npm run test:playwright</code></pre>
+<h3 id="linters-eslint-markdownlint-markdown-link-check-stylelint-typescript">Linters (ESLint, Markdownlint, Markdown link check, Stylelint, TypeScript)</h3>
 <p>Run linters either all together:</p>
 <pre class="highlight"><code class="language-bash">npm run lint</code></pre>
 <p>or run linters individually:</p>
-<pre class="highlight"><code class="language-bash">npm run &lt;eslint|markdownlint|markdown-link-check|stylelint&gt;</code></pre>
+<pre class="highlight"><code class="language-bash">npm run lint:&lt;eslint|markdownlint|markdown-link-check|stylelint|types&gt;</code></pre>
+<p>Markdown link check checks internal links (relative links and anchors) and
+external links separately, see <code>lint:markdown-link-check:internal</code> and
+<code>lint:markdown-link-check:external</code>. Broken internal links block the pull
+request. Broken external links are only reported, because external websites can
+fail at any time.</p>
 <h3 id="jest">Jest</h3>
 <pre class="highlight"><code class="language-bash">npm run test:jest</code></pre>
+<p>Run a single test file:</p>
+<pre class="highlight"><code class="language-bash">npm run test:jest -- &lt;file&gt;</code></pre>
 <h3 id="playwright">Playwright</h3>
 <h4 id="configuration">Configuration</h4>
 <p>Test parameters can be tweaked by creating and tweaking <code>.env</code> file.</p>
 <h4 id="running-tests">Running Tests</h4>
-<p>Run tests:</p>
-<pre class="highlight"><code class="language-bash">npm run test:playwright-ct:&lt;all|all-with-update&gt;</code></pre>
-<p>You can also run specific tests by passing a path to the test files:</p>
-<pre class="highlight"><code class="language-bash">npm run test:playwright-ct:&lt;all|all-with-update&gt; -- -- &lt;match_path&gt;</code></pre>
-<p>You can also pass any <a href="https://playwright.dev/docs/test-cli#reference">CLI command</a> to the test runner:</p>
-<pre class="highlight"><code class="language-bash">npm run test:playwright-ct:&lt;all|all-with-update&gt; -- -- &lt;cli_argument&gt;</code></pre>
+<p>Run all component tests:</p>
+<pre class="highlight"><code class="language-bash">npm run test:playwright</code></pre>
+<p>You can also run specific tests by passing a path, or pass any
+<a href="https://playwright.dev/docs/test-cli#reference">Playwright CLI argument</a> to the test runner:</p>
+<pre class="highlight"><code class="language-bash">npm run test:playwright -- &lt;match_path_or_cli_argument&gt;</code></pre>
+<p>Update snapshots by adding <code>--update-snapshots</code>, optionally limited to a path:</p>
+<pre class="highlight"><code class="language-bash">npm run test:playwright -- [&lt;path&gt;] --update-snapshots</code></pre>
+<p>If the component test cache goes stale, clear it:</p>
+<pre class="highlight"><code class="language-bash">npm run test:playwright:clear-cache</code></pre>
+<p>Stop the component testing dev server first if it is still running. Locally,
+Playwright reuses a running server, which keeps serving the old build even
+after the cache is cleared.</p>
 <h4 id="writing-tests">Writing Tests</h4>
 <p>Component tests mount <em>stories</em>: named exports of the <code>*.story.tsx</code> file next
 to the spec. Specs import <code>test</code> and <code>expect</code> from <code>tests/playwright</code>, whose
@@ -3228,7 +3241,7 @@ test.describe('Button', () =&gt; {
 <h4 id="opening-test-report">Opening Test Report</h4>
 <p>After running Playwright tests, test report can be served by using
 the following command:</p>
-<pre class="highlight"><code class="language-bash">npm run test:playwright-ct:show-report</code></pre>
+<pre class="highlight"><code class="language-bash">npm run test:playwright:report</code></pre>
 <p>Then open the displayed URL (typically <code>http://localhost:9323</code>)
 in your browser. Please note that the test report is only available
 if the tests were run prior to serving the report.</p>
@@ -3321,16 +3334,18 @@ if the tests were run prior to serving the report.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/@babel/standalone@7.20.15/babel.min.js"></script>
       
-        <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
-        <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       
@@ -3346,7 +3361,7 @@ if the tests were run prior to serving the report.</p>
       
         <script src="../../_assets/js/setupDocoff.js"></script>
       
-        <script src="https://unpkg.com/@react-ui-org/docoff@0.7.2/public/generated/bundle.js"></script>
+        <script src="https://unpkg.com/@react-ui-org/docoff@0.9.1/public/generated/bundle.js"></script>
       
         <script src="https://unpkg.com/prismjs@1.29.0/components/prism-core.min.js"></script>
       

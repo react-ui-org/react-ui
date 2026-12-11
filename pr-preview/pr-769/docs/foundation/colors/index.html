@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
   <link rel="preconnect" href="https://unpkg.com" />
 
@@ -32,10 +32,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -694,6 +694,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#state-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Colors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#neutral-colors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -772,6 +783,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#state-backgrounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Backgrounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#neutral-backgrounds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -822,10 +844,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#validation-states" class="md-nav__link">
+  <a href="#states" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Validation States
+        States
       
     </span>
   </a>
@@ -3078,6 +3100,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#state-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Colors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#neutral-colors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3156,6 +3189,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#state-backgrounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Backgrounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#neutral-backgrounds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3206,10 +3250,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#validation-states" class="md-nav__link">
+  <a href="#states" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Validation States
+        States
       
     </span>
   </a>
@@ -3266,10 +3310,11 @@ information, or signal different states of the UI. <strong>Use colors intentiona
   similarly to the primary <a href="#border-colors">border color</a>.</li>
 <li>Interactive color variants always define <strong>hover</strong> and <strong>active</strong> (pressed)
   states.</li>
-<li>Action, feedback, and neutral colors suggest <strong>what color should be used</strong> for
-  the text placed on them. You don't have to think if black or white makes a
-  better contrast — just use <code>on-primary</code> for text on primary color background
-  or <code>on-success</code> for success color background, and you should be safe.</li>
+<li>Action, feedback, state, and neutral colors suggest <strong>what color should be
+  used</strong> for the text placed on them. You don't have to think if black or white
+  makes a better contrast — just use <code>on-primary</code> for text on primary color
+  background or <code>on-success</code> for success color background, and you should be
+  safe.</li>
 </ul>
 <h2 id="text-colors">Text Colors</h2>
 <p>Colors reserved for text. Base text can have primary or secondary priority,
@@ -3291,6 +3336,8 @@ not least, the text colors define the color of links.</p>
 <p>Action colors communicate the <strong>importance</strong> of an action which can be primary
 or secondary. Using the <em>selected</em> color, you can also mark an action as the
 currently selected.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on an action color, e.g.
+<code>action-on-primary</code> on <code>action-primary</code>.</p>
 <div>
   <rui-swatch color="action-primary"></rui-swatch>
   <rui-swatch color="action-primary-hover"></rui-swatch>
@@ -3312,8 +3359,14 @@ currently selected.</p>
 
 <h2 id="feedback-colors">Feedback Colors</h2>
 <p>Feedback colors help communicate a meaning: green means success, orange means
-warning, and red means danger or error. On top of that, there are a few more
-feedback colors to fit various design situations.</p>
+warning, and red means danger or error. Two more colors are informative:</p>
+<ul>
+<li><code>info</code>: neutral information about the current situation or system state,
+  e.g. an operation in progress or a missing resource.</li>
+<li><code>help</code>: guidance on using the UI, e.g. tips, hints and explanations.</li>
+</ul>
+<p>Use the <code>on-*</code> color for text and icons placed on a feedback color, e.g.
+<code>feedback-on-success</code> on <code>feedback-success</code>.</p>
 <div>
   <rui-swatch color="feedback-success"></rui-swatch>
   <rui-swatch color="feedback-success-hover"></rui-swatch>
@@ -3344,17 +3397,50 @@ feedback colors to fit various design situations.</p>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
 </div>
+
+<h2 id="state-colors">State Colors</h2>
+<p>State colors reflect the <a href="../collections/#states">state</a> of data in
+components that support the <code>state</code> prop. Valid, warning, and invalid states
+look like the success, warning, and danger feedback colors by default, but they
+are separate and can be customized independently. The changed state has a color
+of its own.</p>
+<p>State colors are meant for borders, text on the surrounding
+<a href="#content-layers">content layer</a>, checked checkboxes, radios, and toggles, and
+the background of filled badges. Form fields use them for their border, label,
+and help text.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on a state color, e.g.
+<code>state-on-valid</code> on <code>state-valid</code>.</p>
 <div>
-  <rui-swatch color="feedback-note"></rui-swatch>
-  <rui-swatch color="feedback-note-hover"></rui-swatch>
-  <rui-swatch color="feedback-note-active"></rui-swatch>
-  <rui-swatch color="feedback-on-note"></rui-swatch>
+  <rui-swatch color="state-valid"></rui-swatch>
+  <rui-swatch color="state-valid-hover"></rui-swatch>
+  <rui-swatch color="state-valid-active"></rui-swatch>
+  <rui-swatch color="state-on-valid"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-invalid"></rui-swatch>
+  <rui-swatch color="state-invalid-hover"></rui-swatch>
+  <rui-swatch color="state-invalid-active"></rui-swatch>
+  <rui-swatch color="state-on-invalid"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-warning"></rui-swatch>
+  <rui-swatch color="state-warning-hover"></rui-swatch>
+  <rui-swatch color="state-warning-active"></rui-swatch>
+  <rui-swatch color="state-on-warning"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="state-changed"></rui-swatch>
+  <rui-swatch color="state-changed-hover"></rui-swatch>
+  <rui-swatch color="state-changed-active"></rui-swatch>
+  <rui-swatch color="state-on-changed"></rui-swatch>
 </div>
 
 <h2 id="neutral-colors">Neutral Colors</h2>
 <p>Neutral colors are intended for neutral variants of components that support
 colors. The light color works well with dark backgrounds. Conversely, the dark
 color stands out on light backgrounds.</p>
+<p>Use the <code>on-*</code> color for text and icons placed on a neutral color:
+<code>neutral-on-light</code> on <code>neutral-light</code> and <code>neutral-on-dark</code> on <code>neutral-dark</code>.</p>
 <div>
   <rui-swatch color="neutral-light"></rui-swatch>
   <rui-swatch color="neutral-light-hover"></rui-swatch>
@@ -3371,7 +3457,19 @@ color stands out on light backgrounds.</p>
 <h2 id="background-colors">Background Colors</h2>
 <p>Colors reserved for backgrounds.</p>
 <h3 id="content-layers">Content Layers</h3>
-<p>Backgrounds for the fundamental UI areas and content layering.</p>
+<p>Backgrounds for the fundamental UI areas and content layering:</p>
+<ul>
+<li><code>background-base</code> for the bottom-most layer of your UI,</li>
+<li><code>background-layer-1</code> for regular content, e.g.
+  <a href="../../../components/Card/">Card</a>,
+  <a href="../../../components/Paper/">Paper</a>, and
+  <a href="../../../components/Tabs/">Tabs</a>,</li>
+<li><code>background-layer-2</code> for overlays, e.g.
+  <a href="../../../components/Modal/">Modal</a> and
+  <a href="../../../components/Popover/">Popover</a>.</li>
+</ul>
+<p>Layers 1 and 2 can share a color in a light theme, but keep them apart: a dark
+theme needs them to differ.</p>
 <p>👉 Content layers can be separated from background using their
 <a href="../shadows/">shadow counterparts</a>: <code>background-layer-1</code> +
 <code>shadow-layer-1</code> etc.</p>
@@ -3402,7 +3500,9 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="action-backgrounds">Action Backgrounds</h3>
-<p>Backgrounds for areas with actionable content.</p>
+<p>Light tints of the <a href="#action-colors">action colors</a>. Flat
+<a href="../../../components/Button/">Buttons</a> use them on hover and when pressed,
+and selected Buttons use <code>background-selected</code>.</p>
 <div>
   <rui-swatch color="background-primary"></rui-swatch>
   <rui-swatch color="background-secondary"></rui-swatch>
@@ -3410,14 +3510,31 @@ does not stand in the way of the underlying component background.</p>
 </div>
 
 <h3 id="feedback-backgrounds">Feedback Backgrounds</h3>
-<p>Backgrounds for feedback areas.</p>
+<p>Backgrounds for feedback surfaces, such as
+<a href="../../../components/Alert/">Alert</a>,
+<a href="../../../components/Modal/">Modal</a>, and flat
+<a href="../../../components/Button/">Buttons</a> on hover and when pressed. Pair
+them with <a href="#feedback-colors">feedback colors</a>.</p>
 <div>
   <rui-swatch color="background-success"></rui-swatch>
   <rui-swatch color="background-warning"></rui-swatch>
   <rui-swatch color="background-danger"></rui-swatch>
   <rui-swatch color="background-help"></rui-swatch>
   <rui-swatch color="background-info"></rui-swatch>
-  <rui-swatch color="background-note"></rui-swatch>
+</div>
+
+<h3 id="state-backgrounds">State Backgrounds</h3>
+<p>Backgrounds for components whose data is in a
+<a href="../collections/#states">state</a>. Pair them with
+<a href="#state-colors">state colors</a>.</p>
+<p>💡 State backgrounds may match feedback backgrounds, e.g.
+<code>background-state-valid</code> and <code>background-success</code>, but they are separate so
+you can customize states independently of feedback.</p>
+<div>
+  <rui-swatch color="background-state-valid"></rui-swatch>
+  <rui-swatch color="background-state-invalid"></rui-swatch>
+  <rui-swatch color="background-state-warning"></rui-swatch>
+  <rui-swatch color="background-state-changed"></rui-swatch>
 </div>
 
 <h3 id="neutral-backgrounds">Neutral Backgrounds</h3>
@@ -3449,19 +3566,17 @@ meaning of their content. In such cases, one or more
 <a href="../collections/#colors">Color Collections</a> are always used. There is always a
 reasonable default color for the component in question that can be changed to
 any of supported collection values through the <code>color</code> prop.</p>
-<h3 id="validation-states">Validation States</h3>
-<p>All form field components that support validation states
-(<a href="../../../components/CheckboxField/">CheckboxField</a>,
-<a href="../../../components/TextField/">TextField</a>,
-<a href="../../../components/Toggle/">Toggle</a> and more) apply selected
-<a href="#feedback-colors">feedback colors</a> for individual states:</p>
+<h3 id="states">States</h3>
+<p>All components that support <a href="../collections/#states">states</a> apply
+<a href="#state-colors">state colors</a> for individual states:</p>
 <ul>
-<li><code>success</code> feedback color for <strong>valid</strong> state,</li>
-<li><code>warning</code> feedback color for <strong>warning</strong> state,</li>
-<li><code>danger</code> feedback color for <strong>invalid</strong> state.</li>
+<li><code>state-valid</code> color for <strong>valid</strong> state,</li>
+<li><code>state-warning</code> color for <strong>warning</strong> state,</li>
+<li><code>state-invalid</code> color for <strong>invalid</strong> state,</li>
+<li><code>state-changed</code> color for <strong>changed</strong> state.</li>
 </ul>
-<p>Validation state is always optional. Default styling is applied for the given
-component when its <code>validationState</code> prop is not specified.</p>
+<p>State is always optional. Default styling is applied for the given component
+when its <code>state</code> prop is not specified.</p>
 
 
 
@@ -3551,16 +3666,18 @@ component when its <code>validationState</code> prop is not specified.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/@babel/standalone@7.20.15/babel.min.js"></script>
       
-        <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
-        <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       
@@ -3576,7 +3693,7 @@ component when its <code>validationState</code> prop is not specified.</p>
       
         <script src="../../_assets/js/setupDocoff.js"></script>
       
-        <script src="https://unpkg.com/@react-ui-org/docoff@0.7.2/public/generated/bundle.js"></script>
+        <script src="https://unpkg.com/@react-ui-org/docoff@0.9.1/public/generated/bundle.js"></script>
       
         <script src="https://unpkg.com/prismjs@1.29.0/components/prism-core.min.js"></script>
       

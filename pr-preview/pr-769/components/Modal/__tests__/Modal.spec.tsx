@@ -11,6 +11,8 @@ test.describe('Modal', () => {
     [
       ...propTests.defaultComponentPropTest,
       ...propTests.feedbackColorPropTest,
+      ...propTests.statePropTest,
+      ...propTests.feedbackColorWithStatePropTest,
       ...positionPropTest,
       ...sizePropTest,
     ].forEach(({

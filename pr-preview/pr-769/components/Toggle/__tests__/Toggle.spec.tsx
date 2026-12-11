@@ -10,7 +10,7 @@ test.describe('Toggle', () => {
     test.describe('visual', () => {
       [
         ...propTests.defaultComponentPropTest,
-        ...propTests.helpTextAndValidationTextPropType,
+        ...propTests.helpTextAndValidationTextPropTest,
         ...propTests.isLabelVisiblePropTest,
         ...propTests.labelPositionPropTest,
         ...propTests.labelPropTest,
@@ -19,17 +19,17 @@ test.describe('Toggle', () => {
         ...mixPropTests([
           propTests.checkedPropTest,
           propTests.requiredPropTest,
-          propTests.validationStatePropTest,
+          propTests.statePropTest,
         ]),
         ...mixPropTests([
           propTests.checkedPropTest,
           propTests.renderAsRequiredPropTest,
-          propTests.validationStatePropTest,
+          propTests.statePropTest,
         ]),
         ...mixPropTests([
           propTests.disabledPropTest,
           propTests.checkedPropTest,
-          propTests.validationStatePropTest,
+          propTests.statePropTest,
         ]),
       ].forEach(({
         name,

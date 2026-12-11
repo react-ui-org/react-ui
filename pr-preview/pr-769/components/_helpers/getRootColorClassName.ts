@@ -36,10 +36,6 @@ export const getRootColorClassName = (styles: CssModuleClasses, variant?: Color)
     return styles.isRootColorInfo;
   }
 
-  if (variant === 'note') {
-    return styles.isRootColorNote;
-  }
-
   if (variant === 'light') {
     return styles.isRootColorLight;
   }
@@ -48,5 +44,5 @@ export const getRootColorClassName = (styles: CssModuleClasses, variant?: Color)
     return styles.isRootColorDark;
   }
 
-  return null;
+  return undefined;
 };

@@ -93,4 +93,15 @@
             $properties: settings.$themeable-properties,
         );
     }
+
+    @each $state in settings.$states {
+        @include collections.generate-class(
+            $prefix: "rui-",
+            $component-name: "Modal",
+            $variant-name: "state",
+            $variant-value: $state,
+            $variant-category: "state",
+            $properties: settings.$themeable-properties,
+        );
+    }
 }
