@@ -2553,6 +2553,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#custom-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#states" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3029,6 +3040,17 @@
     <span class="md-ellipsis">
       
         Check Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Fields
       
     </span>
   </a>
@@ -3623,6 +3645,22 @@ and <a href="/components/Toggle">Toggle</a>.</p>
     &lt;/React.Fragment&gt;
   )
 });</code></pre>
+<h2 id="custom-fields">Custom Fields</h2>
+<p>Options shared by form fields without a visual variant. This includes
+<a href="/components/FormLayout#custom-fields">FormLayoutCustomField</a>,
+<a href="/components/InputGroup">InputGroup</a>, and
+<a href="/components/FileInputField">FileInputField</a>. Naming convention looks as
+follows:</p>
+<p><code>--rui-FormField--custom--&lt;INTERACTION STATE&gt;__&lt;PROPERTY&gt;</code></p>
+<p>Where:</p>
+<ul>
+<li><code>&lt;INTERACTION STATE&gt;</code> is one of <code>default</code> or <code>disabled</code>,</li>
+<li><code>&lt;PROPERTY&gt;</code> is one of <code>surrounding-text-color</code>, <code>label-color</code>,
+  <code>help-text-color</code>, or <code>validation-text-color</code>, see
+  <a href="#surrounding-text">Surrounding Text</a>.</li>
+</ul>
+<p>👉 These options only color the text around the field. The fields inside
+InputGroup and the drop zone of FileInputField are not affected.</p>
 <h2 id="states">States</h2>
 <p>Theming options for states are shared by all form components. Naming
 convention looks as follows:</p>
@@ -3803,8 +3841,8 @@ Each of them takes precedence over <code>surrounding-text-color</code> for its p
 field.</p>
 <p>All four properties are available for <code>default</code> and <code>disabled</code> interaction
 states of <a href="#box-field-variants">box field variants</a>,
-<a href="#check-fields">check fields</a>, and <a href="#states">states</a>. Custom fields only have a
-label.</p>
+<a href="#check-fields">check fields</a>, <a href="#custom-fields">custom fields</a>, and
+<a href="#states">states</a>. FormLayoutCustomField only has a label.</p>
 <p>Things to keep in mind:</p>
 <ul>
 <li>Interaction states are resolved separately. A <code>disabled</code> color falls back to
@@ -3812,12 +3850,6 @@ label.</p>
   When you theme the disabled state, define the individual colors for it too.</li>
 <li>A field in a state uses the colors of the state only, individual colors of
   its variant are not used.</li>
-<li><a href="/components/InputGroup">InputGroup</a> has no visual variant. Unless it is in
-  a state, it takes these colors from
-  <code>--rui-FormField--custom--&lt;default|disabled&gt;__&lt;PROPERTY&gt;</code>, the same as custom
-  fields of <a href="/components/FormLayout">FormLayout</a>.</li>
-<li><a href="/components/FileInputField">FileInputField</a> has no visual variant, so it
-  takes these colors from states only.</li>
 <li><code>label-color</code> also replaces the
   <a href="#required-state">color of required labels</a>.</li>
 </ul>
