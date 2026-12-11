@@ -3153,7 +3153,9 @@ the naming system above).</p>
 </tbody>
 </table>
 <p>👉 Validation text options are not defined in the default theme. Validation
-text looks like help text until you define them.</p>
+text looks like help text until you define them. Like the help text color, the
+validation text color is used only where no <code>surrounding-text-color</code> or
+<code>validation-text-color</code> applies, see <a href="#surrounding-text">Surrounding Text</a>.</p>
 <h2 id="horizontal-layout">Horizontal Layout</h2>
 <p>Options for fields that support horizontal layout.</p>
 <table>
@@ -3798,37 +3800,81 @@ appearance (i.e. as if no state was set).</p>
 label, help text, and validation text at once. To color them individually, use
 the <code>label-color</code>, <code>help-text-color</code>, and <code>validation-text-color</code> properties.
 Each of them takes precedence over <code>surrounding-text-color</code> for its part of the
-field. All four properties are available for <code>default</code> and <code>disabled</code>
-interaction states of <a href="#box-field-variants">box field variants</a>,
-<a href="#check-fields">check fields</a>, custom fields, and <a href="#states">states</a>.</p>
-<p>For example, to keep the label and help text of invalid fields neutral and
-color just their validation text:</p>
-<pre class="highlight"><code class="language-docoff-react-preview">&lt;React.Fragment&gt;
-  &lt;style type="text/css"&gt;
-    {`
-    .example--themed-surrounding-text {
-      --rui-FormField--invalid--default__label-color: var(--rui-color-text-primary);
-      --rui-FormField--invalid--default__help-text-color: var(--rui-color-text-secondary);
-    }
-`}
-  &lt;/style&gt;
-  &lt;TextField
-    helpText="Enter your work email"
-    id="default-invalid-surrounding-text"
-    label="Default invalid text field"
-    state="invalid"
-    validationText="This field is invalid"
-  /&gt;
-  &lt;div className="example--themed-surrounding-text"&gt;
-    &lt;TextField
-      helpText="Enter your work email"
-      id="themed-invalid-surrounding-text"
-      label="Themed invalid text field"
-      state="invalid"
-      validationText="This field is invalid"
-    /&gt;
-  &lt;/div&gt;
-&lt;/React.Fragment&gt;</code></pre>
+field.</p>
+<p>All four properties are available for <code>default</code> and <code>disabled</code> interaction
+states of <a href="#box-field-variants">box field variants</a>,
+<a href="#check-fields">check fields</a>, and <a href="#states">states</a>. Custom fields only have a
+label.</p>
+<p>Things to keep in mind:</p>
+<ul>
+<li>Interaction states are resolved separately. A <code>disabled</code> color falls back to
+  its <code>default</code> counterpart, not to the <code>disabled</code> <code>surrounding-text-color</code>.
+  When you theme the disabled state, define the individual colors for it too.</li>
+<li>A field in a state uses the colors of the state only, individual colors of
+  its variant are not used.</li>
+<li><a href="/components/InputGroup">InputGroup</a> and
+  <a href="/components/FileInputField">FileInputField</a> have no visual variant, so they
+  take these colors from states only.</li>
+<li><code>label-color</code> also replaces the
+  <a href="#required-state">color of required labels</a>.</li>
+</ul>
+<p>To keep the label and help text of fields in a state neutral, leave
+<code>surrounding-text-color</code> of the state undefined and color just the validation
+text. The first themed field in the following example does that for the invalid
+state, the second one only brings its help text back to the default color:</p>
+<pre class="highlight"><code class="language-docoff-react-preview">React.createElement(() =&gt; {
+  return (
+    &lt;React.Fragment&gt;
+      &lt;style type="text/css"&gt;
+        {`
+        .example {
+          margin: 0;
+        }
+
+        .example &gt; * {
+          margin: 4px;
+        }
+
+        .example--themed-validation-text {
+          --rui-FormField--invalid--default__surrounding-text-color: initial;
+          --rui-FormField--invalid--default__validation-text-color: var(--rui-color-state-invalid-text);
+        }
+
+        .example--themed-help-text {
+          --rui-FormField--invalid--default__help-text-color: var(--rui-FormField__help-text__color);
+        }
+    `}
+      &lt;/style&gt;
+      &lt;div className="example"&gt;
+        &lt;TextField
+          helpText="Use your work email"
+          id="default-invalid-surrounding-text"
+          label="Default invalid text field"
+          state="invalid"
+          validationText="This field is invalid"
+        /&gt;
+      &lt;/div&gt;
+      &lt;div className="example example--themed-validation-text mt-6"&gt;
+        &lt;TextField
+          helpText="Use your work email"
+          id="themed-invalid-validation-text"
+          label="Invalid text field with colored validation text only"
+          state="invalid"
+          validationText="This field is invalid"
+        /&gt;
+      &lt;/div&gt;
+      &lt;div className="example example--themed-help-text mt-6"&gt;
+        &lt;TextField
+          helpText="Use your work email"
+          id="themed-invalid-help-text"
+          label="Invalid text field with neutral help text"
+          state="invalid"
+          validationText="This field is invalid"
+        /&gt;
+      &lt;/div&gt;
+    &lt;/React.Fragment&gt;
+  )
+});</code></pre>
 <h2 id="required-state">Required State</h2>
 <p>Theming options for required fields are shared by all form components.</p>
 <table>

@@ -44,10 +44,12 @@
         @include reset.list();
     }
 
+    // 1.
     .helpText {
         @include foundation.help-text();
     }
 
+    // 1.
     .validationText {
         @include foundation.validation-text();
     }
