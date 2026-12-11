@@ -16,7 +16,7 @@
     // Foundation
     .root {
         @include foundation.root();
-        @include variants.visual(custom);
+        @include variants.custom-surrounding-text();
     }
 
     .label {

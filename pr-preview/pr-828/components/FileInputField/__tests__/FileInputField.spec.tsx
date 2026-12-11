@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   mixPropTests,
   propTests,
   test,
@@ -78,79 +79,16 @@ test.describe('FileInputField', () => {
         const testLabel = 'testLabel';
         const testHelpText = 'testHelpText';
         const testValidationText = 'testValidationText';
-        const surroundingTextColor = 'rgb(1, 2, 3)';
-        const labelColor = 'rgb(10, 20, 30)';
-        const helpTextColor = 'rgb(40, 50, 60)';
-        const validationTextColor = 'rgb(70, 80, 90)';
-        const disabledSurroundingTextColor = 'rgb(100, 110, 120)';
-        const stateSurroundingTextColor = 'rgb(130, 140, 150)';
 
-        [
-          {
-            expectedColors: {
-              helpText: surroundingTextColor,
-              label: surroundingTextColor,
-              validationText: surroundingTextColor,
-            },
-            name: 'surrounding text color only',
-            props: {},
-            themeProperties: {
-              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
-            },
-          },
-          {
-            expectedColors: {
-              helpText: helpTextColor,
-              label: labelColor,
-              validationText: validationTextColor,
-            },
-            name: 'individual colors take precedence over surrounding text color',
-            props: {},
-            themeProperties: {
-              '--rui-FormField--custom--default__help-text-color': helpTextColor,
-              '--rui-FormField--custom--default__label-color': labelColor,
-              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
-              '--rui-FormField--custom--default__validation-text-color': validationTextColor,
-            },
-          },
-          {
-            expectedColors: {
-              helpText: disabledSurroundingTextColor,
-              label: disabledSurroundingTextColor,
-              validationText: disabledSurroundingTextColor,
-            },
-            name: 'disabled surrounding text color',
-            props: { disabled: true },
-            themeProperties: {
-              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
-              '--rui-FormField--custom--disabled__surrounding-text-color': disabledSurroundingTextColor,
-            },
-          },
-          {
-            expectedColors: {
-              helpText: stateSurroundingTextColor,
-              label: stateSurroundingTextColor,
-              validationText: stateSurroundingTextColor,
-            },
-            name: 'state colors replace default colors',
-            props: { state: 'invalid' },
-            themeProperties: {
-              '--rui-FormField--custom--default__label-color': labelColor,
-              '--rui-FormField--custom--default__surrounding-text-color': surroundingTextColor,
-              '--rui-FormField--invalid--default__surrounding-text-color': stateSurroundingTextColor,
-            },
-          },
-        ].forEach(({
+        getSurroundingTextColorPropTests('custom').forEach(({
           expectedColors,
           name,
           props,
-          themeProperties,
         }) => {
           test(name, async ({ mount }) => {
             const component = await mount('FileInputField/FileInputFieldForThemeTest', {
               helpText: testHelpText,
               label: testLabel,
-              themeProperties,
               validationText: testValidationText,
               ...props,
             });

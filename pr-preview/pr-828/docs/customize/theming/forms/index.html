@@ -3175,9 +3175,11 @@ the naming system above).</p>
 </tbody>
 </table>
 <p>👉 Validation text options are not defined in the default theme. Validation
-text looks like help text until you define them. Like the help text color, the
-validation text color is used only where no <code>surrounding-text-color</code> or
-<code>validation-text-color</code> applies, see <a href="#surrounding-text">Surrounding Text</a>.</p>
+text looks like help text until you define them.
+<code>--rui-FormField__validation-text__color</code> applies only when the variant or
+state of the field defines neither <code>surrounding-text-color</code> nor
+<code>validation-text-color</code>, the same as the help text color. See
+<a href="#surrounding-text">Surrounding Text</a>.</p>
 <h2 id="horizontal-layout">Horizontal Layout</h2>
 <p>Options for fields that support horizontal layout.</p>
 <table>
@@ -3552,6 +3554,11 @@ and <a href="/components/Toggle">Toggle</a>.</p>
 </tr>
 </tbody>
 </table>
+<p>The text around check fields can be colored using
+<code>--rui-FormField--check--&lt;INTERACTION STATE&gt;__&lt;PROPERTY&gt;</code>, where
+<code>&lt;INTERACTION STATE&gt;</code> is one of <code>default</code> or <code>disabled</code> and <code>&lt;PROPERTY&gt;</code> is one
+of <code>surrounding-text-color</code>, <code>label-color</code>, <code>help-text-color</code>, or
+<code>validation-text-color</code>, see <a href="#surrounding-text">Surrounding Text</a>.</p>
 <p>Example:</p>
 <pre class="highlight"><code class="language-docoff-react-preview">React.createElement(() =&gt; {
   const [agree, setAgree] = React.useState(true);
@@ -3845,18 +3852,25 @@ states of <a href="#box-field-variants">box field variants</a>,
 <a href="#states">states</a>. FormLayoutCustomField only has a label.</p>
 <p>Things to keep in mind:</p>
 <ul>
-<li>Interaction states are resolved separately. A <code>disabled</code> color falls back to
-  its <code>default</code> counterpart, not to the <code>disabled</code> <code>surrounding-text-color</code>.
-  When you theme the disabled state, define the individual colors for it too.</li>
+<li>Interaction states are resolved separately. The color of each part of
+  a disabled field is looked up in this order: its <code>disabled</code> individual color,
+  its <code>default</code> individual color, <code>disabled</code> <code>surrounding-text-color</code>, and
+  <code>default</code> <code>surrounding-text-color</code>. When you theme the disabled state, define
+  the individual colors for it too.</li>
 <li>A field in a state uses the colors of the state only, individual colors of
   its variant are not used.</li>
-<li><code>label-color</code> also replaces the
-  <a href="#required-state">color of required labels</a>.</li>
+<li>Every field takes these colors from its own variant and state only. A field
+  placed in <a href="/components/FormLayout#custom-fields">FormLayoutCustomField</a> or
+  <a href="/components/InputGroup">InputGroup</a> in a state does not take over the colors
+  of the state.</li>
+<li><code>label-color</code> also colors the option labels of <a href="/components/Radio">Radio</a> and
+  replaces the <a href="#required-state">color of required labels</a>.</li>
 </ul>
-<p>To keep the label and help text of fields in a state neutral, leave
-<code>surrounding-text-color</code> of the state undefined and color just the validation
-text. The first themed field in the following example does that for the invalid
-state, the second one only brings its help text back to the default color:</p>
+<p>To keep the label and help text of fields in a state neutral, color just the
+validation text and set <code>surrounding-text-color</code> of the state to <code>initial</code>,
+because the default theme defines it. The first themed field in the following
+example does that for the invalid state, the second one only brings its help
+text back to the default color:</p>
 <pre class="highlight"><code class="language-docoff-react-preview">React.createElement(() =&gt; {
   return (
     &lt;React.Fragment&gt;
