@@ -7,6 +7,9 @@
 //
 // 3. Make fields just as wide as necessary. Fields should be interactive only where their visible
 //    content is.
+//
+// 4. Center the first line of the label on the input when the input is taller (see
+//    `settings/_form-fields.scss`).
 
 @use "../../settings/forms";
 @use "../../settings/form-fields" as settings;
@@ -47,6 +50,7 @@
     .label,
     .optionLabel {
         width: max-content; // 1.
+        margin-top: settings.$check-label-offset; // 4.
         margin-left: settings.$inline-field-inner-gap;
     }
 }

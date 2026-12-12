@@ -2,6 +2,10 @@ import { actionColorPropTest } from './propTests/actionColorPropTest';
 import { afterLabelPropTest } from './propTests/afterLabelPropTest';
 import { beforeLabelPropTest } from './propTests/beforeLabelPropTest';
 import { blockPropTest } from './propTests/blockPropTest';
+import {
+  checkInputBoxHeightPropTest,
+  checkInputLargeBoxHeightPropTest,
+} from './propTests/checkInputBoxHeightPropTest';
 import { checkedPropTest } from './propTests/checkedPropTest';
 import { defaultComponentPropTest } from './propTests/defaultComponentPropTest';
 import { disabledPropTest } from './propTests/disabledPropTest';
@@ -35,6 +39,8 @@ export const propTests = {
   afterLabelPropTest,
   beforeLabelPropTest,
   blockPropTest,
+  checkInputBoxHeightPropTest,
+  checkInputLargeBoxHeightPropTest,
   checkedPropTest,
   defaultComponentPropTest,
   disabledPropTest,
