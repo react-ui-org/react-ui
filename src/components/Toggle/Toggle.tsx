@@ -2,8 +2,11 @@ import React, { useContext } from 'react';
 import { withGlobalProps } from '../../providers/globalProps';
 import { classNames } from '../../helpers/classNames/classNames';
 import { transferProps } from '../../helpers/transferProps';
+import { getRootSizeClassName } from '../_helpers/getRootSizeClassName';
 import { getRootStateClassName } from '../_helpers/getRootStateClassName';
+import { resolveContextOrProp } from '../_helpers/resolveContextOrProp';
 import { FormLayoutContext } from '../FormLayout/FormLayoutContext';
+import { InputGroupContext } from '../InputGroup/InputGroupContext';
 import styles from './Toggle.module.scss';
 import type { ToggleProps } from './Toggle.types';
 
@@ -20,17 +23,23 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
   validationText,
   ...restProps
 }, ref) => {
-  const context = useContext(FormLayoutContext);
+  const formLayoutContext = useContext(FormLayoutContext);
+  const inputGroupContext = useContext(InputGroupContext);
+  const isDisabled = resolveContextOrProp(inputGroupContext && inputGroupContext.disabled, disabled);
 
   return (
     <label
       className={classNames(
         styles.root,
-        context && styles.isRootInFormLayout,
-        context && context.layout === 'horizontal' ? styles.isRootLayoutHorizontal : styles.isRootLayoutVertical,
+        (formLayoutContext && !inputGroupContext) && styles.isRootInFormLayout,
+        formLayoutContext && formLayoutContext.layout === 'horizontal'
+          ? styles.isRootLayoutHorizontal
+          : styles.isRootLayoutVertical,
+        inputGroupContext && styles.isRootGrouped,
         labelPosition === 'before' && styles.hasRootLabelBefore,
-        disabled && styles.isRootDisabled,
+        isDisabled && styles.isRootDisabled,
         (required || renderAsRequired) && styles.isRootRequired,
+        getRootSizeClassName(styles, inputGroupContext ? inputGroupContext.size : undefined),
         getRootStateClassName(styles, state),
       )}
       htmlFor={id}
@@ -40,7 +49,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
         <div
           className={classNames(
             styles.label,
-            !isLabelVisible && styles.isLabelHidden,
+            (!isLabelVisible || inputGroupContext) && styles.isLabelHidden,
           )}
           id={id && `${id}__labelText`}
         >
@@ -49,7 +58,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
         <input
           {...transferProps(restProps)}
           className={styles.input}
-          disabled={disabled}
+          disabled={isDisabled}
           id={id}
           name={id}
           ref={ref}
@@ -57,7 +66,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
           type="checkbox"
         />
       </div>
-      {helpText && (
+      {(!inputGroupContext && helpText) && (
         <div
           className={styles.helpText}
           id={id && `${id}__helpText`}
@@ -65,7 +74,7 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(({
           {helpText}
         </div>
       )}
-      {validationText && (
+      {(!inputGroupContext && validationText) && (
         <div
           className={styles.validationText}
           id={id && `${id}__validationText`}

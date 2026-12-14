@@ -2,12 +2,12 @@
 @use "../../styles/tools/form-fields/inline-field-elements";
 @use "../../styles/tools/form-fields/inline-field-layout";
 @use "../../styles/tools/form-fields/variants";
-@use "../../styles/tools/accessibility";
 
 @layer components.toggle {
     // Foundation
     .root {
         @include foundation.root();
+        @include inline-field-elements.check-input-size($type: toggle);
         @include inline-field-layout.root();
         @include inline-field-elements.min-tap-target($type: toggle);
         @include variants.visual(check);
@@ -54,11 +54,6 @@
         @include variants.state(warning);
     }
 
-    // Invisible label
-    .isLabelHidden {
-        @include accessibility.hide-text();
-    }
-
     // Layouts
     .hasRootLabelBefore {
         @include inline-field-layout.has-label-before();
@@ -66,5 +61,28 @@
 
     .isRootInFormLayout {
         @include inline-field-layout.in-form-layout();
+    }
+
+    // Groups
+    .isRootGrouped {
+        @include inline-field-elements.in-group-layout($type: toggle);
+    }
+
+    // Sizes in groups
+    .isRootSizeSmall {
+        @include inline-field-elements.in-group-size(small);
+    }
+
+    .isRootSizeMedium {
+        @include inline-field-elements.in-group-size(medium);
+    }
+
+    .isRootSizeLarge {
+        @include inline-field-elements.in-group-size(large);
+    }
+
+    // Invisible label
+    .field .label.isLabelHidden {
+        @include inline-field-layout.hidden-label();
     }
 }

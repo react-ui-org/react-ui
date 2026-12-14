@@ -321,6 +321,12 @@ and [Toggle](/components/Toggle).
 | `--rui-FormField--check__input--focus__box-shadow`   | Box shadow to highlight focused inputs                       |
 | `--rui-FormField--check__tap-target-size`            | Minimum tap target size                                      |
 
+👉 Each check field can have its own input size, see the theming options of
+[CheckboxField](/components/CheckboxField#theming),
+[Radio](/components/Radio#theming), and [Toggle](/components/Toggle#theming).
+When an input is taller than the first line of its label, the first line of
+the label is centered on the input.
+
 Interaction states:
 
 | Custom Property                                                    | Description                                   |

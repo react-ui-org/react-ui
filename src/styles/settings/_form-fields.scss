@@ -1,8 +1,16 @@
 // 1. Input `line-height` is specified in `rem` so inputs do not break when their font size gets
 //    changed later.
+//
+// 2. Check input and the first line of its label are centered on each other. The first row of a check
+//    field is as tall as the taller of the two, the other one is offset to the middle of the row.
+//
+// 3. Effective size of the check input, set on the root of the field by the `check-input-size()` mixin
+//    (see `tools/form-fields/_inline-field-elements.scss`). Toggle width follows its height so that
+//    the toggle keeps its proportions whatever sets the size.
 
 @use "sass:list";
 @use "sass:map";
+@use "../theme/form-fields" as theme;
 @use "../theme/typography";
 @use "../tools/spacing";
 
@@ -23,6 +31,15 @@ $box-field-input-number-arrows-width: 1.5rem;
 $box-field-bottom-line-height: 2px;
 
 $inline-field-inner-gap: spacing.of(2);
+
+$check-input-local-size: var(--rui-local-check-input-size); // 3.
+$check-input-toggle-width: calc(#{$check-input-local-size} * #{theme.$check-input-toggle-aspect-ratio}); // 3.
+
+// 2.
+$check-label-line-height: calc(1rem * #{typography.$line-height-base});
+$check-row-height: max(#{$check-input-local-size}, #{$check-label-line-height});
+$check-input-offset: max(0px, (#{$check-label-line-height} - #{$check-input-local-size}) / 2);
+$check-label-offset: max(0px, (#{$check-input-local-size} - #{$check-label-line-height}) / 2);
 
 $themeable-variant-states: (
     box: (

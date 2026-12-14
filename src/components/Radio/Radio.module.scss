@@ -16,6 +16,7 @@
     .root {
         @include foundation.root();
         @include foundation.fieldset();
+        @include inline-field-elements.check-input-size($type: radio);
         @include variants.visual(check);
     }
 

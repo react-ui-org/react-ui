@@ -14,8 +14,11 @@ export type InputGroupProps = Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, 
   /**
    * Supported elements to be grouped:
    * * `Button`
+   * * `CheckboxField`
+   * * `FileInputField`
    * * `SelectField`
    * * `TextField`
+   * * `Toggle`
    *
    * If none are provided nothing is rendered.
    */

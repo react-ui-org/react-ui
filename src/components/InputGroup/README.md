@@ -66,8 +66,9 @@ See [API](#api) for all available options.
 
 - InputGroup currently **supports grouping of**
   [TextField](/components/TextField), [SelectField](/components/SelectField),
-  [FileInputField](/components/FileInputField), and [Button](/components/Button)
-  components.
+  [FileInputField](/components/FileInputField),
+  [CheckboxField](/components/CheckboxField), [Toggle](/components/Toggle), and
+  [Button](/components/Button) components.
 
 - To group [Buttons](/components/Button) only, use the
   [ButtonGroup](/components/ButtonGroup) component which is designed
@@ -110,6 +111,35 @@ fields and buttons inside the group. This property is then passed over to
 individual elements. At the same time, it **cannot be overridden** on the
 fields' or buttons' level. While technically possible, from the design point of
 view, it's undesirable to group elements of totally different types or sizes.
+
+## Check Fields
+
+The input of CheckboxField and Toggle inside the group is as tall as the box
+fields of the group size. The toggle keeps its shape and proportions. Like in
+other grouped fields, their labels are visually hidden and their help texts and
+validation texts are not displayed. Use the group's `helpTexts` and
+`validationTexts` instead.
+
+```docoff-react-preview
+React.createElement(() => {
+  const [isEnabled, setIsEnabled] = React.useState(true);
+  return (
+    <InputGroup label="Notifications">
+      <Toggle
+        checked={isEnabled}
+        label="Enable notifications"
+        onChange={() => setIsEnabled(!isEnabled)}
+      />
+      <Button
+        color="secondary"
+        label="Reset"
+        onClick={() => setIsEnabled(true)}
+        priority="outline"
+      />
+    </InputGroup>
+  );
+})
+```
 
 ## Invisible Label
 
