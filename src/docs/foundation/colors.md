@@ -93,6 +93,9 @@ Each feedback color has two sets of colors:
 - `feedback-<color>-text` for text and links. It needs more contrast than
   decorations, so it can be darker.
 
+The default `feedback-warning` is too light for a border on white, so warning
+borders of `Card`, `Modal` and outline `Button` use `feedback-warning-text`.
+
 Use the `on-*` color for text and icons placed on a feedback color, e.g.
 `feedback-on-success` on `feedback-success`.
 
