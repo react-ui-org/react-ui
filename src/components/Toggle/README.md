@@ -288,7 +288,9 @@ options. On top of that, the following options are available for Toggle.
 👉 `--rui-FormField--check__input--toggle__size` is not defined in the default
 theme. Until you define it, the input takes the size shared by all check fields,
 `--rui-FormField--check__input__size`. The width follows the height, so the
-toggle keeps its proportions whatever its size is.
+toggle keeps its proportions whatever its size is. Inside
+[InputGroup](/components/InputGroup), the input takes the height of the box
+fields of the group size regardless of its size custom properties.
 
 ### Theming the Required State
 

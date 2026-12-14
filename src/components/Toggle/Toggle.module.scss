@@ -63,6 +63,24 @@
         @include inline-field-layout.in-form-layout();
     }
 
+    // Groups
+    .isRootGrouped {
+        @include inline-field-elements.in-group-layout($type: toggle);
+    }
+
+    // Sizes in groups
+    .isRootSizeSmall {
+        @include inline-field-elements.in-group-size(small);
+    }
+
+    .isRootSizeMedium {
+        @include inline-field-elements.in-group-size(medium);
+    }
+
+    .isRootSizeLarge {
+        @include inline-field-elements.in-group-size(large);
+    }
+
     // Invisible label
     .field .label.isLabelHidden {
         @include inline-field-layout.hidden-label();

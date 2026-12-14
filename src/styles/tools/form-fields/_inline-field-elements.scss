@@ -11,7 +11,20 @@
 //    (see `settings/_form-fields.scss`).
 //
 // 5. Set the effective input size on the root of the field so that all its parts can use it.
+//
+// 6. Inside `InputGroup`, the input is as tall as box fields of the group size. The label is hidden,
+//    so there is nothing to center the input on. The input is as big as the other grouped elements,
+//    so no tap target is added.
+//
+// 7. Pull out the focused input from the group.
+//
+// 8. Like box fields, the checkbox takes the inner border radius of the group on the sides next to
+//    other inputs. The toggle keeps its own border radius so that it keeps its shape.
+//
+// 9. Use a block-level display mode to prevent extra white space below the field when it is wrapped in
+//    another element inside the group.
 
+@use "sass:map";
 @use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
 @use "../accessibility";
@@ -121,4 +134,43 @@
             grid-column-start: 2;
         }
     }
+}
+
+// 6.
+@mixin in-group-layout($type) {
+    display: flex; // 9.
+    min-height: 0;
+    padding-top: 0;
+
+    &::before {
+        content: none;
+    }
+
+    // 7.
+    &:focus-within {
+        isolation: isolate;
+        z-index: 1;
+    }
+
+    .input {
+        margin-top: 0;
+    }
+
+    // 8.
+    @if $type == "checkbox" {
+        &:not(:first-child) .input {
+            border-start-start-radius: var(--rui-local-inner-border-radius);
+            border-end-start-radius: var(--rui-local-inner-border-radius);
+        }
+
+        &:not(:last-child) .input {
+            border-start-end-radius: var(--rui-local-inner-border-radius);
+            border-end-end-radius: var(--rui-local-inner-border-radius);
+        }
+    }
+}
+
+// 6.
+@mixin in-group-size($size) {
+    --rui-local-check-input-size: #{map.get(map.get(theme.$box-sizes, $size), height)};
 }
