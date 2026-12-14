@@ -179,6 +179,50 @@ test.describe('Toggle', () => {
           });
         });
       });
+
+      test.describe('input size', () => {
+        [
+          {
+            expectedHeight: '20px',
+            expectedWidth: '40px',
+            name: 'takes the size shared by check fields and keeps proportions',
+            themeProperties: {
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+          {
+            expectedHeight: '30px',
+            expectedWidth: '60px',
+            name: 'takes its own size over the shared one and keeps proportions',
+            themeProperties: {
+              '--rui-FormField--check__input--toggle__size': '30px',
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+          {
+            expectedHeight: '20px',
+            expectedWidth: '50px',
+            name: 'takes width from aspect ratio',
+            themeProperties: {
+              '--rui-FormField--check__input--toggle__aspect-ratio': '2.5',
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+        ].forEach(({
+          expectedHeight,
+          expectedWidth,
+          name,
+          themeProperties,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('Toggle/ToggleForThemeTest', { themeProperties });
+            const input = component.getByRole('checkbox');
+
+            await expect(input).toHaveCSS('height', expectedHeight);
+            await expect(input).toHaveCSS('width', expectedWidth);
+          });
+        });
+      });
     });
 
     test.describe('functionality', () => {

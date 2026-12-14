@@ -182,6 +182,40 @@ test.describe('CheckboxField', () => {
           });
         });
       });
+
+      test.describe('input size', () => {
+        [
+          {
+            expectedSize: '20px',
+            name: 'takes the size shared by check fields',
+            themeProperties: {
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+          {
+            expectedSize: '30px',
+            name: 'takes its own size over the shared one',
+            themeProperties: {
+              '--rui-FormField--check__input--checkbox__size': '30px',
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+        ].forEach(({
+          expectedSize,
+          name,
+          themeProperties,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('CheckboxField/CheckboxFieldForThemeTest', {
+              themeProperties,
+            });
+            const input = component.getByRole('checkbox').first();
+
+            await expect(input).toHaveCSS('height', expectedSize);
+            await expect(input).toHaveCSS('width', expectedSize);
+          });
+        });
+      });
     });
 
     test.describe('functionality', () => {

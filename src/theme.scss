@@ -1035,8 +1035,8 @@
         --rui-FormField--check__input--checkbox--checked__background-image: #{svg.$checkbox-checked};
         --rui-FormField--check__input--radio__border-radius: 50%;
         --rui-FormField--check__input--radio--checked__background-image: #{svg.$radio-checked};
-        --rui-FormField--check__input--toggle__width: 2.25rem;
-        --rui-FormField--check__input--toggle__border-radius: 0.5625rem;
+        --rui-FormField--check__input--toggle__aspect-ratio: 2;
+        --rui-FormField--check__input--toggle__border-radius: calc(infinity * 1px);
         --rui-FormField--check__input--toggle__background-size: contain;
         --rui-FormField--check__input--toggle--default__background-image: #{svg.$toggle};
         --rui-FormField--check__input--toggle--default__background-position: left center;
