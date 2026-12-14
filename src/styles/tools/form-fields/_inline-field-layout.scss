@@ -10,11 +10,16 @@
 //
 // 4. Center the first line of the label on the input when the input is taller (see
 //    `settings/_form-fields.scss`).
+//
+// 5. Hide the label so that it takes up no space. Include the mixin with a selector that takes
+//    precedence over the label rules of the layouts above. Otherwise, the hidden label stays as wide
+//    as its text and keeps their margins and padding.
 
 @use "../../settings/forms";
 @use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
 @use "../../theme/typography";
+@use "../accessibility";
 @use "../breakpoint";
 
 @mixin root() {
@@ -108,4 +113,11 @@
             margin-right: 0;
         }
     }
+}
+
+// 5.
+@mixin hidden-label() {
+    @include accessibility.hide-text();
+
+    margin: 0;
 }

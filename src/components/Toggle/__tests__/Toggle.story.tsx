@@ -73,6 +73,16 @@ export const ToggleForThemeTest = ({
   </div>
 );
 
+export const ToggleInNarrowContainerForTest = (props: ToggleForTestProps) => (
+  <div style={{
+    overflow: 'auto',
+    width: '100px',
+  }}
+  >
+    <ToggleForTest {...props} />
+  </div>
+);
+
 export const ToggleForFormLayoutLabelWidthTests = () => (
   <FormLayout fieldLayout="horizontal" labelWidth="100px">
     <Toggle label={defaultLabel} />

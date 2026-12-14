@@ -71,6 +71,16 @@ export const CheckboxFieldForThemeTest = ({
   </div>
 );
 
+export const CheckboxFieldInNarrowContainerForTest = (props: CheckboxFieldForTestProps) => (
+  <div style={{
+    overflow: 'auto',
+    width: '100px',
+  }}
+  >
+    <CheckboxFieldForTest {...props} />
+  </div>
+);
+
 export const CheckboxForFormLayoutLabelWidthTests = () => (
   <FormLayout fieldLayout="horizontal" labelWidth="100px">
     <CheckboxField label={defaultLabel} />
