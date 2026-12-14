@@ -1,0 +1,83 @@
+// 1. Input `line-height` is specified in `rem` so inputs do not break when their font size gets
+//    changed later.
+//
+// 2. Check input and the first line of its label are centered on each other. The first row of a check
+//    field is as tall as the taller of the two, the other one is offset to the middle of the row.
+//
+// 3. Effective size of the check input, set on the root of the field by the `check-input-size()` mixin
+//    (see `tools/form-fields/_inline-field-elements.scss`). Toggle width follows its height so that
+//    the toggle keeps its proportions whatever sets the size.
+
+@use "sass:list";
+@use "sass:map";
+@use "../theme/form-fields" as theme;
+@use "../theme/typography";
+@use "../tools/spacing";
+
+$help-text-line-height: 1.2rem;
+
+$vertical-inner-gap: spacing.of(1);
+$vertical-inner-gap-large: spacing.of(2);
+$vertical-outer-spacing: spacing.of(2);
+
+$horizontal-inner-gap: spacing.of(2);
+$horizontal-outer-spacing: spacing.of(2);
+
+$box-input-font-family: typography.$font-family-base;
+$box-input-font-weight: map.get(typography.$font-weight-values, default);
+$box-input-line-height: 1.5rem; // 1.
+$box-field-caret-size: 2.25rem;
+$box-field-input-number-arrows-width: 1.5rem;
+$box-field-bottom-line-height: 2px;
+
+$inline-field-inner-gap: spacing.of(2);
+
+$check-input-local-size: var(--rui-local-check-input-size); // 3.
+$check-input-toggle-width: calc(#{$check-input-local-size} * #{theme.$check-input-toggle-aspect-ratio}); // 3.
+
+// 2.
+$check-label-line-height: calc(1rem * #{typography.$line-height-base});
+$check-row-height: max(#{$check-input-local-size}, #{$check-label-line-height});
+$check-input-offset: max(0px, (#{$check-label-line-height} - #{$check-input-local-size}) / 2);
+$check-label-offset: max(0px, (#{$check-input-local-size} - #{$check-label-line-height}) / 2);
+
+$themeable-variant-states: (
+    box: (
+        filled: (default, hover, focus, disabled),
+        outline: (default, hover, focus, disabled),
+    ),
+    check: (
+        default: (default, checked, disabled, checked-disabled),
+    ),
+    custom: (
+        default: (default, disabled),
+    ),
+    state: (
+        changed: (default, checked, disabled, checked-disabled),
+        invalid: (default, checked, disabled, checked-disabled),
+        valid: (default, checked, disabled, checked-disabled),
+        warning: (default, checked, disabled, checked-disabled),
+    ),
+);
+
+$themeable-surrounding-text-properties: (
+    surrounding-text-color,
+    label-color,
+    help-text-color,
+    validation-text-color,
+);
+
+$_themeable-default-and-disabled-properties:
+    list.join(
+        (color, border-color, background, check-background-color, box-shadow),
+        $themeable-surrounding-text-properties
+    );
+
+$themeable-state-properties: (
+    default: $_themeable-default-and-disabled-properties,
+    hover: (color, border-color, background, box-shadow),
+    focus: (color, border-color, background, check-background-color, box-shadow),
+    checked: (border-color, check-background-color),
+    disabled: $_themeable-default-and-disabled-properties,
+    checked-disabled: (border-color, check-background-color),
+);
