@@ -51,6 +51,11 @@ See the source of `.github/workflows` for details.
       `Bump version to <VERSION_NUMBER>` in `release/<VERSION_NUMBER>` branch,
       create a pull request, hold your breath, and—merge it.
 
+      Code owner review applies to the release pull request too. The person
+      releasing merges it on their own responsibility, using the bypass, once
+      all checks pass. Only do this if the pull request changes nothing but the
+      version.
+
 3. **Automatic:** once the release pull request from step 2.3 is merged, the
    following actions are triggered automatically:
 
