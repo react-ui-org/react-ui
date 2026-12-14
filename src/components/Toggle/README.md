@@ -276,13 +276,19 @@ options. On top of that, the following options are available for Toggle.
 
 | Custom Property                                                       | Description                                            |
 |-----------------------------------------------------------------------|--------------------------------------------------------|
-| `--rui-FormField--check__input--toggle__width`                        | Input width (height is shared with other check fields) |
+| `--rui-FormField--check__input--toggle__size`                         | Input height                                           |
+| `--rui-FormField--check__input--toggle__aspect-ratio`                 | Unitless ratio of input width to height, e.g. `2`      |
 | `--rui-FormField--check__input--toggle__border-radius`                | Input corner radius                                    |
 | `--rui-FormField--check__input--toggle__background-size`              | Input background size                                  |
 | `--rui-FormField--check__input--toggle--default__background-image`    | Background image of unchecked input                    |
 | `--rui-FormField--check__input--toggle--default__background-position` | Background position of unchecked input                 |
 | `--rui-FormField--check__input--toggle--checked__background-image`    | Background image of checked input                      |
 | `--rui-FormField--check__input--toggle--checked__background-position` | Background position of checked input                   |
+
+👉 `--rui-FormField--check__input--toggle__size` is not defined in the default
+theme. Until you define it, the input takes the size shared by all check fields,
+`--rui-FormField--check__input__size`. The width follows the height, so the
+toggle keeps its proportions whatever its size is.
 
 ### Theming the Required State
 

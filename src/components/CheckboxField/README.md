@@ -303,8 +303,13 @@ options. On top of that, the following options are available for CheckboxField.
 
 | Custom Property                                                      | Description                                  |
 |----------------------------------------------------------------------|----------------------------------------------|
+| `--rui-FormField--check__input--checkbox__size`                      | Input size                                   |
 | `--rui-FormField--check__input--checkbox__border-radius`             | Input corner radius                          |
 | `--rui-FormField--check__input--checkbox--checked__background-image` | Background image of checked input            |
+
+👉 `--rui-FormField--check__input--checkbox__size` is not defined in the default
+theme. Until you define it, the input takes the size shared by all check fields,
+`--rui-FormField--check__input__size`.
 
 ### Theming the Required State
 

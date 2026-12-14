@@ -8,6 +8,7 @@
     // Foundation
     .root {
         @include foundation.root();
+        @include inline-field-elements.check-input-size($type: checkbox);
         @include inline-field-layout.root();
         @include inline-field-elements.min-tap-target($type: checkbox);
         @include variants.visual(check);

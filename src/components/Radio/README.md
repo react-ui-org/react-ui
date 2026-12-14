@@ -419,8 +419,13 @@ options. On top of that, the following options are available for Radio.
 
 | Custom Property                                                    | Description                                      |
 |--------------------------------------------------------------------|--------------------------------------------------|
+| `--rui-FormField--check__input--radio__size`                       | Input size                                       |
 | `--rui-FormField--check__input--radio__border-radius`              | Input corner radius                              |
 | `--rui-FormField--check__input--radio--checked__background-image`  | Checked input background image (inline, URL, …)  |
+
+👉 `--rui-FormField--check__input--radio__size` is not defined in the default
+theme. Until you define it, the input takes the size shared by all check fields,
+`--rui-FormField--check__input__size`.
 
 ### Theming the Required State
 

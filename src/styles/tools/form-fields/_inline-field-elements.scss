@@ -9,18 +9,35 @@
 //
 // 4. Center the input on the first line of the label, or the other way round when the input is taller
 //    (see `settings/_form-fields.scss`).
+//
+// 5. Set the effective input size on the root of the field so that all its parts can use it.
 
 @use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
 @use "../accessibility";
 @use "../transition";
 
+// 5.
+@mixin check-input-size($type) {
+    @if $type == "checkbox" {
+        --rui-local-check-input-size: #{theme.$check-input-checkbox-size};
+    }
+
+    @if $type == "radio" {
+        --rui-local-check-input-size: #{theme.$check-input-radio-size};
+    }
+
+    @if $type == "toggle" {
+        --rui-local-check-input-size: #{theme.$check-input-toggle-size};
+    }
+}
+
 @mixin check-input($type) {
     @include transition.add((background-color, background-position, box-shadow));
 
     appearance: none;
-    width: theme.$check-input-size;
-    height: theme.$check-input-size;
+    width: settings.$check-input-local-size;
+    height: settings.$check-input-local-size;
     margin-top: settings.$check-input-offset; // 4.
     border: theme.$check-input-border-width solid var(--rui-local-border-color);
     background-position: center;
@@ -51,7 +68,7 @@
     }
 
     @if $type == "toggle" {
-        width: theme.$check-input-toggle-width;
+        width: settings.$check-input-toggle-width;
         border-radius: theme.$check-input-toggle-border-radius;
         background-image: theme.$check-input-toggle-default-background-image;
         background-position: theme.$check-input-toggle-default-background-position;
@@ -66,10 +83,10 @@
 
 // 2.
 @mixin min-tap-target($type) {
-    $input-width: theme.$check-input-size;
+    $input-width: settings.$check-input-local-size;
 
     @if $type == "toggle" {
-        $input-width: theme.$check-input-toggle-width;
+        $input-width: settings.$check-input-toggle-width;
     }
 
     $tap-target-offset: calc((#{$input-width} - #{theme.$check-tap-target-size}) / 2);

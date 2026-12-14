@@ -8,6 +8,8 @@
 //    size specified therefore its label should have no padding at the top.
 //
 // 2. Validation text looks like help text unless its own custom properties are defined.
+//
+// 3. Each check field takes the shared input size unless its own custom property is defined.
 
 // Forms fields: common properties
 $label-color: var(--rui-FormField__label__color);
@@ -104,11 +106,14 @@ $check-input-focus-box-shadow: var(--rui-FormField--check__input--focus__box-sha
 $check-tap-target-size: var(--rui-FormField--check__tap-target-size);
 
 // Form fields: check fields, component specific
+$check-input-checkbox-size: var(--rui-FormField--check__input--checkbox__size, #{$check-input-size}); // 3.
 $check-input-checkbox-border-radius: var(--rui-FormField--check__input--checkbox__border-radius);
 $check-input-checkbox-checked-background-image: var(--rui-FormField--check__input--checkbox--checked__background-image);
+$check-input-radio-size: var(--rui-FormField--check__input--radio__size, #{$check-input-size}); // 3.
 $check-input-radio-border-radius: var(--rui-FormField--check__input--radio__border-radius);
 $check-input-radio-checked-background-image: var(--rui-FormField--check__input--radio--checked__background-image);
-$check-input-toggle-width: var(--rui-FormField--check__input--toggle__width);
+$check-input-toggle-size: var(--rui-FormField--check__input--toggle__size, #{$check-input-size}); // 3.
+$check-input-toggle-aspect-ratio: var(--rui-FormField--check__input--toggle__aspect-ratio);
 $check-input-toggle-border-radius: var(--rui-FormField--check__input--toggle__border-radius);
 $check-input-toggle-background-size: var(--rui-FormField--check__input--toggle__background-size);
 $check-input-toggle-default-background-image: var(--rui-FormField--check__input--toggle--default__background-image);

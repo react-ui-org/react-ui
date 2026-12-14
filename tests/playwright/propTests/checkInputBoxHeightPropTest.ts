@@ -9,7 +9,6 @@ export const checkInputBoxHeightPropTest: PropTests = [
     name: 'themeProperties:object=checkInputBoxHeight',
     props: {
       themeProperties: {
-        '--rui-FormField--check__input--toggle__width': 'calc(2 * var(--rui-FormField--box--medium__height))',
         '--rui-FormField--check__input__size': 'var(--rui-FormField--box--medium__height)',
       },
     },
@@ -25,7 +24,6 @@ export const checkInputLargeBoxHeightPropTest: PropTests = [
     name: 'themeProperties:object=checkInputLargeBoxHeight',
     props: {
       themeProperties: {
-        '--rui-FormField--check__input--toggle__width': 'calc(2 * var(--rui-FormField--box--large__height))',
         '--rui-FormField--check__input__size': 'var(--rui-FormField--box--large__height)',
       },
     },
