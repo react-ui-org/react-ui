@@ -223,6 +223,20 @@ test.describe('Toggle', () => {
           });
         });
       });
+
+      test('hidden label takes up no space', async ({ mount }) => {
+        const longLabel = 'A label much longer than the container of the field';
+        const component = await mount('Toggle/ToggleInNarrowContainerForTest', {
+          isLabelVisible: false,
+          label: longLabel,
+        });
+
+        await expect(component.getByRole('checkbox', {
+          exact: true,
+          name: longLabel,
+        })).toBeAttached();
+        expect(await component.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+      });
     });
 
     test.describe('functionality', () => {

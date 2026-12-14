@@ -2,7 +2,6 @@
 @use "../../styles/tools/form-fields/inline-field-elements";
 @use "../../styles/tools/form-fields/inline-field-layout";
 @use "../../styles/tools/form-fields/variants";
-@use "../../styles/tools/accessibility";
 
 @layer components.toggle {
     // Foundation
@@ -55,11 +54,6 @@
         @include variants.state(warning);
     }
 
-    // Invisible label
-    .isLabelHidden {
-        @include accessibility.hide-text();
-    }
-
     // Layouts
     .hasRootLabelBefore {
         @include inline-field-layout.has-label-before();
@@ -67,5 +61,10 @@
 
     .isRootInFormLayout {
         @include inline-field-layout.in-form-layout();
+    }
+
+    // Invisible label
+    .field .label.isLabelHidden {
+        @include inline-field-layout.hidden-label();
     }
 }
