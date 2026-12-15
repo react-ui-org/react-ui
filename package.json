@@ -64,8 +64,11 @@
     "copy": "npm run copy:css && npm run copy:js",
     "copy:css": "cp src/docs/_assets/generated/react-ui.css dist && cp src/docs/_assets/generated/react-ui.development.css dist",
     "copy:js": "cp src/docs/_assets/generated/react-ui.js dist && cp src/docs/_assets/generated/react-ui.development.js dist",
-    "lint": "npm run lint:stylelint && npm run lint:eslint && npm run lint:types && npm run lint:markdownlint",
+    "lint": "npm run lint:stylelint && npm run lint:eslint && npm run lint:types && npm run lint:markdownlint && npm run lint:markdown-link-check",
     "lint:eslint": "eslint",
+    "lint:markdown-link-check": "npm run lint:markdown-link-check:internal && npm run lint:markdown-link-check:external",
+    "lint:markdown-link-check:external": "files=$(git ls-files '*.md') && markdown-link-check --config .markdown-link-check-external.json --quiet $files",
+    "lint:markdown-link-check:internal": "files=$(git ls-files '*.md') && markdown-link-check --config .markdown-link-check-internal.json --quiet $files",
     "lint:markdownlint": "markdownlint-cli2",
     "lint:stylelint": "stylelint \"{src,tests}/**/*.{css,scss}\" --ignore-path .gitignore",
     "lint:types": "tsc --noEmit",
@@ -117,6 +120,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.5.2",
     "jest-fail-on-console": "^3.3.4",
+    "markdown-link-check": "^3.15.0",
     "markdownlint-cli2": "^0.24.1",
     "mini-css-extract-plugin": "^2.10.2",
     "postcss": "^8.5.33",
@@ -137,6 +141,7 @@
   "overrides": {
     "babel-preset-current-node-syntax": {
       "@babel/core": "$@babel/core"
-    }
+    },
+    "css-what": "^8.1.0"
   }
 }

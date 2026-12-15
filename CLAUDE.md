@@ -33,6 +33,7 @@ Run these inside the `devcontainer` (from the host, prefix with
 | Run ESLint                        | `npm run lint:eslint`                                    |
 | Run Stylelint                     | `npm run lint:stylelint`                                 |
 | Run Markdownlint                  | `npm run lint:markdownlint`                              |
+| Run Markdown link check           | `npm run lint:markdown-link-check`                       |
 | Run type check                    | `npm run lint:types`                                     |
 | Run unit tests                    | `npm run test:jest`                                      |
 | Run a single unit test file       | `npm run test:jest -- <file>`                            |
@@ -47,8 +48,8 @@ Run these inside the `devcontainer` (from the host, prefix with
 
 Notes:
 
-* `npm run lint` runs all linters (ESLint, Stylelint, Markdownlint, type check).
-  There is no `npm test` script.
+* `npm run lint` runs all linters (ESLint, Stylelint, Markdownlint, Markdown link
+  check, type check). There is no `npm test` script.
 * `npm run lint:eslint` lints the paths listed in the `app/lint-scope` block of
   `eslint.config.mjs`.
 * The lint / Jest / Playwright commands are the same gates CI runs

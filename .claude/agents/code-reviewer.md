@@ -89,9 +89,9 @@ Easy-to-miss invariants beyond the generic checks above:
 * **CI gate** ([CLAUDE.md](../../CLAUDE.md#commands)): CI runs `lint`,
   `test:jest` and `test:playwright`
   ([.github/workflows/](../../.github/workflows/)). `npm run lint` covers
-  `lint:eslint`, `lint:stylelint`, `lint:markdownlint` and `lint:types`; the
-  tests run separately. `npm run lint:eslint` covers `src` and `tests`.
-  Remind the author to run them.
+  `lint:eslint`, `lint:stylelint`, `lint:markdownlint`,
+  `lint:markdown-link-check` and `lint:types`; the tests run separately.
+  `npm run lint:eslint` covers `src` and `tests`. Remind the author to run them.
 * **Component layout** ([frontend.md](../rules/frontend.md)): every component
   folder has the `.tsx` + `.types.ts` + `index.ts` barrel + `*.module.scss` + `_settings`/
   `_theme`/`_tools` SCSS partials + `README.md` + `__tests__/`. Props are
