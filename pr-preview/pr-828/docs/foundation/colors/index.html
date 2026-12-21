@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
   <link rel="preconnect" href="https://unpkg.com" />
 
@@ -54,7 +54,7 @@
     
       <link rel="stylesheet" href="../../_assets/generated/docs-custom-properties.development.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3365,6 +3365,12 @@ warning, and red means danger or error. Two more colors are informative:</p>
   e.g. an operation in progress or a missing resource.</li>
 <li><code>help</code>: guidance on using the UI, e.g. tips, hints and explanations.</li>
 </ul>
+<p>Each feedback color has two sets of colors:</p>
+<ul>
+<li><code>feedback-&lt;color&gt;</code> for decorations, such as borders and filled backgrounds,</li>
+<li><code>feedback-&lt;color&gt;-text</code> for text and links. It needs more contrast than
+  decorations, so it can be darker.</li>
+</ul>
 <p>Use the <code>on-*</code> color for text and icons placed on a feedback color, e.g.
 <code>feedback-on-success</code> on <code>feedback-success</code>.</p>
 <div>
@@ -3374,10 +3380,20 @@ warning, and red means danger or error. Two more colors are informative:</p>
   <rui-swatch color="feedback-on-success"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-success-text"></rui-swatch>
+  <rui-swatch color="feedback-success-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-success-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-warning"></rui-swatch>
   <rui-swatch color="feedback-warning-hover"></rui-swatch>
   <rui-swatch color="feedback-warning-active"></rui-swatch>
   <rui-swatch color="feedback-on-warning"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="feedback-warning-text"></rui-swatch>
+  <rui-swatch color="feedback-warning-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-warning-text-active"></rui-swatch>
 </div>
 <div>
   <rui-swatch color="feedback-danger"></rui-swatch>
@@ -3386,16 +3402,31 @@ warning, and red means danger or error. Two more colors are informative:</p>
   <rui-swatch color="feedback-on-danger"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-danger-text"></rui-swatch>
+  <rui-swatch color="feedback-danger-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-danger-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-help"></rui-swatch>
   <rui-swatch color="feedback-help-hover"></rui-swatch>
   <rui-swatch color="feedback-help-active"></rui-swatch>
   <rui-swatch color="feedback-on-help"></rui-swatch>
 </div>
 <div>
+  <rui-swatch color="feedback-help-text"></rui-swatch>
+  <rui-swatch color="feedback-help-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-help-text-active"></rui-swatch>
+</div>
+<div>
   <rui-swatch color="feedback-info"></rui-swatch>
   <rui-swatch color="feedback-info-hover"></rui-swatch>
   <rui-swatch color="feedback-info-active"></rui-swatch>
   <rui-swatch color="feedback-on-info"></rui-swatch>
+</div>
+<div>
+  <rui-swatch color="feedback-info-text"></rui-swatch>
+  <rui-swatch color="feedback-info-text-hover"></rui-swatch>
+  <rui-swatch color="feedback-info-text-active"></rui-swatch>
 </div>
 
 <h2 id="state-colors">State Colors</h2>
@@ -3414,6 +3445,8 @@ of its own.</p>
 </ul>
 <p>Use the <code>on-*</code> color for text and icons placed on a state color, e.g.
 <code>state-on-valid</code> on <code>state-valid</code>.</p>
+<p>👉 In form fields in the <code>warning</code> state, the label, help text, and validation
+text use <code>state-warning-text-active</code>. Links use <code>state-warning-text</code>.</p>
 <div>
   <rui-swatch color="state-valid"></rui-swatch>
   <rui-swatch color="state-valid-hover"></rui-swatch>
@@ -3694,6 +3727,8 @@ when its <code>state</code> prop is not specified.</p>
         <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
       
         <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+      
+        <script src="../../_assets/js/reactJsxRuntime.js"></script>
       
         <script src="https://unpkg.com/@floating-ui/core@1.0.0/dist/floating-ui.core.umd.min.js"></script>
       

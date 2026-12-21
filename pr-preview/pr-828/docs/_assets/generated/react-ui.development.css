@@ -99,22 +99,37 @@
     --rui-color-feedback-success: #28a745;
     --rui-color-feedback-success-hover: rgb(14.1176470588%, 58.9411764706%, 24.3529411765%);
     --rui-color-feedback-success-active: rgb(12.5490196078%, 52.3921568627%, 21.6470588235%);
+    --rui-color-feedback-success-text: var(--rui-color-feedback-success);
+    --rui-color-feedback-success-text-hover: var(--rui-color-feedback-success-hover);
+    --rui-color-feedback-success-text-active: var(--rui-color-feedback-success-active);
     --rui-color-feedback-on-success: #fff;
     --rui-color-feedback-warning: #ffc107;
     --rui-color-feedback-warning-hover: rgb(90%, 68.1176470588%, 2.4705882353%);
     --rui-color-feedback-warning-active: rgb(80%, 60.5490196078%, 2.1960784314%);
+    --rui-color-feedback-warning-text: var(--rui-color-feedback-warning);
+    --rui-color-feedback-warning-text-hover: var(--rui-color-feedback-warning-hover);
+    --rui-color-feedback-warning-text-active: var(--rui-color-feedback-warning-active);
     --rui-color-feedback-on-warning: #000;
     --rui-color-feedback-danger: #dc3545;
     --rui-color-feedback-danger-hover: rgb(77.6470588235%, 18.7058823529%, 24.3529411765%);
     --rui-color-feedback-danger-active: rgb(69.0196078431%, 16.6274509804%, 21.6470588235%);
+    --rui-color-feedback-danger-text: var(--rui-color-feedback-danger);
+    --rui-color-feedback-danger-text-hover: var(--rui-color-feedback-danger-hover);
+    --rui-color-feedback-danger-text-active: var(--rui-color-feedback-danger-active);
     --rui-color-feedback-on-danger: #fff;
     --rui-color-feedback-help: #6610f2;
     --rui-color-feedback-help-hover: rgb(36%, 5.6470588235%, 85.4117647059%);
     --rui-color-feedback-help-active: rgb(32%, 5.0196078431%, 75.9215686275%);
+    --rui-color-feedback-help-text: var(--rui-color-feedback-help);
+    --rui-color-feedback-help-text-hover: var(--rui-color-feedback-help-hover);
+    --rui-color-feedback-help-text-active: var(--rui-color-feedback-help-active);
     --rui-color-feedback-on-help: #fff;
     --rui-color-feedback-info: #007bff;
     --rui-color-feedback-info-hover: rgb(0%, 43.4117647059%, 90%);
     --rui-color-feedback-info-active: rgb(0%, 38.5882352941%, 80%);
+    --rui-color-feedback-info-text: var(--rui-color-feedback-info);
+    --rui-color-feedback-info-text-hover: var(--rui-color-feedback-info-hover);
+    --rui-color-feedback-info-text-active: var(--rui-color-feedback-info-active);
     --rui-color-feedback-on-info: #fff;
     --rui-color-state-valid: #2f9e44;
     --rui-color-state-valid-hover: rgb(16.5882352941%, 55.7647058824%, 24%);
@@ -194,19 +209,19 @@
     --rui-Alert__emphasis__font-weight: var(--rui-font-weight-bold);
     --rui-Alert__stripe__width: var(--rui-dimension-border-width-1);
     --rui-Alert--success__color: var(--rui-color-text-primary);
-    --rui-Alert--success__foreground-color: var(--rui-color-feedback-success);
+    --rui-Alert--success__foreground-color: var(--rui-color-feedback-success-text);
     --rui-Alert--success__background-color: var(--rui-color-background-success);
     --rui-Alert--warning__color: var(--rui-color-text-primary);
-    --rui-Alert--warning__foreground-color: var(--rui-color-feedback-warning);
+    --rui-Alert--warning__foreground-color: var(--rui-color-feedback-warning-text);
     --rui-Alert--warning__background-color: var(--rui-color-background-warning);
     --rui-Alert--danger__color: var(--rui-color-text-primary);
-    --rui-Alert--danger__foreground-color: var(--rui-color-feedback-danger);
+    --rui-Alert--danger__foreground-color: var(--rui-color-feedback-danger-text);
     --rui-Alert--danger__background-color: var(--rui-color-background-danger);
     --rui-Alert--info__color: var(--rui-color-text-primary);
-    --rui-Alert--info__foreground-color: var(--rui-color-feedback-info);
+    --rui-Alert--info__foreground-color: var(--rui-color-feedback-info-text);
     --rui-Alert--info__background-color: var(--rui-color-background-info);
     --rui-Alert--help__color: var(--rui-color-text-primary);
-    --rui-Alert--help__foreground-color: var(--rui-color-feedback-help);
+    --rui-Alert--help__foreground-color: var(--rui-color-feedback-help-text);
     --rui-Alert--help__background-color: var(--rui-color-background-help);
     --rui-Alert--light__color: var(--rui-color-neutral-on-light);
     --rui-Alert--light__foreground-color: var(--rui-color-neutral-on-light);
@@ -236,11 +251,11 @@
     --rui-Badge--filled--state-warning__background-color: var(--rui-color-state-warning);
     --rui-Badge--filled--state-changed__color: var(--rui-color-state-on-changed);
     --rui-Badge--filled--state-changed__background-color: var(--rui-color-state-changed);
-    --rui-Badge--outline--success__color: var(--rui-color-feedback-success);
-    --rui-Badge--outline--warning__color: var(--rui-color-feedback-warning);
-    --rui-Badge--outline--danger__color: var(--rui-color-feedback-danger);
-    --rui-Badge--outline--help__color: var(--rui-color-feedback-help);
-    --rui-Badge--outline--info__color: var(--rui-color-feedback-info);
+    --rui-Badge--outline--success__color: var(--rui-color-feedback-success-text);
+    --rui-Badge--outline--warning__color: var(--rui-color-feedback-warning-text);
+    --rui-Badge--outline--danger__color: var(--rui-color-feedback-danger-text);
+    --rui-Badge--outline--help__color: var(--rui-color-feedback-help-text);
+    --rui-Badge--outline--info__color: var(--rui-color-feedback-info-text);
     --rui-Badge--outline--light__color: var(--rui-color-neutral-light);
     --rui-Badge--outline--dark__color: var(--rui-color-neutral-dark);
     --rui-Badge--outline--state-valid__color: var(--rui-color-state-valid-text);
@@ -403,7 +418,7 @@
     --rui-Button--outline--selected--active__color: var(--rui-color-action-on-selected);
     --rui-Button--outline--selected--active__border-color: var(--rui-color-action-selected-active);
     --rui-Button--outline--selected--active__background: var(--rui-color-action-selected-active);
-    --rui-Button--outline--success--default__color: var(--rui-color-feedback-success);
+    --rui-Button--outline--success--default__color: var(--rui-color-feedback-success-text);
     --rui-Button--outline--success--default__border-color: var(--rui-color-feedback-success);
     --rui-Button--outline--success--default__background: transparent;
     --rui-Button--outline--success--hover__color: var(--rui-color-feedback-on-success);
@@ -412,7 +427,7 @@
     --rui-Button--outline--success--active__color: var(--rui-color-feedback-on-success);
     --rui-Button--outline--success--active__border-color: var(--rui-color-feedback-success-active);
     --rui-Button--outline--success--active__background: var(--rui-color-feedback-success-active);
-    --rui-Button--outline--warning--default__color: var(--rui-color-feedback-warning);
+    --rui-Button--outline--warning--default__color: var(--rui-color-feedback-warning-text);
     --rui-Button--outline--warning--default__border-color: var(--rui-color-feedback-warning);
     --rui-Button--outline--warning--default__background: transparent;
     --rui-Button--outline--warning--hover__color: var(--rui-color-feedback-on-warning);
@@ -421,7 +436,7 @@
     --rui-Button--outline--warning--active__color: var(--rui-color-feedback-on-warning);
     --rui-Button--outline--warning--active__border-color: var(--rui-color-feedback-warning-active);
     --rui-Button--outline--warning--active__background: var(--rui-color-feedback-warning-active);
-    --rui-Button--outline--danger--default__color: var(--rui-color-feedback-danger);
+    --rui-Button--outline--danger--default__color: var(--rui-color-feedback-danger-text);
     --rui-Button--outline--danger--default__border-color: var(--rui-color-feedback-danger);
     --rui-Button--outline--danger--default__background: transparent;
     --rui-Button--outline--danger--hover__color: var(--rui-color-feedback-on-danger);
@@ -430,7 +445,7 @@
     --rui-Button--outline--danger--active__color: var(--rui-color-feedback-on-danger);
     --rui-Button--outline--danger--active__border-color: var(--rui-color-feedback-danger-active);
     --rui-Button--outline--danger--active__background: var(--rui-color-feedback-danger-active);
-    --rui-Button--outline--help--default__color: var(--rui-color-feedback-help);
+    --rui-Button--outline--help--default__color: var(--rui-color-feedback-help-text);
     --rui-Button--outline--help--default__border-color: var(--rui-color-feedback-help);
     --rui-Button--outline--help--default__background: transparent;
     --rui-Button--outline--help--hover__color: var(--rui-color-feedback-on-help);
@@ -439,7 +454,7 @@
     --rui-Button--outline--help--active__color: var(--rui-color-feedback-on-help);
     --rui-Button--outline--help--active__border-color: var(--rui-color-feedback-help-active);
     --rui-Button--outline--help--active__background: var(--rui-color-feedback-help-active);
-    --rui-Button--outline--info--default__color: var(--rui-color-feedback-info);
+    --rui-Button--outline--info--default__color: var(--rui-color-feedback-info-text);
     --rui-Button--outline--info--default__border-color: var(--rui-color-feedback-info);
     --rui-Button--outline--info--default__background: transparent;
     --rui-Button--outline--info--hover__color: var(--rui-color-feedback-on-info);
@@ -484,35 +499,35 @@
     --rui-Button--flat--selected--hover__background: var(--rui-color-background-selected);
     --rui-Button--flat--selected--active__color: var(--rui-color-action-selected-active);
     --rui-Button--flat--selected--active__background: var(--rui-color-background-selected);
-    --rui-Button--flat--success--default__color: var(--rui-color-feedback-success);
+    --rui-Button--flat--success--default__color: var(--rui-color-feedback-success-text);
     --rui-Button--flat--success--default__background: transparent;
-    --rui-Button--flat--success--hover__color: var(--rui-color-feedback-success-hover);
+    --rui-Button--flat--success--hover__color: var(--rui-color-feedback-success-text-hover);
     --rui-Button--flat--success--hover__background: var(--rui-color-background-success);
-    --rui-Button--flat--success--active__color: var(--rui-color-feedback-success-active);
+    --rui-Button--flat--success--active__color: var(--rui-color-feedback-success-text-active);
     --rui-Button--flat--success--active__background: var(--rui-color-background-success);
-    --rui-Button--flat--warning--default__color: var(--rui-color-feedback-warning);
+    --rui-Button--flat--warning--default__color: var(--rui-color-feedback-warning-text);
     --rui-Button--flat--warning--default__background: transparent;
-    --rui-Button--flat--warning--hover__color: var(--rui-color-feedback-warning-hover);
+    --rui-Button--flat--warning--hover__color: var(--rui-color-feedback-warning-text-hover);
     --rui-Button--flat--warning--hover__background: var(--rui-color-background-warning);
-    --rui-Button--flat--warning--active__color: var(--rui-color-feedback-warning-active);
+    --rui-Button--flat--warning--active__color: var(--rui-color-feedback-warning-text-active);
     --rui-Button--flat--warning--active__background: var(--rui-color-background-warning);
-    --rui-Button--flat--danger--default__color: var(--rui-color-feedback-danger);
+    --rui-Button--flat--danger--default__color: var(--rui-color-feedback-danger-text);
     --rui-Button--flat--danger--default__background: transparent;
-    --rui-Button--flat--danger--hover__color: var(--rui-color-feedback-danger-hover);
+    --rui-Button--flat--danger--hover__color: var(--rui-color-feedback-danger-text-hover);
     --rui-Button--flat--danger--hover__background: var(--rui-color-background-danger);
-    --rui-Button--flat--danger--active__color: var(--rui-color-feedback-danger-active);
+    --rui-Button--flat--danger--active__color: var(--rui-color-feedback-danger-text-active);
     --rui-Button--flat--danger--active__background: var(--rui-color-background-danger);
-    --rui-Button--flat--help--default__color: var(--rui-color-feedback-help);
+    --rui-Button--flat--help--default__color: var(--rui-color-feedback-help-text);
     --rui-Button--flat--help--default__background: transparent;
-    --rui-Button--flat--help--hover__color: var(--rui-color-feedback-help-hover);
+    --rui-Button--flat--help--hover__color: var(--rui-color-feedback-help-text-hover);
     --rui-Button--flat--help--hover__background: var(--rui-color-background-help);
-    --rui-Button--flat--help--active__color: var(--rui-color-feedback-help-active);
+    --rui-Button--flat--help--active__color: var(--rui-color-feedback-help-text-active);
     --rui-Button--flat--help--active__background: var(--rui-color-background-help);
-    --rui-Button--flat--info--default__color: var(--rui-color-feedback-info);
+    --rui-Button--flat--info--default__color: var(--rui-color-feedback-info-text);
     --rui-Button--flat--info--default__background: transparent;
-    --rui-Button--flat--info--hover__color: var(--rui-color-feedback-info-hover);
+    --rui-Button--flat--info--hover__color: var(--rui-color-feedback-info-text-hover);
     --rui-Button--flat--info--hover__background: var(--rui-color-background-info);
-    --rui-Button--flat--info--active__color: var(--rui-color-feedback-info-active);
+    --rui-Button--flat--info--active__color: var(--rui-color-feedback-info-text-active);
     --rui-Button--flat--info--active__background: var(--rui-color-background-info);
     --rui-Button--flat--light--default__color: var(--rui-color-neutral-light);
     --rui-Button--flat--light--default__background: transparent;
@@ -1555,19 +1570,19 @@
     color: var(--rui-color-text-secondary-disabled) !important;
   }
   .text-success {
-    color: var(--rui-color-feedback-success) !important;
+    color: var(--rui-color-feedback-success-text) !important;
   }
   .text-warning {
-    color: var(--rui-color-feedback-warning) !important;
+    color: var(--rui-color-feedback-warning-text) !important;
   }
   .text-danger {
-    color: var(--rui-color-feedback-danger) !important;
+    color: var(--rui-color-feedback-danger-text) !important;
   }
   .text-help {
-    color: var(--rui-color-feedback-help) !important;
+    color: var(--rui-color-feedback-help-text) !important;
   }
   .text-info {
-    color: var(--rui-color-feedback-info) !important;
+    color: var(--rui-color-feedback-info-text) !important;
   }
   .text-state-valid {
     color: var(--rui-color-state-valid-text) !important;
@@ -3601,9 +3616,9 @@
             --rui-Alert--success__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-success);
-    --rui-local-link-color-hover: var(--rui-color-feedback-success-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-success-active);
+    --rui-local-link-color: var(--rui-color-feedback-success-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-success-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-success-text-active);
   }
   .Alert-module__isRootColorWarning__Tv1F5qUb {
     --rui-local-color:
@@ -3621,9 +3636,9 @@
             --rui-Alert--warning__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-warning);
-    --rui-local-link-color-hover: var(--rui-color-feedback-warning-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-warning-active);
+    --rui-local-link-color: var(--rui-color-feedback-warning-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-warning-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-warning-text-active);
   }
   .Alert-module__isRootColorDanger__vSuahf3N {
     --rui-local-color:
@@ -3641,9 +3656,9 @@
             --rui-Alert--danger__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-danger);
-    --rui-local-link-color-hover: var(--rui-color-feedback-danger-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-danger-active);
+    --rui-local-link-color: var(--rui-color-feedback-danger-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-danger-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-danger-text-active);
   }
   .Alert-module__isRootColorInfo__CydUTawd {
     --rui-local-color:
@@ -3661,9 +3676,9 @@
             --rui-Alert--info__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-info);
-    --rui-local-link-color-hover: var(--rui-color-feedback-info-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-info-active);
+    --rui-local-link-color: var(--rui-color-feedback-info-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-info-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-info-text-active);
   }
   .Alert-module__isRootColorHelp__ftSYT6_4 {
     --rui-local-color:
@@ -3681,9 +3696,9 @@
             --rui-Alert--help__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-help);
-    --rui-local-link-color-hover: var(--rui-color-feedback-help-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-help-active);
+    --rui-local-link-color: var(--rui-color-feedback-help-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-help-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-help-text-active);
   }
 }
 /*!*****************************************************************************************************************************************************************************************************************************************!*\
@@ -6307,9 +6322,9 @@
             --rui-Card--success__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-success);
-    --rui-local-link-color-hover: var(--rui-color-feedback-success-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-success-active);
+    --rui-local-link-color: var(--rui-color-feedback-success-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-success-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-success-text-active);
   }
   .Card-module__isRootColorWarning__Dqf8jQFM {
     --rui-local-color:
@@ -6327,9 +6342,9 @@
             --rui-Card--warning__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-warning);
-    --rui-local-link-color-hover: var(--rui-color-feedback-warning-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-warning-active);
+    --rui-local-link-color: var(--rui-color-feedback-warning-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-warning-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-warning-text-active);
   }
   .Card-module__isRootColorDanger__NJZCO0YY {
     --rui-local-color:
@@ -6347,9 +6362,9 @@
             --rui-Card--danger__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-danger);
-    --rui-local-link-color-hover: var(--rui-color-feedback-danger-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-danger-active);
+    --rui-local-link-color: var(--rui-color-feedback-danger-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-danger-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-danger-text-active);
   }
   .Card-module__isRootColorInfo__xdYwYAWt {
     --rui-local-color:
@@ -6367,9 +6382,9 @@
             --rui-Card--info__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-info);
-    --rui-local-link-color-hover: var(--rui-color-feedback-info-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-info-active);
+    --rui-local-link-color: var(--rui-color-feedback-info-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-info-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-info-text-active);
   }
   .Card-module__isRootColorHelp__lc5Omloh {
     --rui-local-color:
@@ -6387,9 +6402,9 @@
             --rui-Card--help__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-feedback-help);
-    --rui-local-link-color-hover: var(--rui-color-feedback-help-hover);
-    --rui-local-link-color-active: var(--rui-color-feedback-help-active);
+    --rui-local-link-color: var(--rui-color-feedback-help-text);
+    --rui-local-link-color-hover: var(--rui-color-feedback-help-text-hover);
+    --rui-local-link-color-active: var(--rui-color-feedback-help-text-active);
   }
   .Card-module__isRootStateValid__u9qurksm {
     --rui-local-color:
@@ -6407,9 +6422,9 @@
             --rui-Card--state-valid__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-state-valid);
-    --rui-local-link-color-hover: var(--rui-color-state-valid-hover);
-    --rui-local-link-color-active: var(--rui-color-state-valid-active);
+    --rui-local-link-color: var(--rui-color-state-valid-text);
+    --rui-local-link-color-hover: var(--rui-color-state-valid-text-hover);
+    --rui-local-link-color-active: var(--rui-color-state-valid-text-active);
   }
   .Card-module__isRootStateInvalid__AtKP71bh {
     --rui-local-color:
@@ -6427,9 +6442,9 @@
             --rui-Card--state-invalid__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-state-invalid);
-    --rui-local-link-color-hover: var(--rui-color-state-invalid-hover);
-    --rui-local-link-color-active: var(--rui-color-state-invalid-active);
+    --rui-local-link-color: var(--rui-color-state-invalid-text);
+    --rui-local-link-color-hover: var(--rui-color-state-invalid-text-hover);
+    --rui-local-link-color-active: var(--rui-color-state-invalid-text-active);
   }
   .Card-module__isRootStateWarning__rqHd27o8 {
     --rui-local-color:
@@ -6447,9 +6462,9 @@
             --rui-Card--state-warning__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-state-warning);
-    --rui-local-link-color-hover: var(--rui-color-state-warning-hover);
-    --rui-local-link-color-active: var(--rui-color-state-warning-active);
+    --rui-local-link-color: var(--rui-color-state-warning-text);
+    --rui-local-link-color-hover: var(--rui-color-state-warning-text-hover);
+    --rui-local-link-color-active: var(--rui-color-state-warning-text-active);
   }
   .Card-module__isRootStateChanged__GcxEwRAA {
     --rui-local-color:
@@ -6467,9 +6482,9 @@
             --rui-Card--state-changed__background-color
 
         );
-    --rui-local-link-color: var(--rui-color-state-changed);
-    --rui-local-link-color-hover: var(--rui-color-state-changed-hover);
-    --rui-local-link-color-active: var(--rui-color-state-changed-active);
+    --rui-local-link-color: var(--rui-color-state-changed-text);
+    --rui-local-link-color-hover: var(--rui-color-state-changed-text-hover);
+    --rui-local-link-color-active: var(--rui-color-state-changed-text-active);
   }
 }
 /*!*********************************************************************************************************************************************************************************************************************************************************!*\
@@ -7664,16 +7679,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .FileInputField-module__isRootLayoutHorizontal__lHc4IRZD .FileInputField-module__label__uLkyizW9 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .FileInputField-module__isRootLayoutHorizontal__lHc4IRZD .FileInputField-module__field__SZE7nT5K {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .FileInputField-module__isRootFullWidth__cpb0405R {
     display: flex;
     flex-direction: column;
@@ -8286,16 +8291,6 @@
       grid-area: field;
       align-self: var(--rui-FormField--horizontal__field__vertical-alignment);
       justify-self: start;
-    }
-  }
-  @media (min-width: 48em) {
-    .FormLayoutCustomField-module__isRootLayoutHorizontal__u3SsP1T1 .FormLayoutCustomField-module__label__hw7tDmY4 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .FormLayoutCustomField-module__isRootLayoutHorizontal__u3SsP1T1 .FormLayoutCustomField-module__field__e10UO6e7 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
     }
   }
   .FormLayoutCustomField-module__isRootLayoutVertical__IdZ7bObz .FormLayoutCustomField-module__field__e10UO6e7,
@@ -9276,16 +9271,6 @@
       grid-area: field;
       align-self: var(--rui-FormField--horizontal__field__vertical-alignment);
       justify-self: start;
-    }
-  }
-  @media (min-width: 48em) {
-    .InputGroup-module__isRootLayoutHorizontal__E9aM__PG .InputGroup-module__label__KUZV3N9L {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .InputGroup-module__isRootLayoutHorizontal__E9aM__PG .InputGroup-module__field__UIKh_s8O {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
     }
   }
   .InputGroup-module__isRootInFormLayout__U0mXoJGg {
@@ -10487,16 +10472,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .Radio-module__isRootLayoutHorizontal__kiXsrxex .Radio-module__label__k3Tu0CFO {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .Radio-module__isRootLayoutHorizontal__kiXsrxex .Radio-module__field__fEX1KJ1l {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .Radio-module__isRootFullWidth__kNpD_gnU {
     display: flex;
     flex-direction: column;
@@ -11535,16 +11510,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .SelectField-module__isRootLayoutHorizontal__CPQ6cI7b .SelectField-module__label__HmWhQIF6 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .SelectField-module__isRootLayoutHorizontal__CPQ6cI7b .SelectField-module__field__OGZrVIr0 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .SelectField-module__isRootFullWidth__VRGdlMAN {
     display: flex;
     flex-direction: column;
@@ -12565,16 +12530,6 @@
       justify-self: start;
     }
   }
-  @media (min-width: 48em) {
-    .TextArea-module__isRootLayoutHorizontal__cNOI7ysK .TextArea-module__label__dVtTGxY4 {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextArea-module__isRootLayoutHorizontal__cNOI7ysK .TextArea-module__field__gBoGySQg {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-  }
   .TextArea-module__isRootFullWidth__VJ__x0vM {
     display: flex;
     flex-direction: column;
@@ -13451,42 +13406,6 @@
     }
     .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__validationText__RUpmTkpH {
       grid-area: validationtext;
-    }
-  }
-  @media (min-width: 48em) {
-    .TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__label__InsU7Yhr {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__label__InsU7Yhr {
-      -ms-grid-row: 1;
-      -ms-grid-column: 1;
-    }
-    .TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__field__iXnhzy2A {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__field__iXnhzy2A {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__inputContainer__cnUZf6EH {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 > .TextField-module__inputContainer__cnUZf6EH {
-      -ms-grid-row: 1;
-      -ms-grid-column: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__helpText__YFCuDtPH {
-      -ms-grid-row: 2;
-      -ms-grid-column: 1;
-      -ms-grid-column-span: 2;
-    }
-    .TextField-module__hasRootSmallInput__ZPUZQjfQ.TextField-module__isRootLayoutHorizontal__OH1K4lj5 .TextField-module__validationText__RUpmTkpH {
-      -ms-grid-row: 3;
-      -ms-grid-column: 1;
-      -ms-grid-column-span: 2;
     }
   }
   .TextField-module__isRootSizeSmall__uUxQrmLv {
