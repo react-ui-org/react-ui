@@ -32,7 +32,7 @@ test.describe('Radio', () => {
     test.describe('visual', () => {
       [
         ...propTests.defaultComponentPropTest,
-        ...propTests.helpTextAndValidationTextPropType,
+        ...propTests.helpTextAndValidationTextPropTest,
         ...propTests.isLabelVisiblePropTest,
         ...propTests.labelPropTest,
         ...propTests.layoutPropTest,
@@ -84,7 +84,7 @@ test.describe('Radio', () => {
         ...propTests.checkInputLargeBoxHeightPropTest,
         ...mixPropTests([
           propTests.checkInputBoxHeightPropTest,
-          propTests.helpTextAndValidationTextPropType,
+          propTests.helpTextAndValidationTextPropTest,
         ]),
         ...mixPropTests([
           propTests.checkInputBoxHeightPropTest,
@@ -344,7 +344,7 @@ test.describe('Radio', () => {
       [
         ...mixPropTests([
           propTests.checkInputBoxHeightPropTest,
-          propTests.helpTextAndValidationTextPropType,
+          propTests.helpTextAndValidationTextPropTest,
           propTests.layoutPropTest,
         ]),
       ].forEach(({
