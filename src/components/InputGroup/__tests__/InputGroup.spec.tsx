@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   propTests,
   test,
 } from '../../../../tests/playwright';
@@ -74,6 +75,33 @@ test.describe('InputGroup', () => {
         await expect(component.locator(`div[id=${id}__group]`)).not.toBeEmpty();
         await expect(component.getByRole('list').first()).toHaveAttribute('id', `${id}__helpTexts`);
         await expect(component.getByRole('list').last()).toHaveAttribute('id', `${id}__validationTexts`);
+      });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+        const testHelpText = 'testHelpText';
+        const testValidationText = 'testValidationText';
+
+        getSurroundingTextColorPropTests('custom', { inputProps: { state: 'invalid' } }).forEach(({
+          expectedColors,
+          name,
+          props,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('InputGroup/InputGroupForThemeTest', {
+              helpTexts: [testHelpText],
+              isLabelVisible: true,
+              label: testLabel,
+              validationTexts: [testValidationText],
+              ...props,
+            });
+
+            await expect(component.getByText(testLabel).last()).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(testHelpText)).toHaveCSS('color', expectedColors.helpText);
+            await expect(component.getByText(testValidationText))
+              .toHaveCSS('color', expectedColors.validationText);
+          });
+        });
       });
     });
 

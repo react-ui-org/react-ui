@@ -354,6 +354,9 @@ and helps to improve its accessibility.
 
 ## Theming
 
+Head to [Forms Theming](/docs/customize/theming/forms) to see shared form theming
+options. On top of that, the following options are available for InputGroup.
+
 | Custom Property                                                    | Description                                    |
 |--------------------------------------------------------------------|------------------------------------------------|
 | `--rui-InputGroup__gap`                                            | Gap between elements                           |

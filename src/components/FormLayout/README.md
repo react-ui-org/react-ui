@@ -451,12 +451,16 @@ A place for custom content inside FormLayout.
 ### FormLayoutCustomField Theming
 
 FormLayoutCustomField can be styled using a small subset of
-[other form fields theming options](/docs/customize/theming/forms).
+[other form fields theming options](/docs/customize/theming/forms). The options
+are shared with other
+[custom fields](/docs/customize/theming/forms#custom-fields).
 
-| Custom Property                                             | Description                                      |
-|-------------------------------------------------------------|--------------------------------------------------|
-| `--rui-FormField--custom--default__surrounding-text-color`  | Custom field label color in default state        |
-| `--rui-FormField--custom--disabled__surrounding-text-color` | Custom field label color in disabled-like state  |
+| Custom Property                                             | Description                                                                               |
+|-------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| `--rui-FormField--custom--default__surrounding-text-color`  | Custom field label color in default state                                                 |
+| `--rui-FormField--custom--default__label-color`             | Custom field label color in default state, precedes the surrounding text color            |
+| `--rui-FormField--custom--disabled__surrounding-text-color` | Custom field label color in disabled-like state                                           |
+| `--rui-FormField--custom--disabled__label-color`            | Custom field label color in disabled-like state, precedes the surrounding text color      |
 
 [div-attributes]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div#attributes
 [fragments]: https://reactjs.org/docs/fragments.html

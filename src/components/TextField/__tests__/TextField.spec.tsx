@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   mixPropTests,
   propTests,
   test,
@@ -107,6 +108,134 @@ test.describe('TextField', () => {
             });
 
             await expect(component.locator('input')).toHaveAttribute('type', type);
+          });
+        });
+      });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+        const testHelpText = 'testHelpText';
+        const testValidationText = 'testValidationText';
+        const labelColor = 'rgb(10, 20, 30)';
+        const helpTextColor = 'rgb(40, 50, 60)';
+        const validationTextColor = 'rgb(70, 80, 90)';
+        const requiredLabelColor = 'rgb(100, 110, 120)';
+
+        [
+          ...getSurroundingTextColorPropTests('box--outline'),
+          {
+            expectedColors: {
+              helpText: helpTextColor,
+              label: labelColor,
+              validationText: validationTextColor,
+            },
+            name: 'validation text color without state',
+            props: {
+              themeProperties: {
+                '--rui-FormField__help-text__color': helpTextColor,
+                '--rui-FormField__label__color': labelColor,
+                '--rui-FormField__validation-text__color': validationTextColor,
+              },
+            },
+          },
+          {
+            expectedColors: {
+              helpText: helpTextColor,
+              label: labelColor,
+              validationText: helpTextColor,
+            },
+            name: 'validation text color defaults to help text color',
+            props: {
+              themeProperties: {
+                '--rui-FormField__help-text__color': helpTextColor,
+                '--rui-FormField__label__color': labelColor,
+              },
+            },
+          },
+          {
+            expectedColors: {
+              helpText: helpTextColor,
+              label: requiredLabelColor,
+              validationText: helpTextColor,
+            },
+            name: 'required label color',
+            props: {
+              required: true,
+              themeProperties: {
+                '--rui-FormField--required__label__color': requiredLabelColor,
+                '--rui-FormField__help-text__color': helpTextColor,
+              },
+            },
+          },
+          {
+            expectedColors: {
+              helpText: helpTextColor,
+              label: labelColor,
+              validationText: helpTextColor,
+            },
+            name: 'label color replaces required label color',
+            props: {
+              required: true,
+              themeProperties: {
+                '--rui-FormField--box--outline--default__label-color': labelColor,
+                '--rui-FormField--required__label__color': requiredLabelColor,
+                '--rui-FormField__help-text__color': helpTextColor,
+              },
+            },
+          },
+        ].forEach(({
+          expectedColors,
+          name,
+          props,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('TextField/TextFieldForThemeTest', {
+              helpText: testHelpText,
+              label: testLabel,
+              validationText: testValidationText,
+              ...props,
+            });
+
+            await expect(component.getByText(testLabel)).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(testHelpText)).toHaveCSS('color', expectedColors.helpText);
+            await expect(component.getByText(testValidationText))
+              .toHaveCSS('color', expectedColors.validationText);
+          });
+        });
+      });
+
+      test.describe('validation text font', () => {
+        const testValidationText = 'testValidationText';
+
+        [
+          {
+            name: 'validation text font size and style',
+            themeProperties: {
+              '--rui-FormField__help-text__font-size': '11px',
+              '--rui-FormField__help-text__font-style': 'normal',
+              '--rui-FormField__validation-text__font-size': '21px',
+              '--rui-FormField__validation-text__font-style': 'italic',
+            },
+          },
+          {
+            name: 'validation text font size and style default to help text ones',
+            themeProperties: {
+              '--rui-FormField__help-text__font-size': '21px',
+              '--rui-FormField__help-text__font-style': 'italic',
+            },
+          },
+        ].forEach(({
+          name,
+          themeProperties,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('TextField/TextFieldForThemeTest', {
+              themeProperties,
+              validationText: testValidationText,
+            });
+
+            await expect(component.getByText(testValidationText)).toHaveCSS('font-size', '21px');
+            await expect(component.getByText(testValidationText)).toHaveCSS('font-style', 'italic');
           });
         });
       });

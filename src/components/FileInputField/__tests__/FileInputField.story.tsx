@@ -23,6 +23,9 @@ type FileInputFieldForRefTestProps = FileInputFieldForTestProps & {
   testRefAttrName: string;
   testRefAttrValue: string;
 };
+type FileInputFieldForThemeTestProps = FileInputFieldForTestProps & {
+  themeProperties: Record<string, string>;
+};
 export type FileInputFieldForFormLayoutTestsProps = FileInputFieldForTestProps & {
   layout: 'vertical' | 'horizontal';
 };
@@ -117,6 +120,23 @@ export const FileInputFieldForRefTest = ({
     />
   );
 };
+
+export const FileInputFieldForThemeTest = ({
+  id = 'testId',
+  label = 'Attachment',
+  onFilesChanged = () => {},
+  themeProperties,
+  ...props
+}: FileInputFieldForThemeTestProps) => (
+  <div style={themeProperties}>
+    <FileInputField
+      id={id}
+      label={label}
+      onFilesChanged={onFilesChanged}
+      {...props}
+    />
+  </div>
+);
 
 export const FileInputFieldForFormLayoutLabelWidthTests = () => (
   <FormLayout fieldLayout="horizontal" labelWidth="100px">

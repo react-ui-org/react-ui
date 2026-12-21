@@ -1,5 +1,6 @@
 import {
   expect,
+  getSurroundingTextColorPropTests,
   mixPropTests,
   propTests,
   test,
@@ -103,6 +104,58 @@ test.describe('Radio', () => {
         await expect(component.locator(`label[id=${radioId}__item__${options[0].key}__label]`)).not.toBeEmpty();
         await expect(component.locator(`label[id=${radioId}__item__${options[1].key}__label]`)).not.toBeEmpty();
         await expect(component.locator(`label[id=${radioId}__item__${options[2].value}__label]`)).not.toBeEmpty();
+      });
+
+      test.describe('surrounding text colors', () => {
+        const testLabel = 'testLabel';
+        const testHelpText = 'testHelpText';
+        const testValidationText = 'testValidationText';
+
+        getSurroundingTextColorPropTests('check').forEach(({
+          expectedColors,
+          name,
+          props,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('Radio/RadioForThemeTest', {
+              helpText: testHelpText,
+              label: testLabel,
+              options,
+              validationText: testValidationText,
+              ...props,
+            });
+
+            await expect(component.getByText(testLabel).last()).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(options[0].label)).toHaveCSS('color', expectedColors.label);
+            await expect(component.getByText(testHelpText)).toHaveCSS('color', expectedColors.helpText);
+            await expect(component.getByText(testValidationText))
+              .toHaveCSS('color', expectedColors.validationText);
+          });
+        });
+
+        test('state colors are kept on hover', async ({ mount }) => {
+          const stateSurroundingTextColor = 'rgb(11, 12, 13)';
+
+          const component = await mount('Radio/RadioForThemeTest', {
+            helpText: testHelpText,
+            label: testLabel,
+            options,
+            state: 'invalid',
+            themeProperties: {
+              '--rui-FormField--check--default__label-color': 'rgb(10, 20, 30)',
+              '--rui-FormField--check--default__surrounding-text-color': 'rgb(1, 2, 3)',
+              '--rui-FormField--invalid--default__surrounding-text-color': stateSurroundingTextColor,
+            },
+            validationText: testValidationText,
+          });
+
+          await component.getByText(options[0].label).hover();
+
+          await expect(component.getByText(testLabel).last()).toHaveCSS('color', stateSurroundingTextColor);
+          await expect(component.getByText(options[0].label)).toHaveCSS('color', stateSurroundingTextColor);
+          await expect(component.getByText(testHelpText)).toHaveCSS('color', stateSurroundingTextColor);
+          await expect(component.getByText(testValidationText)).toHaveCSS('color', stateSurroundingTextColor);
+        });
       });
     });
 

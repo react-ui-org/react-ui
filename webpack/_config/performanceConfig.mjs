@@ -1,5 +1,5 @@
 // Limits of the production build. Raise them only when the growth of the output is expected.
-const MAX_ASSET_SIZE_BYTES = 370000;
+const MAX_ASSET_SIZE_BYTES = 400000;
 const MAX_ENTRYPOINT_SIZE_BYTES = 470000;
 
 /** @typedef {import('webpack').Configuration['performance']} WebpackPerformanceConfig */

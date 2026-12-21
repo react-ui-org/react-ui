@@ -28,9 +28,12 @@
         @include box-field-elements.bottom-line();
     }
 
-    .helpText,
-    .validationText {
+    .helpText {
         @include foundation.help-text();
+    }
+
+    .validationText {
+        @include foundation.validation-text();
     }
 
     .isRootRequired .label {
