@@ -55,6 +55,49 @@ test.describe('Toggle', () => {
           expect(screenshot).toMatchSnapshot();
         });
       });
+
+      [
+        ...propTests.checkInputLargeBoxHeightPropTest,
+        ...mixPropTests([
+          propTests.checkInputBoxHeightPropTest,
+          propTests.checkedPropTest,
+        ]),
+        ...mixPropTests([
+          propTests.checkInputBoxHeightPropTest,
+          propTests.helpTextAndValidationTextPropTest,
+        ]),
+        ...mixPropTests([
+          propTests.checkInputBoxHeightPropTest,
+          propTests.isLabelVisiblePropTest,
+        ]),
+        ...mixPropTests([
+          propTests.checkInputBoxHeightPropTest,
+          propTests.labelPositionPropTest,
+        ]),
+      ].forEach(({
+        name,
+        onBeforeTest,
+        onBeforeSnapshot,
+        props,
+      }) => {
+        test(name, async ({
+          mount,
+          page,
+        }) => {
+          if (onBeforeTest) {
+            await onBeforeTest(page);
+          }
+
+          const component = await mount('Toggle/ToggleForThemeTest', props);
+
+          if (onBeforeSnapshot) {
+            await onBeforeSnapshot(page, component);
+          }
+
+          const screenshot = await component.screenshot();
+          expect(screenshot).toMatchSnapshot();
+        });
+      });
     });
 
     test.describe('non-visual', () => {
@@ -85,6 +128,114 @@ test.describe('Toggle', () => {
         });
 
         await expect(component.getByRole('checkbox')).toHaveAttribute('test-ref', 'test-ref-value');
+      });
+
+      test.describe('input taller than the line', () => {
+        [
+          {
+            ...propTests.checkInputLargeBoxHeightPropTest[0],
+            expectedTapTargetTop: '2px',
+          },
+        ].forEach(({
+          expectedTapTargetTop,
+          name,
+          props,
+        }) => {
+          test(`tap target is centered on the input with ${name}`, async ({ mount }) => {
+            const component = await mount('Toggle/ToggleForThemeTest', {
+              label: 'test-label',
+              ...props,
+            });
+
+            expect(await component.locator('label').first().evaluate(
+              (element) => window.getComputedStyle(element, '::before').top,
+            )).toBe(expectedTapTargetTop);
+          });
+        });
+
+        [
+          ...propTests.checkInputBoxHeightPropTest,
+          ...propTests.checkInputLargeBoxHeightPropTest,
+        ].forEach(({
+          name,
+          props,
+        }) => {
+          test(`first line of the label is centered on the input with ${name}`, async ({ mount }) => {
+            const component = await mount('Toggle/ToggleForThemeTest', {
+              label: 'test-label',
+              ...props,
+            });
+            const inputBox = await component.locator('input').first().boundingBox();
+            const lineCenter = await component.getByText('test-label', { exact: true }).evaluate((element) => {
+              const range = document.createRange();
+              range.selectNodeContents(element.firstChild!);
+              const firstLine = range.getClientRects()[0];
+
+              return firstLine.top + (firstLine.height / 2);
+            });
+
+            expect(inputBox).not.toBeNull();
+            expect(Math.abs(inputBox!.y + (inputBox!.height / 2) - lineCenter)).toBeLessThanOrEqual(1);
+          });
+        });
+      });
+
+      test.describe('input size', () => {
+        [
+          {
+            expectedHeight: '20px',
+            expectedWidth: '40px',
+            name: 'takes the size shared by check fields and keeps proportions',
+            themeProperties: {
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+          {
+            expectedHeight: '30px',
+            expectedWidth: '60px',
+            name: 'takes its own size over the shared one and keeps proportions',
+            themeProperties: {
+              '--rui-FormField--check__input--toggle__size': '30px',
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+          {
+            expectedHeight: '20px',
+            expectedWidth: '50px',
+            name: 'takes width from aspect ratio',
+            themeProperties: {
+              '--rui-FormField--check__input--toggle__aspect-ratio': '2.5',
+              '--rui-FormField--check__input__size': '20px',
+            },
+          },
+        ].forEach(({
+          expectedHeight,
+          expectedWidth,
+          name,
+          themeProperties,
+        }) => {
+          test(name, async ({ mount }) => {
+            const component = await mount('Toggle/ToggleForThemeTest', { themeProperties });
+            const input = component.getByRole('checkbox');
+
+            await expect(input).toHaveCSS('height', expectedHeight);
+            await expect(input).toHaveCSS('width', expectedWidth);
+          });
+        });
+      });
+
+      test('hidden label takes up no space', async ({ mount }) => {
+        const longLabel = 'A label much longer than the container of the field';
+        const component = await mount('Toggle/ToggleInNarrowContainerForTest', {
+          isLabelVisible: false,
+          label: longLabel,
+        });
+
+        await expect(component.getByRole('checkbox', {
+          exact: true,
+          name: longLabel,
+        })).toBeAttached();
+        expect(await component.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
       });
     });
 
@@ -133,6 +284,37 @@ test.describe('Toggle', () => {
           }
 
           const component = await mount('Toggle/ToggleForFormLayoutTests', props);
+
+          if (onBeforeSnapshot) {
+            await onBeforeSnapshot(page, component);
+          }
+
+          const screenshot = await component.screenshot();
+          expect(screenshot).toMatchSnapshot();
+        });
+      });
+
+      [
+        ...mixPropTests([
+          propTests.checkInputBoxHeightPropTest,
+          propTests.helpTextAndValidationTextPropTest,
+          propTests.layoutPropTest,
+        ]),
+      ].forEach(({
+        name,
+        onBeforeTest,
+        onBeforeSnapshot,
+        props,
+      }) => {
+        test(name, async ({
+          mount,
+          page,
+        }) => {
+          if (onBeforeTest) {
+            await onBeforeTest(page);
+          }
+
+          const component = await mount('Toggle/ToggleForFormLayoutThemeTests', props);
 
           if (onBeforeSnapshot) {
             await onBeforeSnapshot(page, component);

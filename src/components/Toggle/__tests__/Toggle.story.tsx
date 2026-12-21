@@ -7,6 +7,7 @@ import {
   FormLayout,
   FormLayoutContext,
 } from '../../FormLayout';
+import { TextField } from '../../TextField';
 import { Toggle } from '..';
 import type { ToggleProps } from '..';
 import {
@@ -20,7 +21,13 @@ type ToggleForRefTestProps = ToggleForTestProps & {
   testRefAttrName: string;
   testRefAttrValue: string;
 };
+type ToggleForThemeTestProps = ToggleForTestProps & {
+  themeProperties: Record<string, string>;
+};
 export type ToggleForFormLayoutTestsProps = ToggleForTestProps & {
+  layout: 'vertical' | 'horizontal';
+};
+type ToggleForFormLayoutThemeTestsProps = ToggleForThemeTestProps & {
   layout: 'vertical' | 'horizontal';
 };
 
@@ -57,6 +64,25 @@ export const ToggleForRefTest = ({
   );
 };
 
+export const ToggleForThemeTest = ({
+  themeProperties,
+  ...props
+}: ToggleForThemeTestProps) => (
+  <div style={themeProperties}>
+    <ToggleForTest {...props} />
+  </div>
+);
+
+export const ToggleInNarrowContainerForTest = (props: ToggleForTestProps) => (
+  <div style={{
+    overflow: 'auto',
+    width: '100px',
+  }}
+  >
+    <ToggleForTest {...props} />
+  </div>
+);
+
 export const ToggleForFormLayoutLabelWidthTests = () => (
   <FormLayout fieldLayout="horizontal" labelWidth="100px">
     <Toggle label={defaultLabel} />
@@ -86,6 +112,28 @@ export const ToggleForFormLayoutTests = ({
     </FormLayoutContext.Provider>
   );
 };
+
+export const ToggleForFormLayoutThemeTests = ({
+  label = defaultLabel,
+  layout,
+  themeProperties,
+  ...props
+}: ToggleForFormLayoutThemeTestsProps) => (
+  <div style={themeProperties}>
+    <FormLayout fieldLayout={layout}>
+      <TextField label="text-field-label" />
+      <Toggle
+        label={label}
+        {...props}
+      />
+      <Toggle
+        label="another-test-label"
+        labelPosition="before"
+      />
+      <TextField label="another-text-field-label" />
+    </FormLayout>
+  </div>
+);
 
 export const ToggleSpyForTest = withSpy((props: ToggleForTestProps) => {
   const onChange = useSpy('onChange', () => true);

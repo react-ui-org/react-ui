@@ -63,7 +63,6 @@
 @use "../../settings/forms";
 @use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
-@use "../../theme/typography";
 @use "../breakpoint";
 
 @mixin vertical($has-list: false) {
@@ -105,16 +104,14 @@
 
             // 10.
             @if $has-min-tap-target {
-                padding-top:
+                $label-padding-y:
                     calc(
-                        (#{theme.$check-tap-target-size} - 1rem * #{typography.$line-height-base})
-                        / 2
+                        max(0px, (#{theme.$check-tap-target-size} - #{settings.$check-row-height}) / 2)
+                        + (#{settings.$check-row-height} - #{settings.$check-label-line-height}) / 2
                     );
-                padding-bottom:
-                    calc(
-                        (#{theme.$check-tap-target-size} - 1rem * #{typography.$line-height-base})
-                        / 2
-                    );
+
+                padding-top: $label-padding-y;
+                padding-bottom: $label-padding-y;
             }
 
             // 10., 13.

@@ -3,6 +3,7 @@ import { Radio } from '..';
 import type { RadioProps } from '..';
 import { FormLayout } from '../../FormLayout';
 import { FormLayoutContext } from '../../FormLayout/FormLayoutContext';
+import { TextField } from '../../TextField';
 import {
   useSpy,
   withSpy,
@@ -14,6 +15,9 @@ type RadioForThemeTestProps = RadioForTestProps & {
   themeProperties: Record<string, string>;
 };
 export type RadioForFormLayoutTestsProps = RadioForTestProps & {
+  layout: 'vertical' | 'horizontal';
+};
+type RadioForFormLayoutThemeTestsProps = RadioForThemeTestProps & {
   layout: 'vertical' | 'horizontal';
 };
 
@@ -88,6 +92,28 @@ export const RadioForFormLayoutTests = ({
     </FormLayoutContext.Provider>
   );
 };
+
+export const RadioForFormLayoutThemeTests = ({
+  label = defaultLabel,
+  layout,
+  options = defaultOptions,
+  themeProperties,
+  ...props
+}: RadioForFormLayoutThemeTestsProps) => (
+  <div style={themeProperties}>
+    <FormLayout fieldLayout={layout}>
+      <TextField label="text-field-label" />
+      <Radio
+        label={label}
+        onChange={() => {}}
+        options={options}
+        value={defaultOptions[0].value}
+        {...props}
+      />
+      <TextField label="another-text-field-label" />
+    </FormLayout>
+  </div>
+);
 
 export const RadioSpyForTest = withSpy((props: RadioForTestProps) => {
   const onChange = useSpy('onChange', () => true);

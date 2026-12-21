@@ -6,19 +6,52 @@
 //
 // 3. Reset extra space previously added to symmetrically pad the field in FormLayout context as
 //    there already is a sufficient row gap provided by FormLayout.
+//
+// 4. Center the input on the first line of the label, or the other way round when the input is taller
+//    (see `settings/_form-fields.scss`).
+//
+// 5. Set the effective input size on the root of the field so that all its parts can use it.
+//
+// 6. Inside `InputGroup`, the input is as tall as box fields of the group size. The label is hidden,
+//    so there is nothing to center the input on. The input is as big as the other grouped elements,
+//    so no tap target is added.
+//
+// 7. Pull out the focused input from the group.
+//
+// 8. Like box fields, the checkbox takes the inner border radius of the group on the sides next to
+//    other inputs. The toggle keeps its own border radius so that it keeps its shape.
+//
+// 9. Use a block-level display mode to prevent extra white space below the field when it is wrapped in
+//    another element inside the group.
 
-@use "../../theme/typography";
+@use "sass:map";
+@use "../../settings/form-fields" as settings;
 @use "../../theme/form-fields" as theme;
 @use "../accessibility";
 @use "../transition";
+
+// 5.
+@mixin check-input-size($type) {
+    @if $type == "checkbox" {
+        --rui-local-check-input-size: #{theme.$check-input-checkbox-size};
+    }
+
+    @if $type == "radio" {
+        --rui-local-check-input-size: #{theme.$check-input-radio-size};
+    }
+
+    @if $type == "toggle" {
+        --rui-local-check-input-size: #{theme.$check-input-toggle-size};
+    }
+}
 
 @mixin check-input($type) {
     @include transition.add((background-color, background-position, box-shadow));
 
     appearance: none;
-    width: theme.$check-input-size;
-    height: theme.$check-input-size;
-    margin-top: calc((1rem * #{typography.$line-height-base} - #{theme.$check-input-size}) / 2);
+    width: settings.$check-input-local-size;
+    height: settings.$check-input-local-size;
+    margin-top: settings.$check-input-offset; // 4.
     border: theme.$check-input-border-width solid var(--rui-local-border-color);
     background-position: center;
     background-size: contain;
@@ -48,7 +81,7 @@
     }
 
     @if $type == "toggle" {
-        width: theme.$check-input-toggle-width;
+        width: settings.$check-input-toggle-width;
         border-radius: theme.$check-input-toggle-border-radius;
         background-image: theme.$check-input-toggle-default-background-image;
         background-position: theme.$check-input-toggle-default-background-position;
@@ -63,10 +96,10 @@
 
 // 2.
 @mixin min-tap-target($type) {
-    $input-width: theme.$check-input-size;
+    $input-width: settings.$check-input-local-size;
 
     @if $type == "toggle" {
-        $input-width: theme.$check-input-toggle-width;
+        $input-width: settings.$check-input-toggle-width;
     }
 
     $tap-target-offset: calc((#{$input-width} - #{theme.$check-tap-target-size}) / 2);
@@ -74,10 +107,10 @@
     @include accessibility.min-tap-target($size: theme.$check-tap-target-size, $center: false);
 
     min-height: theme.$check-tap-target-size;
-    padding-top: calc((#{theme.$check-tap-target-size} - 1rem * #{typography.$line-height-base}) / 2);
+    padding-top: max(0px, (#{theme.$check-tap-target-size} - #{settings.$check-row-height}) / 2);
 
     &::before {
-        top: 0;
+        top: max(0px, (#{settings.$check-row-height} - #{theme.$check-tap-target-size}) / 2);
         left: $tap-target-offset;
     }
 
@@ -93,7 +126,7 @@
             padding-top: 0;
 
             &::before {
-                top: calc((1rem * #{typography.$line-height-base} - #{theme.$check-tap-target-size}) / 2);
+                top: calc((#{settings.$check-row-height} - #{theme.$check-tap-target-size}) / 2);
             }
         }
 
@@ -101,4 +134,43 @@
             grid-column-start: 2;
         }
     }
+}
+
+// 6.
+@mixin in-group-layout($type) {
+    display: flex; // 9.
+    min-height: 0;
+    padding-top: 0;
+
+    &::before {
+        content: none;
+    }
+
+    // 7.
+    &:focus-within {
+        isolation: isolate;
+        z-index: 1;
+    }
+
+    .input {
+        margin-top: 0;
+    }
+
+    // 8.
+    @if $type == "checkbox" {
+        &:not(:first-child) .input {
+            border-start-start-radius: var(--rui-local-inner-border-radius);
+            border-end-start-radius: var(--rui-local-inner-border-radius);
+        }
+
+        &:not(:last-child) .input {
+            border-start-end-radius: var(--rui-local-inner-border-radius);
+            border-end-end-radius: var(--rui-local-inner-border-radius);
+        }
+    }
+}
+
+// 6.
+@mixin in-group-size($size) {
+    --rui-local-check-input-size: #{map.get(map.get(theme.$box-sizes, $size), height)};
 }
